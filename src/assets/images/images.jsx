@@ -145,8 +145,10 @@ import gal08 from "../imagesource/gal08.png";
 import gal09 from "../imagesource/gal09.png";
 import gallery_right from "../imagesource/gallery_right.png";
 import gallery_left from "../imagesource/gallery_left.png";
+import apurbo_img from "../imagesource/apurbo_img.png";
 
 export {
+  apurbo_img,
   gallery_right,
   gallery_left,
   gal01,

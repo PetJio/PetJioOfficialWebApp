@@ -4,6 +4,7 @@ import {
   about_left_graphic,
   about_right_graphic,
   aboutImg,
+  apurbo_img,
   dipankar_dey_img,
   groupIcon,
   inner_about_right_bottom,
@@ -183,7 +184,11 @@ const AboutUs = () => {
           >
             <div className="bg-white p-4 shadow-xl rounded-xl text-center mx-auto lg:mx-0 w-8/12 lg:w-3/12 mb-4 lg:mb-0">
               <div className="mb-3">
-                <img src={pratik_sen_img} alt="pratik_sen_img" />
+                <img
+                  src={pratik_sen_img}
+                  alt="pratik_sen_img"
+                  className="w-full rounded-xl"
+                />
               </div>
               <p className="text-xl lg:text-2xl text-[#363636] font-semibold">
                 Pratik Sen
@@ -191,7 +196,11 @@ const AboutUs = () => {
             </div>
             <div className="bg-white p-4 shadow-xl rounded-xl text-center mx-auto lg:mx-0 w-8/12 lg:w-3/12 mb-4 lg:mb-0">
               <div className="mb-3">
-                <img src={satyajit_sen_img} alt="satyajit_sen_img" />
+                <img
+                  src={satyajit_sen_img}
+                  alt="satyajit_sen_img"
+                  className="w-full rounded-xl"
+                />
               </div>
               <p className="text-xl lg:text-2xl text-[#363636] font-semibold">
                 Satyajit Sen
@@ -199,7 +208,11 @@ const AboutUs = () => {
             </div>
             <div className="bg-white p-4 shadow-xl rounded-xl text-center mx-auto lg:mx-0 w-8/12 lg:w-3/12 mb-4 lg:mb-0">
               <div className="mb-3">
-                <img src={mohammad_shadab_img} alt="mohammad_shadab_img" />
+                <img
+                  src={mohammad_shadab_img}
+                  alt="mohammad_shadab_img"
+                  className="w-full rounded-xl"
+                />
               </div>
               <p className="text-xl lg:text-2xl text-[#363636] font-semibold">
                 Mohammad Shadab
@@ -213,7 +226,11 @@ const AboutUs = () => {
           >
             <div className="bg-white p-4 shadow-xl rounded-xl text-center mx-auto lg:mx-0 w-8/12 lg:w-3/12 mb-4 lg:mb-0">
               <div className="mb-3">
-                <img src={dipankar_dey_img} alt="dipankar_dey_img" />
+                <img
+                  src={dipankar_dey_img}
+                  alt="dipankar_dey_img"
+                  className="w-full rounded-xl"
+                />
               </div>
               <p className="text-xl lg:text-2xl text-[#363636] font-semibold">
                 Dipankar Dey
@@ -221,10 +238,26 @@ const AboutUs = () => {
             </div>
             <div className="bg-white p-4 shadow-xl rounded-xl text-center mx-auto lg:mx-0 w-8/12 lg:w-3/12 mb-4 lg:mb-0">
               <div className="mb-3">
-                <img src={suvendu_das_img} alt="suvendu_das_img" />
+                <img
+                  src={suvendu_das_img}
+                  alt="suvendu_das_img"
+                  className="w-full rounded-xl"
+                />
               </div>
               <p className="text-xl lg:text-2xl text-[#363636] font-semibold">
                 Suvendu Das
+              </p>
+            </div>
+            <div className="bg-white p-4 shadow-xl rounded-xl text-center mx-auto lg:mx-0 w-8/12 lg:w-3/12 mb-4 lg:mb-0">
+              <div className="mb-3">
+                <img
+                  src={apurbo_img}
+                  alt="apurbo_img"
+                  className="w-full rounded-xl"
+                />
+              </div>
+              <p className="text-xl lg:text-2xl text-[#363636] font-semibold">
+                Apurba Ruidas
               </p>
             </div>
           </div>
