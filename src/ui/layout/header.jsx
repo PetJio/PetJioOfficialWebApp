@@ -15,16 +15,31 @@ import {
   about_banner_img,
   banner_content_top_shape01,
   banner_top_shape,
+  bird02,
+  BoardingIcon,
+  BreederIcon,
+  cat02,
   gallery_banner_pic,
+  GroomingIcon,
   IoPawSharp_banner01,
   IoPawSharp_banner02,
   IoPawSharp_banner03,
   IoPawSharp_iner_banner01,
   IoPawSharp_inner_banner02,
   LoginImg,
+  ParaVetIcon,
+  PetmartIcon,
   service_banner_pic,
+  services_register,
+  SittingIcon,
+  TrainingIcon,
+  TransportationIcon,
+  users_register,
+  VetIcon,
   video_play_btn,
   videoFrame,
+  WalkingIcon,
+  warrior_register,
 } from "../../assets/images/images";
 import {
   BsTwitterX,
@@ -32,6 +47,7 @@ import {
   FaYoutube,
   FcGoogle,
   GiHamburgerMenu,
+  IoArrowBackOutline,
   RxArrowRight,
 } from "../../assets/icons";
 import RegisterModal from "../../pages/AuthNew/ResgisterModal";
@@ -116,6 +132,12 @@ const Header = () => {
   const [openLoginModal, setOpenLoginModal] = useState(false);
   const [openRegistrationModal, setOpenRegistrationModal] = useState(false);
 
+  const [openRegisterAsModal, setOpenRegisterAsModal] = useState(false);
+  const [openRegisterAsServiceModal, setOpenRegisterAsServiceModal] =
+    useState(false);
+  const [openRegisterAsServiceItemModal, setOpenRegisterAsServiceItemModal] =
+    useState(false);
+
   const handleLogin = () => {
     setOpenRegistrationModal(false);
     setOpenLoginModal(true);
@@ -123,6 +145,7 @@ const Header = () => {
   const handleSignup = () => {
     setOpenLoginModal(false);
     setOpenRegistrationModal(true);
+    setOpenRegisterAsModal(false);
   };
 
   // const handleLoginClose = () => {
@@ -148,6 +171,26 @@ const Header = () => {
     } else {
       setOpenLoginModal(true);
     }
+    setOpenRegisterAsModal(false);
+  };
+
+  const handleRegisterAsModal = () => {
+    setOpenRegisterAsModal(true);
+  };
+
+  const handleRegisterAsServicesModal = () => {
+    setOpenRegisterAsServiceModal(true);
+    setOpenRegisterAsModal(false);
+  };
+
+  const handleRegisterAsServicesItemModal = () => {
+    setOpenRegisterAsServiceItemModal(true);
+    setOpenRegisterAsServiceModal(false);
+  };
+
+  const handleBackServiceRegisterModal = () => {
+    setOpenRegisterAsModal(true);
+    setOpenRegisterAsServiceModal(false);
   };
 
   const baseUrl = featuresVideoList?.baseUrl;
@@ -319,10 +362,11 @@ const Header = () => {
                   )}
 
                   <button
-                    onClick={() => handleGetStart()}
+                    //onClick={() => handleGetStart()}
+                    onClick={() => handleRegisterAsModal()}
                     className="text-white h-[34px] lg:h-[42px] bg-[#58B9D0] font-medium text-xs lg:text-base rounded-md px-2 py-0 lg:px-5 lg:py-2 hover:bg-[#333333] hover:text-white ml-2 lg:ml-0"
                   >
-                    <div className="flex items-center">Register</div>
+                    <div className="flex items-center">Join Us</div>
                   </button>
                 </div>
               </div>
@@ -349,8 +393,8 @@ const Header = () => {
                     We Care for Your Pets Like Family
                   </h2>
                   <p className="text-sm lg:text-base text-[#767676] font-normal pb-4 lg:pb-8">
-                    At <strong>PetJio</strong>, we understand that pets are more
-                    than just animals—they’re family. That’s why we offer
+                    At <strong>Petjio!</strong>, we understand that pets are
+                    more than just animals—they’re family. That’s why we offer
                     top-notch pet care services to ensure your furry, feathered,
                     or scaly friends receive the love and attention they
                     deserve.
@@ -359,7 +403,7 @@ const Header = () => {
                     <div className="mr-0 lg:mr-0">
                       <div className="w-full mx-auto lg:w-auto">
                         <button
-                          onClick={() => handleGetStart()}
+                          onClick={() => handleRegisterAsModal()}
                           className="flex items-center shadow-lg text-white bg-[#58B9D0] font-medium text-xs lg:text-[18px] rounded-lg px-3 py-2 lg:px-6 lg:py-4 hover:bg-[#333333] hover:text-white"
                         >
                           Get Started
@@ -379,6 +423,12 @@ const Header = () => {
                   </div>
                 </div>
                 <div className="lg:w-7/12 realtive">
+                  <div className="birdsmall_banner01">
+                    <img src={bird02} alt="bird02" className="" />
+                  </div>
+                  <div className="catsmall_banner01">
+                    <img src={cat02} alt="cat02" className="" />
+                  </div>
                   <div className="IoPawSharp_banner01">
                     <img
                       src={IoPawSharp_banner01}
@@ -602,6 +652,555 @@ const Header = () => {
               </div>
             </div>
           </>
+        ) : location.pathname === "/service-veterinary" ? (
+          <>
+            <div className="banner_content px-5 lg:px-0">
+              <div className="max-w-6xl mx-auto relative">
+                <div className="lg:flex">
+                  <div
+                    data-aos="fade-right"
+                    data-aos-duration="2000"
+                    className="w-full lg:w-5/12 lg:py-28 relative z-20"
+                  >
+                    <div className="banner_content_top_shape01_box_inner z-0">
+                      <img
+                        src={banner_content_top_shape01}
+                        alt="banner_content_top_shape01"
+                      />
+                    </div>
+                    <div className="relative">
+                      <div className="IoPawSharp_iner_banner01">
+                        <img
+                          src={IoPawSharp_iner_banner01}
+                          alt="IoPawSharp_iner_banner01"
+                          className=""
+                        />
+                      </div>
+                      <div className="IoPawSharp_inner_banner02">
+                        <img
+                          src={IoPawSharp_inner_banner02}
+                          alt="IoPawSharp_inner_banner02"
+                        />
+                      </div>
+                      <h2 className="text-[25px] leading-[30px] lg:text-[68px] lg:leading-[68px] font-bold font-DM-Serif-Display text-[#003041] pb-2 lg:pb-6 relative z-10">
+                        Services
+                      </h2>
+                    </div>
+                    <p className="text-sm lg:text-base text-[#767676] font-normal pb-0 lg:pb-8">
+                      At <strong>Petjio!</strong>, we make pet ownership
+                      effortless and enjoyable by bringing all essential pet
+                      care services to one digital platform. Whether you're a
+                      first-time pet parent or an experienced one, we’ve got you
+                      covered with reliable, top-quality solutions tailored to
+                      your pet’s needs.
+                    </p>
+                  </div>
+                  <div className="w-8/12 mx-auto lg:w-7/12 flex justify-end">
+                    <img src={service_banner_pic} alt="service_banner_pic" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </>
+        ) : location.pathname === "/service-training" ? (
+          <>
+            <div className="banner_content px-5 lg:px-0">
+              <div className="max-w-6xl mx-auto relative">
+                <div className="lg:flex">
+                  <div
+                    data-aos="fade-right"
+                    data-aos-duration="2000"
+                    className="w-full lg:w-5/12 lg:py-28 relative z-20"
+                  >
+                    <div className="banner_content_top_shape01_box_inner z-0">
+                      <img
+                        src={banner_content_top_shape01}
+                        alt="banner_content_top_shape01"
+                      />
+                    </div>
+                    <div className="relative">
+                      <div className="IoPawSharp_iner_banner01">
+                        <img
+                          src={IoPawSharp_iner_banner01}
+                          alt="IoPawSharp_iner_banner01"
+                          className=""
+                        />
+                      </div>
+                      <div className="IoPawSharp_inner_banner02">
+                        <img
+                          src={IoPawSharp_inner_banner02}
+                          alt="IoPawSharp_inner_banner02"
+                        />
+                      </div>
+                      <h2 className="text-[25px] leading-[30px] lg:text-[68px] lg:leading-[68px] font-bold font-DM-Serif-Display text-[#003041] pb-2 lg:pb-6 relative z-10">
+                        Services
+                      </h2>
+                    </div>
+                    <p className="text-sm lg:text-base text-[#767676] font-normal pb-0 lg:pb-8">
+                      At <strong>Petjio!</strong>, we make pet ownership
+                      effortless and enjoyable by bringing all essential pet
+                      care services to one digital platform. Whether you're a
+                      first-time pet parent or an experienced one, we’ve got you
+                      covered with reliable, top-quality solutions tailored to
+                      your pet’s needs.
+                    </p>
+                  </div>
+                  <div className="w-8/12 mx-auto lg:w-7/12 flex justify-end">
+                    <img src={service_banner_pic} alt="service_banner_pic" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </>
+        ) : location.pathname === "/service-grooming" ? (
+          <>
+            <div className="banner_content px-5 lg:px-0">
+              <div className="max-w-6xl mx-auto relative">
+                <div className="lg:flex">
+                  <div
+                    data-aos="fade-right"
+                    data-aos-duration="2000"
+                    className="w-full lg:w-5/12 lg:py-28 relative z-20"
+                  >
+                    <div className="banner_content_top_shape01_box_inner z-0">
+                      <img
+                        src={banner_content_top_shape01}
+                        alt="banner_content_top_shape01"
+                      />
+                    </div>
+                    <div className="relative">
+                      <div className="IoPawSharp_iner_banner01">
+                        <img
+                          src={IoPawSharp_iner_banner01}
+                          alt="IoPawSharp_iner_banner01"
+                          className=""
+                        />
+                      </div>
+                      <div className="IoPawSharp_inner_banner02">
+                        <img
+                          src={IoPawSharp_inner_banner02}
+                          alt="IoPawSharp_inner_banner02"
+                        />
+                      </div>
+                      <h2 className="text-[25px] leading-[30px] lg:text-[68px] lg:leading-[68px] font-bold font-DM-Serif-Display text-[#003041] pb-2 lg:pb-6 relative z-10">
+                        Services
+                      </h2>
+                    </div>
+                    <p className="text-sm lg:text-base text-[#767676] font-normal pb-0 lg:pb-8">
+                      At <strong>Petjio!</strong>, we make pet ownership
+                      effortless and enjoyable by bringing all essential pet
+                      care services to one digital platform. Whether you're a
+                      first-time pet parent or an experienced one, we’ve got you
+                      covered with reliable, top-quality solutions tailored to
+                      your pet’s needs.
+                    </p>
+                  </div>
+                  <div className="w-8/12 mx-auto lg:w-7/12 flex justify-end">
+                    <img src={service_banner_pic} alt="service_banner_pic" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </>
+        ) : location.pathname === "/service-walking" ? (
+          <>
+            <div className="banner_content px-5 lg:px-0">
+              <div className="max-w-6xl mx-auto relative">
+                <div className="lg:flex">
+                  <div
+                    data-aos="fade-right"
+                    data-aos-duration="2000"
+                    className="w-full lg:w-5/12 lg:py-28 relative z-20"
+                  >
+                    <div className="banner_content_top_shape01_box_inner z-0">
+                      <img
+                        src={banner_content_top_shape01}
+                        alt="banner_content_top_shape01"
+                      />
+                    </div>
+                    <div className="relative">
+                      <div className="IoPawSharp_iner_banner01">
+                        <img
+                          src={IoPawSharp_iner_banner01}
+                          alt="IoPawSharp_iner_banner01"
+                          className=""
+                        />
+                      </div>
+                      <div className="IoPawSharp_inner_banner02">
+                        <img
+                          src={IoPawSharp_inner_banner02}
+                          alt="IoPawSharp_inner_banner02"
+                        />
+                      </div>
+                      <h2 className="text-[25px] leading-[30px] lg:text-[68px] lg:leading-[68px] font-bold font-DM-Serif-Display text-[#003041] pb-2 lg:pb-6 relative z-10">
+                        Services
+                      </h2>
+                    </div>
+                    <p className="text-sm lg:text-base text-[#767676] font-normal pb-0 lg:pb-8">
+                      At <strong>Petjio!</strong>, we make pet ownership
+                      effortless and enjoyable by bringing all essential pet
+                      care services to one digital platform. Whether you're a
+                      first-time pet parent or an experienced one, we’ve got you
+                      covered with reliable, top-quality solutions tailored to
+                      your pet’s needs.
+                    </p>
+                  </div>
+                  <div className="w-8/12 mx-auto lg:w-7/12 flex justify-end">
+                    <img src={service_banner_pic} alt="service_banner_pic" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </>
+        ) : location.pathname === "/service-sitting" ? (
+          <>
+            <div className="banner_content px-5 lg:px-0">
+              <div className="max-w-6xl mx-auto relative">
+                <div className="lg:flex">
+                  <div
+                    data-aos="fade-right"
+                    data-aos-duration="2000"
+                    className="w-full lg:w-5/12 lg:py-28 relative z-20"
+                  >
+                    <div className="banner_content_top_shape01_box_inner z-0">
+                      <img
+                        src={banner_content_top_shape01}
+                        alt="banner_content_top_shape01"
+                      />
+                    </div>
+                    <div className="relative">
+                      <div className="IoPawSharp_iner_banner01">
+                        <img
+                          src={IoPawSharp_iner_banner01}
+                          alt="IoPawSharp_iner_banner01"
+                          className=""
+                        />
+                      </div>
+                      <div className="IoPawSharp_inner_banner02">
+                        <img
+                          src={IoPawSharp_inner_banner02}
+                          alt="IoPawSharp_inner_banner02"
+                        />
+                      </div>
+                      <h2 className="text-[25px] leading-[30px] lg:text-[68px] lg:leading-[68px] font-bold font-DM-Serif-Display text-[#003041] pb-2 lg:pb-6 relative z-10">
+                        Services
+                      </h2>
+                    </div>
+                    <p className="text-sm lg:text-base text-[#767676] font-normal pb-0 lg:pb-8">
+                      At <strong>Petjio!</strong>, we make pet ownership
+                      effortless and enjoyable by bringing all essential pet
+                      care services to one digital platform. Whether you're a
+                      first-time pet parent or an experienced one, we’ve got you
+                      covered with reliable, top-quality solutions tailored to
+                      your pet’s needs.
+                    </p>
+                  </div>
+                  <div className="w-8/12 mx-auto lg:w-7/12 flex justify-end">
+                    <img src={service_banner_pic} alt="service_banner_pic" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </>
+        ) : location.pathname === "/service-boarding" ? (
+          <>
+            <div className="banner_content px-5 lg:px-0">
+              <div className="max-w-6xl mx-auto relative">
+                <div className="lg:flex">
+                  <div
+                    data-aos="fade-right"
+                    data-aos-duration="2000"
+                    className="w-full lg:w-5/12 lg:py-28 relative z-20"
+                  >
+                    <div className="banner_content_top_shape01_box_inner z-0">
+                      <img
+                        src={banner_content_top_shape01}
+                        alt="banner_content_top_shape01"
+                      />
+                    </div>
+                    <div className="relative">
+                      <div className="IoPawSharp_iner_banner01">
+                        <img
+                          src={IoPawSharp_iner_banner01}
+                          alt="IoPawSharp_iner_banner01"
+                          className=""
+                        />
+                      </div>
+                      <div className="IoPawSharp_inner_banner02">
+                        <img
+                          src={IoPawSharp_inner_banner02}
+                          alt="IoPawSharp_inner_banner02"
+                        />
+                      </div>
+                      <h2 className="text-[25px] leading-[30px] lg:text-[68px] lg:leading-[68px] font-bold font-DM-Serif-Display text-[#003041] pb-2 lg:pb-6 relative z-10">
+                        Services
+                      </h2>
+                    </div>
+                    <p className="text-sm lg:text-base text-[#767676] font-normal pb-0 lg:pb-8">
+                      At <strong>Petjio!</strong>, we make pet ownership
+                      effortless and enjoyable by bringing all essential pet
+                      care services to one digital platform. Whether you're a
+                      first-time pet parent or an experienced one, we’ve got you
+                      covered with reliable, top-quality solutions tailored to
+                      your pet’s needs.
+                    </p>
+                  </div>
+                  <div className="w-8/12 mx-auto lg:w-7/12 flex justify-end">
+                    <img src={service_banner_pic} alt="service_banner_pic" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </>
+        ) : location.pathname === "/service-paravet" ? (
+          <>
+            <div className="banner_content px-5 lg:px-0">
+              <div className="max-w-6xl mx-auto relative">
+                <div className="lg:flex">
+                  <div
+                    data-aos="fade-right"
+                    data-aos-duration="2000"
+                    className="w-full lg:w-5/12 lg:py-28 relative z-20"
+                  >
+                    <div className="banner_content_top_shape01_box_inner z-0">
+                      <img
+                        src={banner_content_top_shape01}
+                        alt="banner_content_top_shape01"
+                      />
+                    </div>
+                    <div className="relative">
+                      <div className="IoPawSharp_iner_banner01">
+                        <img
+                          src={IoPawSharp_iner_banner01}
+                          alt="IoPawSharp_iner_banner01"
+                          className=""
+                        />
+                      </div>
+                      <div className="IoPawSharp_inner_banner02">
+                        <img
+                          src={IoPawSharp_inner_banner02}
+                          alt="IoPawSharp_inner_banner02"
+                        />
+                      </div>
+                      <h2 className="text-[25px] leading-[30px] lg:text-[68px] lg:leading-[68px] font-bold font-DM-Serif-Display text-[#003041] pb-2 lg:pb-6 relative z-10">
+                        Services
+                      </h2>
+                    </div>
+                    <p className="text-sm lg:text-base text-[#767676] font-normal pb-0 lg:pb-8">
+                      At <strong>Petjio!</strong>, we make pet ownership
+                      effortless and enjoyable by bringing all essential pet
+                      care services to one digital platform. Whether you're a
+                      first-time pet parent or an experienced one, we’ve got you
+                      covered with reliable, top-quality solutions tailored to
+                      your pet’s needs.
+                    </p>
+                  </div>
+                  <div className="w-8/12 mx-auto lg:w-7/12 flex justify-end">
+                    <img src={service_banner_pic} alt="service_banner_pic" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </>
+        ) : location.pathname === "/service-transportation" ? (
+          <>
+            <div className="banner_content px-5 lg:px-0">
+              <div className="max-w-6xl mx-auto relative">
+                <div className="lg:flex">
+                  <div
+                    data-aos="fade-right"
+                    data-aos-duration="2000"
+                    className="w-full lg:w-5/12 lg:py-28 relative z-20"
+                  >
+                    <div className="banner_content_top_shape01_box_inner z-0">
+                      <img
+                        src={banner_content_top_shape01}
+                        alt="banner_content_top_shape01"
+                      />
+                    </div>
+                    <div className="relative">
+                      <div className="IoPawSharp_iner_banner01">
+                        <img
+                          src={IoPawSharp_iner_banner01}
+                          alt="IoPawSharp_iner_banner01"
+                          className=""
+                        />
+                      </div>
+                      <div className="IoPawSharp_inner_banner02">
+                        <img
+                          src={IoPawSharp_inner_banner02}
+                          alt="IoPawSharp_inner_banner02"
+                        />
+                      </div>
+                      <h2 className="text-[25px] leading-[30px] lg:text-[68px] lg:leading-[68px] font-bold font-DM-Serif-Display text-[#003041] pb-2 lg:pb-6 relative z-10">
+                        Services
+                      </h2>
+                    </div>
+                    <p className="text-sm lg:text-base text-[#767676] font-normal pb-0 lg:pb-8">
+                      At <strong>Petjio!</strong>, we make pet ownership
+                      effortless and enjoyable by bringing all essential pet
+                      care services to one digital platform. Whether you're a
+                      first-time pet parent or an experienced one, we’ve got you
+                      covered with reliable, top-quality solutions tailored to
+                      your pet’s needs.
+                    </p>
+                  </div>
+                  <div className="w-8/12 mx-auto lg:w-7/12 flex justify-end">
+                    <img src={service_banner_pic} alt="service_banner_pic" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </>
+        ) : location.pathname === "/service-petmart" ? (
+          <>
+            <div className="banner_content px-5 lg:px-0">
+              <div className="max-w-6xl mx-auto relative">
+                <div className="lg:flex">
+                  <div
+                    data-aos="fade-right"
+                    data-aos-duration="2000"
+                    className="w-full lg:w-5/12 lg:py-28 relative z-20"
+                  >
+                    <div className="banner_content_top_shape01_box_inner z-0">
+                      <img
+                        src={banner_content_top_shape01}
+                        alt="banner_content_top_shape01"
+                      />
+                    </div>
+                    <div className="relative">
+                      <div className="IoPawSharp_iner_banner01">
+                        <img
+                          src={IoPawSharp_iner_banner01}
+                          alt="IoPawSharp_iner_banner01"
+                          className=""
+                        />
+                      </div>
+                      <div className="IoPawSharp_inner_banner02">
+                        <img
+                          src={IoPawSharp_inner_banner02}
+                          alt="IoPawSharp_inner_banner02"
+                        />
+                      </div>
+                      <h2 className="text-[25px] leading-[30px] lg:text-[68px] lg:leading-[68px] font-bold font-DM-Serif-Display text-[#003041] pb-2 lg:pb-6 relative z-10">
+                        Services
+                      </h2>
+                    </div>
+                    <p className="text-sm lg:text-base text-[#767676] font-normal pb-0 lg:pb-8">
+                      At <strong>Petjio!</strong>, we make pet ownership
+                      effortless and enjoyable by bringing all essential pet
+                      care services to one digital platform. Whether you're a
+                      first-time pet parent or an experienced one, we’ve got you
+                      covered with reliable, top-quality solutions tailored to
+                      your pet’s needs.
+                    </p>
+                  </div>
+                  <div className="w-8/12 mx-auto lg:w-7/12 flex justify-end">
+                    <img src={service_banner_pic} alt="service_banner_pic" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </>
+        ) : location.pathname === "/service-petbreeder" ? (
+          <>
+            <div className="banner_content px-5 lg:px-0">
+              <div className="max-w-6xl mx-auto relative">
+                <div className="lg:flex">
+                  <div
+                    data-aos="fade-right"
+                    data-aos-duration="2000"
+                    className="w-full lg:w-5/12 lg:py-28 relative z-20"
+                  >
+                    <div className="banner_content_top_shape01_box_inner z-0">
+                      <img
+                        src={banner_content_top_shape01}
+                        alt="banner_content_top_shape01"
+                      />
+                    </div>
+                    <div className="relative">
+                      <div className="IoPawSharp_iner_banner01">
+                        <img
+                          src={IoPawSharp_iner_banner01}
+                          alt="IoPawSharp_iner_banner01"
+                          className=""
+                        />
+                      </div>
+                      <div className="IoPawSharp_inner_banner02">
+                        <img
+                          src={IoPawSharp_inner_banner02}
+                          alt="IoPawSharp_inner_banner02"
+                        />
+                      </div>
+                      <h2 className="text-[25px] leading-[30px] lg:text-[68px] lg:leading-[68px] font-bold font-DM-Serif-Display text-[#003041] pb-2 lg:pb-6 relative z-10">
+                        Services
+                      </h2>
+                    </div>
+                    <p className="text-sm lg:text-base text-[#767676] font-normal pb-0 lg:pb-8">
+                      At <strong>Petjio!</strong>, we make pet ownership
+                      effortless and enjoyable by bringing all essential pet
+                      care services to one digital platform. Whether you're a
+                      first-time pet parent or an experienced one, we’ve got you
+                      covered with reliable, top-quality solutions tailored to
+                      your pet’s needs.
+                    </p>
+                  </div>
+                  <div className="w-8/12 mx-auto lg:w-7/12 flex justify-end">
+                    <img src={service_banner_pic} alt="service_banner_pic" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </>
+        ) : location.pathname === "/privacy-policy" ? (
+          <>
+            <div className="banner_content px-5 lg:px-0">
+              <div className="max-w-6xl mx-auto relative">
+                <div className="lg:flex">
+                  <div
+                    data-aos="fade-right"
+                    data-aos-duration="2000"
+                    className="w-full lg:w-5/12 lg:py-28 relative z-20"
+                  >
+                    <div className="banner_content_top_shape01_box_inner z-0">
+                      <img
+                        src={banner_content_top_shape01}
+                        alt="banner_content_top_shape01"
+                      />
+                    </div>
+                    <div className="relative">
+                      <div className="IoPawSharp_iner_banner01">
+                        <img
+                          src={IoPawSharp_iner_banner01}
+                          alt="IoPawSharp_iner_banner01"
+                          className=""
+                        />
+                      </div>
+                      <div className="IoPawSharp_inner_banner02">
+                        <img
+                          src={IoPawSharp_inner_banner02}
+                          alt="IoPawSharp_inner_banner02"
+                        />
+                      </div>
+                      <h2 className="text-[25px] leading-[30px] lg:text-[68px] lg:leading-[68px] font-bold font-DM-Serif-Display text-[#003041] pb-2 lg:pb-6 relative z-10">
+                        Privacy Policy
+                      </h2>
+                    </div>
+                    <p className="text-sm lg:text-base text-[#767676] font-normal pb-0 lg:pb-8">
+                      At <strong>Petjio!</strong>, we value your trust and are
+                      committed to protecting your privacy. This Privacy Policy
+                      outlines how we collect, use, and safeguard your
+                      information when you interact with our website, services,
+                      and community.
+                    </p>
+                  </div>
+                  <div className="w-8/12 mx-auto lg:w-7/12 flex justify-end">
+                    <img src={service_banner_pic} alt="service_banner_pic" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </>
         ) : (
           "Other Page"
         )}
@@ -626,6 +1225,210 @@ const Header = () => {
         />
       )}
       {/* Registration Start here */}
+      {/* Registration as Modal Start here */}
+      <Modal
+        size="5xl"
+        show={openRegisterAsModal}
+        onClose={() => setOpenRegisterAsModal(false)}
+      >
+        <Modal.Header className="border-0 absolute right-10 top-10 bg-white rounded-lg p-0 pop_title">
+          &nbsp;
+        </Modal.Header>
+        <Modal.Body>
+          <div className="my-0 lg:my-0 px-0 lg:mx-0 flex justify-center items-center">
+            <div className="w-full my-0 mx-auto">
+              <div className="lg:flex py-8 lg:py-0">
+                <div className="w-full lg:w-6/12 lg:pr-10 lg:pl-4 flex justify-center items-center">
+                  <div className="w-full lg:w-full">
+                    <h1 className="text-center font-medium text-xl lg:text-[30px] leading-[45px] text-black pb-4 lg:pb-6">
+                      Register As
+                    </h1>
+                    <div>
+                      <div className="flex gap-8 justify-center items-center mb-5">
+                        <div>
+                          <button
+                            onClick={() => handleSignup()}
+                            className="border-2 border-[#c6c6c6] hover:border-[#df09a7] rounded-xl overflow-hidden"
+                          >
+                            <img src={users_register} alt="users_register" />
+                          </button>
+                        </div>
+                        <div>
+                          <button
+                            onClick={() => handleSignup()}
+                            className="border-2 border-[#c6c6c6] hover:border-[#df09a7] rounded-xl overflow-hidden"
+                          >
+                            <img
+                              src={warrior_register}
+                              alt="warrior_register"
+                            />
+                          </button>
+                        </div>
+                      </div>
+                      <div className="flex gap-8 justify-center items-center mb-5">
+                        <button
+                          onClick={() => handleRegisterAsServicesModal()}
+                          className="border-2 border-[#c6c6c6] hover:border-[#df09a7] rounded-xl overflow-hidden"
+                        >
+                          <img
+                            src={services_register}
+                            alt="services_register"
+                          />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div className="w-6/12 bg-cover hidden lg:block">
+                  <img src={LoginImg} alt="LoginImg" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </Modal.Body>
+      </Modal>
+      {/* Registration as Modal Ends here */}
+
+      {/* Registration as Service Modal Start here */}
+      <Modal
+        size="5xl"
+        show={openRegisterAsServiceModal}
+        onClose={() => setOpenRegisterAsServiceModal(false)}
+      >
+        <Modal.Header className="border-0 absolute right-10 top-10 bg-white rounded-lg p-0 pop_title">
+          &nbsp;
+        </Modal.Header>
+        <Modal.Body>
+          <div className="my-0 lg:my-0 px-0 lg:mx-0 flex justify-center items-center">
+            <div className="w-full my-0 mx-auto">
+              <div className="lg:flex py-8 lg:py-0">
+                <div className="w-full lg:w-6/12 lg:pr-10 lg:pl-4 flex justify-center items-center">
+                  <div className="w-full lg:w-full">
+                    <div className="relative">
+                      <div className="absolute left-0 top-2">
+                        <button
+                          onClick={handleBackServiceRegisterModal}
+                          className="text-[#ff59d8] text-2xl bg-white hover:bg-black rounded-full p-1"
+                        >
+                          <IoArrowBackOutline />
+                        </button>
+                      </div>
+                      <h1 className="text-center font-medium text-xl lg:text-[30px] leading-[45px] text-black pb-4 lg:pb-12">
+                        Register As
+                      </h1>
+                    </div>
+                    <div>
+                      <div className="flex gap-4 justify-center items-center mb-3">
+                        <div>
+                          <button
+                            onClick={handleRegisterAsServicesItemModal}
+                            className="border-2 border-[#c6c6c6] hover:border-[#df09a7] rounded-xl overflow-hidden"
+                          >
+                            <img src={VetIcon} alt="VetIcon" />
+                          </button>
+                        </div>
+                        <div>
+                          <button className="border-2 border-[#c6c6c6] hover:border-[#df09a7] rounded-xl overflow-hidden">
+                            <img src={GroomingIcon} alt="GroomingIcon" />
+                          </button>
+                        </div>
+                        <div>
+                          <button className="border-2 border-[#c6c6c6] hover:border-[#df09a7] rounded-xl overflow-hidden">
+                            <img src={TrainingIcon} alt="TrainingIcon" />
+                          </button>
+                        </div>
+                      </div>
+                      <div className="flex gap-4 justify-center items-center mb-3">
+                        <div>
+                          <button className="border-2 border-[#c6c6c6] hover:border-[#df09a7] rounded-xl overflow-hidden">
+                            <img src={BoardingIcon} alt="BoardingIcon" />
+                          </button>
+                        </div>
+                        <div>
+                          <button className="border-2 border-[#c6c6c6] hover:border-[#df09a7] rounded-xl overflow-hidden">
+                            <img src={WalkingIcon} alt="WalkingIcon" />
+                          </button>
+                        </div>
+                        <div>
+                          <button className="border-2 border-[#c6c6c6] hover:border-[#df09a7] rounded-xl overflow-hidden">
+                            <img src={SittingIcon} alt="SittingIcon" />
+                          </button>
+                        </div>
+                      </div>
+                      <div className="flex gap-4 justify-center items-center mb-3">
+                        <div>
+                          <button className="border-2 border-[#c6c6c6] hover:border-[#df09a7] rounded-xl overflow-hidden">
+                            <img
+                              src={TransportationIcon}
+                              alt="TransportationIcon"
+                            />
+                          </button>
+                        </div>
+                        <div>
+                          <button className="border-2 border-[#c6c6c6] hover:border-[#df09a7] rounded-xl overflow-hidden">
+                            <img src={ParaVetIcon} alt="ParaVetIcon" />
+                          </button>
+                        </div>
+                        <div>
+                          <button className="border-2 border-[#c6c6c6] hover:border-[#df09a7] rounded-xl overflow-hidden">
+                            <img src={PetmartIcon} alt="PetmartIcon" />
+                          </button>
+                        </div>
+                      </div>
+                      <div className="flex gap-4 justify-center items-center mb-3">
+                        <div className="w-[128px]">
+                          <button className="border-2 border-[#c6c6c6] hover:border-[#df09a7] rounded-xl overflow-hidden">
+                            <img src={BreederIcon} alt="BreederIcon" />
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div className="w-6/12 bg-cover hidden lg:block">
+                  <img src={LoginImg} alt="LoginImg" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </Modal.Body>
+      </Modal>
+      {/* Registration as Service Modal Ends here */}
+
+      {/* Registration as Service Item Modal Start here */}
+      <Modal
+        size="5xl"
+        show={openRegisterAsServiceItemModal}
+        onClose={() => setOpenRegisterAsServiceItemModal(false)}
+      >
+        <Modal.Header className="border-0 absolute right-10 top-10 bg-white rounded-lg p-0 pop_title">
+          &nbsp;
+        </Modal.Header>
+        <Modal.Body>
+          <div className="my-0 lg:my-0 px-0 lg:mx-0 flex justify-center items-center">
+            <div className="w-full my-0 mx-auto">
+              <div className="lg:flex py-8 lg:py-0">
+                <div className="w-full lg:w-6/12 lg:pr-10 lg:pl-4 flex justify-center items-center">
+                  <div className="w-full lg:w-full">
+                    <h1 className="text-center font-medium text-xl lg:text-[25px] leading-[45px] text-black pb-4 lg:pb-6">
+                      Register As Veterinary
+                    </h1>
+                    <div>
+                      <p className="text-center">
+                        Form copy from normal registration
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div className="w-6/12 bg-cover hidden lg:block">
+                  <img src={LoginImg} alt="LoginImg" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </Modal.Body>
+      </Modal>
+      {/* Registration as Service Item Modal Ends here */}
     </>
   );
 };

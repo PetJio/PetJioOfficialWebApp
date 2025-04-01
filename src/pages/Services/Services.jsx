@@ -73,11 +73,14 @@ const Services = () => {
                       Veterinary
                     </h3>
                     <p className="text-[#5C5C5C] text-xs leading-[18px] font-normal pb-2">
-                      we provide expert veterinary care to keep your pets
-                      healthy and happy. From routine checkups to emergency
-                      treatments, our dedicated team ensures your...
+                      When they’re unwell, you worry just like a parent. Our
+                      compassionate vets ensure your pet gets expert care, so
+                      you can have peace of mind.
                     </p>
-                    <Link className="text-[#FD912F] hover:text-[#5C5C5C] text-xs font-medium flex justify-center items-center gap-1">
+                    <Link
+                      to="/service-veterinary"
+                      className="text-[#FD912F] hover:text-[#5C5C5C] text-xs font-medium flex justify-center items-center gap-1"
+                    >
                       Read More <FaArrowRight />
                     </Link>
                   </div>
@@ -95,12 +98,14 @@ const Services = () => {
                       Training
                     </h3>
                     <p className="text-[#5C5C5C] text-xs leading-[18px] font-normal pb-2">
-                      Help your pet learn good manners, obedience, and social
-                      skills with our professional training programs. Whether
-                      it’s basic commands, behavioral correction, or advanced
-                      training..
+                      Every "sit" and "stay" is a step toward understanding. We
+                      help strengthen the bond between you and your pet through
+                      gentle, reward-based training.
                     </p>
-                    <Link className="text-[#DF09A7] hover:text-[#5C5C5C] text-xs font-medium flex justify-center items-center gap-1">
+                    <Link
+                      to="/service-training"
+                      className="text-[#DF09A7] hover:text-[#5C5C5C] text-xs font-medium flex justify-center items-center gap-1"
+                    >
                       Read More <FaArrowRight />
                     </Link>
                   </div>
@@ -118,12 +123,14 @@ const Services = () => {
                       Grooming
                     </h3>
                     <p className="text-[#5C5C5C] text-xs leading-[18px] font-normal pb-2">
-                      Keep your pet looking and feeling their best with our
-                      expert grooming services. From baths and haircuts to nail
-                      trimming & ear cleaning, we ensure a stress-free &
-                      comfortable experience...
+                      It’s not just about looking good but about feeling loved.
+                      We treat every grooming session like a warm hug, keeping
+                      your pet happy and comfortable.
                     </p>
-                    <Link className="text-[#58B9D0] hover:text-[#5C5C5C] text-xs font-medium flex justify-center items-center gap-1">
+                    <Link
+                      to="/service-grooming"
+                      className="text-[#58B9D0] hover:text-[#5C5C5C] text-xs font-medium flex justify-center items-center gap-1"
+                    >
                       Read More <FaArrowRight />
                     </Link>
                   </div>
@@ -141,11 +148,14 @@ const Services = () => {
                       Walking
                     </h3>
                     <p className="text-[#5C5C5C] text-xs leading-[18px] font-normal pb-2">
-                      Give your pet the exercise and fresh air they need with
-                      our professional dog walking services. We ensure your
-                      furry friend stays active, socialized, and happy...
+                      Life gets busy, but their happiness shouldn’t wait. We
+                      give your pet the fresh air, exercise, and love they need,
+                      just like you would.
                     </p>
-                    <Link className="text-[#3F892E] hover:text-[#5C5C5C] text-xs font-medium flex justify-center items-center gap-1">
+                    <Link
+                      to="/service-walking"
+                      className="text-[#3F892E] hover:text-[#5C5C5C] text-xs font-medium flex justify-center items-center gap-1"
+                    >
                       Read More <FaArrowRight />
                     </Link>
                   </div>
@@ -169,7 +179,10 @@ const Services = () => {
                       overnight stays, our dedicated team ensures your pet gets
                       the love and attention...
                     </p>
-                    <Link className="text-[#F8B930] hover:text-[#5C5C5C] text-xs font-medium flex justify-center items-center gap-1">
+                    <Link
+                      to="/service-sitting"
+                      className="text-[#F8B930] hover:text-[#5C5C5C] text-xs font-medium flex justify-center items-center gap-1"
+                    >
                       Read More <FaArrowRight />
                     </Link>
                   </div>
@@ -192,7 +205,10 @@ const Services = () => {
                       an extended stay, We ensures your pet is cared for with
                       love and attention...
                     </p>
-                    <Link className="text-[#9747FF] hover:text-[#5C5C5C] text-xs font-medium flex justify-center items-center gap-1">
+                    <Link
+                      to="/service-boarding"
+                      className="text-[#9747FF] hover:text-[#5C5C5C] text-xs font-medium flex justify-center items-center gap-1"
+                    >
                       Read More <FaArrowRight />
                     </Link>
                   </div>
@@ -215,7 +231,10 @@ const Services = () => {
                       assistance, trained professionals ensure your pet receives
                       the best attention...
                     </p>
-                    <Link className="text-[#87B500] hover:text-[#5C5C5C] text-xs font-medium flex justify-center items-center gap-1">
+                    <Link
+                      to="/service-paravet"
+                      className="text-[#87B500] hover:text-[#5C5C5C] text-xs font-medium flex justify-center items-center gap-1"
+                    >
                       Read More <FaArrowRight />
                     </Link>
                   </div>
@@ -241,7 +260,10 @@ const Services = () => {
                       trip or a long-distance journey, we ensures their safety
                       at every step...
                     </p>
-                    <Link className="text-[#1341B4] hover:text-[#5C5C5C] text-xs font-medium flex justify-center items-center gap-1">
+                    <Link
+                      to="/service-transportation"
+                      className="text-[#1341B4] hover:text-[#5C5C5C] text-xs font-medium flex justify-center items-center gap-1"
+                    >
                       Read More <FaArrowRight />
                     </Link>
                   </div>
@@ -264,7 +286,10 @@ const Services = () => {
                       curated products ensure your pet stays happy, healthy, and
                       well cared for...
                     </p>
-                    <Link className="text-[#3F892E] hover:text-[#5C5C5C] text-xs font-medium flex justify-center items-center gap-1">
+                    <Link
+                      to="/service-petmart"
+                      className="text-[#3F892E] hover:text-[#5C5C5C] text-xs font-medium flex justify-center items-center gap-1"
+                    >
                       Read More <FaArrowRight />
                     </Link>
                   </div>
@@ -287,7 +312,10 @@ const Services = () => {
                       breeding and expert guidance, We ensures you bring home a
                       happy & thriving companion..
                     </p>
-                    <Link className="text-[#DF09A7] hover:text-[#5C5C5C] text-xs font-medium flex justify-center items-center gap-1">
+                    <Link
+                      to="/service-petbreeder"
+                      className="text-[#DF09A7] hover:text-[#5C5C5C] text-xs font-medium flex justify-center items-center gap-1"
+                    >
                       Read More <FaArrowRight />
                     </Link>
                   </div>

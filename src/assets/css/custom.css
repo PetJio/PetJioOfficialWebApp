@@ -669,6 +669,18 @@ body {
   top: -100px;
 }
 
+.bird02_box {
+  position: absolute;
+  left: -60px;
+  top: 0;
+}
+
+.cat02_box {
+  position: absolute;
+  left: 0;
+  bottom: 26%;
+}
+
 .secvice_section .slick-dots li button:before {
   font-family: 'slick';
   font-size: 12px;
@@ -820,6 +832,25 @@ body {
   animation: moverup 1s infinite alternate; 
 }
 
+.birdsmall_banner01 img {
+  -webkit-animation: moverup 1s infinite alternate;
+  animation: moverup 1s infinite alternate;
+}
+.catsmall_banner01 img {
+  -webkit-animation: moverup 1s infinite alternate;
+  animation: moverup 1s infinite alternate;
+}
+
+.bird02_box img {
+  -webkit-animation: moverup 1s infinite alternate;
+  animation: moverup 1s infinite alternate;
+}
+
+.cat02_box img {
+  -webkit-animation: moverup 1s infinite alternate;
+  animation: moverup 1s infinite alternate;
+}
+
 
 @keyframes mover {
   0% {
@@ -852,6 +883,7 @@ body {
   -webkit-animation: mover99 1s infinite alternate;
   animation: mover99 1s infinite alternate;
 }
+
 @keyframes mover99 {
   0% {
     transform: translateY(0);
@@ -912,6 +944,17 @@ body {
 }
 
 /*  */
+
+.birdsmall_banner01 {
+  position: absolute;
+  right: 44%;
+  bottom: 50px;
+}
+.catsmall_banner01 {
+  position: absolute;
+  right: 5%;
+  bottom: -100px;
+}
 
 .IoPawSharp_banner01 {
   position: absolute;
@@ -1198,6 +1241,19 @@ body {
   }
 
   /*  */
+
+  .birdsmall_banner01 {
+    display: none;
+  }
+  .catsmall_banner01 {
+    display: none;
+  }
+  .bird02_box {
+    display: none;
+  }
+  .cat02_box {
+    display: none;
+  }
 
 
 }

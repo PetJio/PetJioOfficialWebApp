@@ -17,6 +17,7 @@ import {
   mission_vission_img,
   mohammad_shadab_img,
   pratik_sen_img,
+  ritu_img,
   satyajit_sen_img,
   suvendu_das_img,
 } from "../../assets/images/images";
@@ -193,6 +194,10 @@ const AboutUs = () => {
               <p className="text-xl lg:text-2xl text-[#363636] font-semibold">
                 Pratik Sen
               </p>
+              <p className="text-sm text-[#5C5C5C]">
+                A marketing and advertising specialist with 24+ years of
+                experience
+              </p>
             </div>
             <div className="bg-white p-4 shadow-xl rounded-xl text-center mx-auto lg:mx-0 w-8/12 lg:w-3/12 mb-4 lg:mb-0">
               <div className="mb-3">
@@ -204,6 +209,10 @@ const AboutUs = () => {
               </div>
               <p className="text-xl lg:text-2xl text-[#363636] font-semibold">
                 Satyajit Sen
+              </p>
+              <p className="text-sm text-[#5C5C5C]">
+                A strategic marketing leader, He expertises in e-commerce,
+                search, social, and more...
               </p>
             </div>
             <div className="bg-white p-4 shadow-xl rounded-xl text-center mx-auto lg:mx-0 w-8/12 lg:w-3/12 mb-4 lg:mb-0">
@@ -217,12 +226,16 @@ const AboutUs = () => {
               <p className="text-xl lg:text-2xl text-[#363636] font-semibold">
                 Mohammad Shadab
               </p>
+              <p className="text-sm text-[#5C5C5C]">
+                He specializes in software development, cloud computing, With
+                years of experience
+              </p>
             </div>
           </div>
           <div
             data-aos="fade-up"
             data-aos-duration="2000"
-            className="lg:flex justify-center items-center gap-8"
+            className="lg:flex justify-center items-center gap-8 mb-8"
           >
             <div className="bg-white p-4 shadow-xl rounded-xl text-center mx-auto lg:mx-0 w-8/12 lg:w-3/12 mb-4 lg:mb-0">
               <div className="mb-3">
@@ -234,6 +247,10 @@ const AboutUs = () => {
               </div>
               <p className="text-xl lg:text-2xl text-[#363636] font-semibold">
                 Dipankar Dey
+              </p>
+              <p className="text-sm text-[#5C5C5C]">
+                A devoted animal rescuer, has spent over 20 years working on
+                animal rescue and welfare
               </p>
             </div>
             <div className="bg-white p-4 shadow-xl rounded-xl text-center mx-auto lg:mx-0 w-8/12 lg:w-3/12 mb-4 lg:mb-0">
@@ -247,6 +264,10 @@ const AboutUs = () => {
               <p className="text-xl lg:text-2xl text-[#363636] font-semibold">
                 Suvendu Das
               </p>
+              <p className="text-sm text-[#5C5C5C]">
+                An expert in web development, automation, and AI, with 16+ years
+                of experience
+              </p>
             </div>
             <div className="bg-white p-4 shadow-xl rounded-xl text-center mx-auto lg:mx-0 w-8/12 lg:w-3/12 mb-4 lg:mb-0">
               <div className="mb-3">
@@ -258,6 +279,32 @@ const AboutUs = () => {
               </div>
               <p className="text-xl lg:text-2xl text-[#363636] font-semibold">
                 Apurba Ruidas
+              </p>
+              <p className="text-sm text-[#5C5C5C]">
+                A versatile software developer, specializes in web, mobile, and
+                desktop applications.{" "}
+              </p>
+            </div>
+          </div>
+          <div
+            data-aos="fade-up"
+            data-aos-duration="2000"
+            className="lg:flex justify-center items-center gap-8"
+          >
+            <div className="bg-white p-4 shadow-xl rounded-xl text-center mx-auto lg:mx-0 w-8/12 lg:w-3/12 mb-4 lg:mb-0">
+              <div className="mb-3">
+                <img
+                  src={ritu_img}
+                  alt="ritu_img"
+                  className="w-full rounded-xl"
+                />
+              </div>
+              <p className="text-xl lg:text-2xl text-[#363636] font-semibold pb-1">
+                Rituparna Paul
+              </p>
+              <p className="text-sm text-[#5C5C5C]">
+                A dedicated Paravet, specializes in animal patient care, with
+                years of experience at ADF for Abala
               </p>
             </div>
           </div>

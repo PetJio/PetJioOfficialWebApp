@@ -146,8 +146,47 @@ import gal09 from "../imagesource/gal09.png";
 import gallery_right from "../imagesource/gallery_right.png";
 import gallery_left from "../imagesource/gallery_left.png";
 import apurbo_img from "../imagesource/apurbo_img.png";
+import veterinary_img from "../imagesource/veterinary_img.png";
+import ritu_img from "../imagesource/ritu_img.png";
+import users_register from "../imagesource/users_register.png";
+import services_register from "../imagesource/services_register.png";
+import warrior_register from "../imagesource/warrior_register.png";
+
+import VetIcon from "../imagesource/services/Vet.png";
+import GroomingIcon from "../imagesource/services/Grooming.png";
+import TrainingIcon from "../imagesource/services/Training.png";
+import BoardingIcon from "../imagesource/services/Boarding.png";
+import WalkingIcon from "../imagesource/services/Walking.png";
+import SittingIcon from "../imagesource/services/Sitting.png";
+import TransportationIcon from "../imagesource/services/Transportation.png";
+import ParaVetIcon from "../imagesource/services/ParaVet.png";
+import PetmartIcon from "../imagesource/services/Petmart.png";
+import BreederIcon from "../imagesource/services/Breeder.png";
+import bird01 from "../imagesource/bird01.png";
+import bird02 from "../imagesource/bird02.png";
+import cat01 from "../imagesource/cat01.png";
+import cat02 from "../imagesource/cat02.png";
 
 export {
+  bird01,
+  bird02,
+  cat01,
+  cat02,
+  VetIcon,
+  GroomingIcon,
+  TrainingIcon,
+  BoardingIcon,
+  WalkingIcon,
+  SittingIcon,
+  TransportationIcon,
+  ParaVetIcon,
+  PetmartIcon,
+  BreederIcon,
+  users_register,
+  services_register,
+  warrior_register,
+  ritu_img,
+  veterinary_img,
   apurbo_img,
   gallery_right,
   gallery_left,

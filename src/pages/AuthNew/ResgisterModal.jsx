@@ -7,6 +7,7 @@ import { useForm } from "react-hook-form";
 import { useDispatch } from "react-redux";
 import { registerUser } from "../../reducers/AuthSlice";
 import { toast } from "react-toastify";
+import { FaFacebookF } from "react-icons/fa6";
 
 const RegisterModal = ({
   openRegistrationModal,
@@ -171,10 +172,14 @@ const RegisterModal = ({
                           Or Continue With
                         </p>
                       </div>
-                      <div className="flex justify-center items-center mt-4">
+                      <div className="flex justify-center items-center mt-4 gap-4">
                         <div className="flex justify-center items-center border border-[#747474] px-4 py-2 rounded-md">
                           <FcGoogle className="text-2xl mr-1.5" />
                           <p className="text-black text-base">Google</p>
+                        </div>
+                        <div className="flex justify-center items-center border border-[#747474] px-4 py-2 rounded-md">
+                          <FaFacebookF className="text-xl mr-1.5 text-[#45619d]" />
+                          <p className="text-black text-base">Facebook</p>
                         </div>
                       </div>
                       {error && (

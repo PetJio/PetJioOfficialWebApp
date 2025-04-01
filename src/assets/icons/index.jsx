@@ -66,7 +66,12 @@ import {
   FaFacebookF,
 } from "react-icons/fa";
 
-import { IoChevronBack, IoLayers, IoCloseCircleOutline } from "react-icons/io5";
+import {
+  IoChevronBack,
+  IoLayers,
+  IoCloseCircleOutline,
+  IoArrowBackOutline,
+} from "react-icons/io5";
 
 import { FiAlignLeft, FiHome } from "react-icons/fi";
 
@@ -83,6 +88,7 @@ import {
 import { GiToken, GiHamburgerMenu } from "react-icons/gi";
 
 export {
+  IoArrowBackOutline,
   GiHamburgerMenu,
   FaArrowRight,
   BsInstagram,

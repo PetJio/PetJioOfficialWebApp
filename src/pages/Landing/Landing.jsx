@@ -11,10 +11,12 @@ import {
   aboutImg,
   awardsIcon,
   banner_bottom_shape01,
+  bird02,
   blog01,
   blog02,
   blog03,
   Boarding_icon,
+  cat02,
   chooseDog,
   groomingIcon,
   groupIcon,
@@ -181,11 +183,14 @@ const Landing = () => {
                         Veterinary
                       </h3>
                       <p className="text-[#5C5C5C] text-xs leading-[18px] font-normal pb-2">
-                        we provide expert veterinary care to keep your pets
-                        healthy and happy. From routine checkups to emergency
-                        treatments, our dedicated team ensures your...
+                        When they’re unwell, you worry just like a parent. Our
+                        compassionate vets ensure your pet gets expert care, so
+                        you can have peace of mind.
                       </p>
-                      <Link className="text-[#FD912F] hover:text-[#5C5C5C] text-xs font-medium flex justify-center items-center gap-1">
+                      <Link
+                        to="/service-veterinary"
+                        className="text-[#FD912F] hover:text-[#5C5C5C] text-xs font-medium flex justify-center items-center gap-1"
+                      >
                         Read More <FaArrowRight />
                       </Link>
                     </div>
@@ -199,12 +204,14 @@ const Landing = () => {
                         Training
                       </h3>
                       <p className="text-[#5C5C5C] text-xs leading-[18px] font-normal pb-2">
-                        Help your pet learn good manners, obedience, and social
-                        skills with our professional training programs. Whether
-                        it’s basic commands, behavioral correction, or advanced
-                        training..
+                        Every "sit" and "stay" is a step toward understanding.
+                        We help strengthen the bond between you and your pet
+                        through gentle, reward-based training.
                       </p>
-                      <Link className="text-[#DF09A7] hover:text-[#5C5C5C] text-xs font-medium flex justify-center items-center gap-1">
+                      <Link
+                        to="/service-training"
+                        className="text-[#DF09A7] hover:text-[#5C5C5C] text-xs font-medium flex justify-center items-center gap-1"
+                      >
                         Read More <FaArrowRight />
                       </Link>
                     </div>
@@ -218,12 +225,14 @@ const Landing = () => {
                         Grooming
                       </h3>
                       <p className="text-[#5C5C5C] text-xs leading-[18px] font-normal pb-2">
-                        Keep your pet looking and feeling their best with our
-                        expert grooming services. From baths and haircuts to
-                        nail trimming & ear cleaning, we ensure a stress-free &
-                        comfortable experience...
+                        It’s not just about looking good but about feeling
+                        loved. We treat every grooming session like a warm hug,
+                        keeping your pet happy and comfortable.
                       </p>
-                      <Link className="text-[#58B9D0] hover:text-[#5C5C5C] text-xs font-medium flex justify-center items-center gap-1">
+                      <Link
+                        to="/service-grooming"
+                        className="text-[#58B9D0] hover:text-[#5C5C5C] text-xs font-medium flex justify-center items-center gap-1"
+                      >
                         Read More <FaArrowRight />
                       </Link>
                     </div>
@@ -237,11 +246,14 @@ const Landing = () => {
                         Walking
                       </h3>
                       <p className="text-[#5C5C5C] text-xs leading-[18px] font-normal pb-2">
-                        Give your pet the exercise and fresh air they need with
-                        our professional dog walking services. We ensure your
-                        furry friend stays active, socialized, and happy...
+                        Life gets busy, but their happiness shouldn’t wait. We
+                        give your pet the fresh air, exercise, and love they
+                        need, just like you would.
                       </p>
-                      <Link className="text-[#3F892E] hover:text-[#5C5C5C] text-xs font-medium flex justify-center items-center gap-1">
+                      <Link
+                        to="/service-walking"
+                        className="text-[#3F892E] hover:text-[#5C5C5C] text-xs font-medium flex justify-center items-center gap-1"
+                      >
                         Read More <FaArrowRight />
                       </Link>
                     </div>
@@ -261,7 +273,10 @@ const Landing = () => {
                         to overnight stays, our dedicated team ensures your pet
                         gets the love and attention...
                       </p>
-                      <Link className="text-[#F8B930] hover:text-[#5C5C5C] text-xs font-medium flex justify-center items-center gap-1">
+                      <Link
+                        to="/service-sitting"
+                        className="text-[#F8B930] hover:text-[#5C5C5C] text-xs font-medium flex justify-center items-center gap-1"
+                      >
                         Read More <FaArrowRight />
                       </Link>
                     </div>
@@ -280,7 +295,10 @@ const Landing = () => {
                         stay or an extended stay, We ensures your pet is cared
                         for with love and attention...
                       </p>
-                      <Link className="text-[#9747FF] hover:text-[#5C5C5C] text-xs font-medium flex justify-center items-center gap-1">
+                      <Link
+                        to="/service-boarding"
+                        className="text-[#9747FF] hover:text-[#5C5C5C] text-xs font-medium flex justify-center items-center gap-1"
+                      >
                         Read More <FaArrowRight />
                       </Link>
                     </div>
@@ -299,7 +317,10 @@ const Landing = () => {
                         first-aid assistance, trained professionals ensure your
                         pet receives the best attention...
                       </p>
-                      <Link className="text-[#87B500] hover:text-[#5C5C5C] text-xs font-medium flex justify-center items-center gap-1">
+                      <Link
+                        to="/service-paravet"
+                        className="text-[#87B500] hover:text-[#5C5C5C] text-xs font-medium flex justify-center items-center gap-1"
+                      >
                         Read More <FaArrowRight />
                       </Link>
                     </div>
@@ -321,7 +342,10 @@ const Landing = () => {
                         routine trip or a long-distance journey, we ensures
                         their safety at every step...
                       </p>
-                      <Link className="text-[#1341B4] hover:text-[#5C5C5C] text-xs font-medium flex justify-center items-center gap-1">
+                      <Link
+                        to="/service-transportation"
+                        className="text-[#1341B4] hover:text-[#5C5C5C] text-xs font-medium flex justify-center items-center gap-1"
+                      >
                         Read More <FaArrowRight />
                       </Link>
                     </div>
@@ -340,7 +364,10 @@ const Landing = () => {
                         carefully curated products ensure your pet stays happy,
                         healthy, and well cared for...
                       </p>
-                      <Link className="text-[#3F892E] hover:text-[#5C5C5C] text-xs font-medium flex justify-center items-center gap-1">
+                      <Link
+                        to="/service-petmart"
+                        className="text-[#3F892E] hover:text-[#5C5C5C] text-xs font-medium flex justify-center items-center gap-1"
+                      >
                         Read More <FaArrowRight />
                       </Link>
                     </div>
@@ -359,7 +386,10 @@ const Landing = () => {
                         ethical breeding and expert guidance, We ensures you
                         bring home a happy & thriving companion..
                       </p>
-                      <Link className="text-[#DF09A7] hover:text-[#5C5C5C] text-xs font-medium flex justify-center items-center gap-1">
+                      <Link
+                        to="/service-petbreeder"
+                        className="text-[#DF09A7] hover:text-[#5C5C5C] text-xs font-medium flex justify-center items-center gap-1"
+                      >
                         Read More <FaArrowRight />
                       </Link>
                     </div>
@@ -385,6 +415,12 @@ const Landing = () => {
           </div>
           <div className="IoPawShar02_box">
             <img src={IoPawSharp02} alt="IoPawSharp02" />
+          </div>
+          <div className="bird02_box">
+            <img src={bird02} alt="bird02" />
+          </div>
+          <div className="cat02_box">
+            <img src={cat02} alt="cat02" />
           </div>
           <div className="lg:flex gap-8 px-4 lg:px-0">
             <div
@@ -425,7 +461,7 @@ const Landing = () => {
                 </h2>
               </div>
               <p className="text-[#636363] text-sm lg:text-[18px] lg:leading-[26px] font-normal pb-8">
-                AWelcome to <strong>Petjio!</strong>, the ideal pet care world
+                A Welcome to <strong>Petjio!</strong>, the ideal pet care world
                 that combines love, technology, and convenience. We are more
                 than just another pet service; we are a comprehensive, one-stop
                 shop for all your pet's needs. From excellent pet items to
@@ -485,7 +521,7 @@ const Landing = () => {
                       High-Quality Product Offerings
                     </h3>
                     <p className="text-white text-sm font-medium pb-2">
-                      PetJIo encompasses the wide range of responsibilities and
+                      Petjio! encompasses the wide range of responsibilities and
                       practices
                     </p>
                   </div>
@@ -496,10 +532,10 @@ const Landing = () => {
                       <FaPersonBreastfeeding className="text-3xl" />
                     </div>
                     <h3 className="text-black text-xl font-medium pb-2">
-                      The PetJio Cares Excellent Service
+                      The Petjio! Cares Excellent Service
                     </h3>
                     <p className="text-[#A5A4A4] text-sm font-medium pb-2">
-                      PetJIo encompasses the wide range of responsibilities and
+                      Petjio! encompasses the wide range of responsibilities and
                       practices
                     </p>
                   </div>
@@ -564,11 +600,13 @@ const Landing = () => {
               </div>
               <div className="p-4 text-center">
                 <h3 className="text-[18px] text-[#363636] font-semibold pb-2">
-                  Tips & Tricks for a Well-Behaved Pet
+                  7 Ways Your Dog Says "I Love You" Without Words
                 </h3>
                 <p className="text-[#616161] text-sm font-medium">
-                  From house training and leash manners to socialization and
-                  advanced commands, PetJio Training offers expert advice..
+                  Dogs don’t need words to express their love—they show it in a
+                  thousand little ways every single day. As pet parents,
+                  understanding these signs can strengthen our bond with them
+                  and help us provide better care.
                 </p>
               </div>
             </div>
@@ -578,11 +616,12 @@ const Landing = () => {
               </div>
               <div className="p-4 text-center">
                 <h3 className="text-[18px] text-[#363636] font-semibold pb-2">
-                  Tips & Tricks for a Well-Behaved Pet
+                  6 Surprising Ways Cats Show Love (That You Might Be Missing!)
                 </h3>
                 <p className="text-[#616161] text-sm font-medium">
-                  From house training and leash manners to socialization and
-                  advanced commands, PetJio Training offers expert advice..
+                  Cats have a reputation for being independent, but they love
+                  deeply—just in their own unique way. Here’s how to tell when
+                  your feline friend truly adores you.
                 </p>
               </div>
             </div>
@@ -592,11 +631,12 @@ const Landing = () => {
               </div>
               <div className="p-4 text-center">
                 <h3 className="text-[18px] text-[#363636] font-semibold pb-2">
-                  Tips & Tricks for a Well-Behaved Pet
+                  5 Essential Tips for Keeping Your Pet Bird Happy and Healthy
                 </h3>
                 <p className="text-[#616161] text-sm font-medium">
-                  From house training and leash manners to socialization and
-                  advanced commands, PetJio Training offers expert advice..
+                  Birds may be small, but they have big personalities and even
+                  bigger needs! Here’s how to ensure your feathered friend stays
+                  happy, healthy, and full of life.
                 </p>
               </div>
             </div>

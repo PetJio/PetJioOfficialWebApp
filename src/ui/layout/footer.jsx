@@ -151,6 +151,14 @@ const Footer = () => {
                     FAQs
                   </Link>
                 </li>
+                <li>
+                  <Link
+                    to="/privacy-policy"
+                    className="text-sm leading-[25px] text-white font-medium pb-3 block hover:text-[#4494A8]"
+                  >
+                    Privacy Policy
+                  </Link>
+                </li>
               </ul>
             </div>
 
@@ -171,7 +179,7 @@ const Footer = () => {
                 <h4 className="text-sm text-white font-medium pb-1 block">
                   Email:
                 </h4>
-                <p className="text-xs text-white">e5xfd@indigobook.com</p>
+                <p className="text-xs text-white">registeratpetjio.in</p>
               </div>
               <div className="mt-8">
                 <ul className="flex justify-center lg:justify-start gap-5">
@@ -209,11 +217,21 @@ const Footer = () => {
         </div>
       </div>
       {/* Footer bottom start here */}
-      <div className="justify-between items-center mt-2 text-center border-t border-[#373737]">
-        <div className="py-6">
-          <p className="text-sm text-white font-normal">
-            Copyright © 2025 pawshpetcare All rights reserved.
-          </p>
+      <div className="mt-2 text-center border-t border-[#373737]">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex justify-between items-center py-5">
+            <div>
+              <p className="text-sm text-white font-normal">
+                Copyright © 2025 Petjio! All rights reserved.
+              </p>
+            </div>
+            <div>
+              <p className="text-sm text-white font-normal">
+                Visitors Count:{" "}
+                <strong className="text-[#df09a7]">2,00,000</strong>
+              </p>
+            </div>
+          </div>
         </div>
       </div>
       {/* Footer bottom ends here */}
