@@ -154,9 +154,9 @@ const Landing = () => {
               data-aos-duration="1000"
               className="section_title_area w-7/12 mx-auto pb-4 lg:pb-12"
             >
-              <p className="text-center font-medium text-base lg:text-2xl text-[#FD912F] pb-3">
-                OUR SERVICES
-              </p>
+              {/*<p className="text-center font-medium text-base lg:text-2xl text-[#FD912F] pb-3">*/}
+              {/*  OUR SERVICES*/}
+              {/*</p>*/}
               <h2 className="text-[#003041] text-[25px] leading-[35px] lg:text-[48px] lg:leading-[58px] font-semibold text-center">
                 Quality Services For Your Pet’s
               </h2>
@@ -453,9 +453,9 @@ const Landing = () => {
               className="lg:w-6/12"
             >
               <div className="section_title_area pb-6">
-                <p className="font-medium text-base lg:text-2xl text-[#FD912F] pb-3">
-                  ABOUT US
-                </p>
+                {/*<p className="font-medium text-base lg:text-2xl text-[#FD912F] pb-3">*/}
+                {/*  ABOUT US*/}
+                {/*</p>*/}
                 <h2 className="text-[#003041] text-[25px] leading-[35px] lg:text-[48px] lg:leading-[58px] font-semibold">
                   Pawsibly, the best approach to pet care!
                 </h2>
@@ -582,9 +582,9 @@ const Landing = () => {
             data-aos-duration="1000"
             className="section_title_area w-full lg:w-7/12 mx-auto pb-12"
           >
-            <p className="text-center font-medium text-base lg:text-2xl text-[#FD912F] pb-3">
-              BLOGS AND NEWS
-            </p>
+            {/*<p className="text-center font-medium text-base lg:text-2xl text-[#FD912F] pb-3">*/}
+            {/*  BLOGS AND NEWS*/}
+            {/*</p>*/}
             <h2 className="text-[#003041] text-[25px] leading-[35px] lg:text-[48px] lg:leading-[58px] font-semibold text-center">
               Recent Articles
             </h2>
@@ -663,9 +663,9 @@ const Landing = () => {
                 />
               </div>
               <div className="section_title_area pb-10 text-center lg:text-left">
-                <p className="font-medium text-base lg:text-2xl text-[#FD912F] pb-3">
-                  TESTIMONIALS
-                </p>
+                {/*<p className="font-medium text-base lg:text-2xl text-[#FD912F] pb-3">*/}
+                {/*  TESTIMONIALS*/}
+                {/*</p>*/}
                 <h2 className="text-[#003041] text-[25px] leading-[35px] lg:text-[40px] lg:leading-[50px] font-semibold">
                   What our Customer's Have to Say!
                 </h2>

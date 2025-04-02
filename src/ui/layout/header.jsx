@@ -206,6 +206,29 @@ const Header = () => {
     };
 
     const baseUrl = featuresVideoList?.baseUrl;
+
+    const [scrollingUp, setScrollingUp] = useState(true);
+    const [lastScrollY, setLastScrollY] = useState(0);
+    const toggleRef2 = useRef(null);
+
+    useEffect(() => {
+        const handleScroll = () => {
+            const currentScrollY = window.scrollY;
+
+            if (currentScrollY === 0) {
+                setScrollingUp(true);
+            }  else {
+                setScrollingUp(false);
+            }
+
+            setLastScrollY(currentScrollY);
+        };
+
+        window.addEventListener("scroll", handleScroll);
+        return () => window.removeEventListener("scroll", handleScroll);
+    }, [lastScrollY]);
+
+
     return (
         <>
             <ToastContainer />
@@ -216,185 +239,71 @@ const Header = () => {
                         : 'header_section_inner_page w-full lg:pb-0'
                 }
             >
-                <div className="pt-3 pb-8 lg:pb-16 px-5 md:px-3 md:pt-4 flex max-w-6xl mx-auto">
-                    <div className="w-full">
-                        <div className="header_top flex justify-between items-center">
-                            <div className="w-4/12 lg:w-auto">
-                                {/* Logo area start here */}
-                                <div className="mr-2">
-                                    <Link to="/">
-                                        <img src={logo} className="my-0 w-11/12" />
-                                    </Link>
+              <div
+                  className={`fixed top-0 w-full z-50 transition-all duration-300 ${
+                      scrollingUp ? "bg-transparent" : "bg-white shadow-sm"
+                  }`}
+              >
+                    <div className="pt-3 pb-5  px-5 md:px-3 md:pt-4 flex max-w-6xl mx-auto">
+                        <div className="w-full">
+                            <div className="header_top flex justify-between items-center">
+                                <div className="w-4/12 lg:w-auto">
+                                    <div className="mr-2">
+                                        <Link to="/">
+                                            <img src={logo} className="my-0 w-11/12" alt="Logo" />
+                                        </Link>
+                                    </div>
                                 </div>
-                                {/* Logo area ends here */}
-                            </div>
-                            {/* Main menu start here */}
-                            <div className="menu_section pb-0">
-                                <div className="main_menu">
-                                    <Navbar fluid rounded className="bg-transparent">
-                                        <div className="mobile_icon md:order-2 block md:hidden">
-                                            {/* <Navbar.Toggle ref={toggleRef} /> */}
-                                            <button
-                                                ref={toggleRef}
-                                                className="toggle-button"
-                                                onClick={handleToggleClick}
-                                            >
-                                                <GiHamburgerMenu className="text-2xl text-[#ff59d8]" />
-                                            </button>
-                                        </div>
-                                        <Navbar.Collapse
-                                            className={`mobile_menu_area w-80 rounded-xl border border-gray-700 md:border-0 absolute right-6 top-16 z-10 bg-white md:bg-transparent md:static px-4 pb-2 md:px-0 md:pb-0 lg:bg-transparent ${
-                                                menuOpen ? 'block' : 'hidden'
-                                            }`}
+                                <div className="menu_section pb-0">
+                                    <div className="main_menu">
+                                        <Navbar fluid rounded className="bg-transparent">
+                                            <div className="mobile_icon md:order-2 block md:hidden">
+                                                <button ref={toggleRef2} className="toggle-button">
+                                                    <GiHamburgerMenu className="text-2xl text-[#ff59d8]" />
+                                                </button>
+                                            </div>
+                                            <Navbar.Collapse className="mobile_menu_area w-80 rounded-xl border border-gray-700 md:border-0 absolute right-6 top-16 z-10 bg-white md:bg-transparent md:static px-4 pb-2 md:px-0 md:pb-0 lg:bg-transparent">
+                                                <li>
+                                                    <NavLink className="text-black" to="/">
+                                                        Home
+                                                    </NavLink>
+                                                </li>
+                                                <li>
+                                                    <NavLink className="text-[#ececec]" to="/about-us">
+                                                        About Us
+                                                    </NavLink>
+                                                </li>
+                                                <li>
+                                                    <NavLink className="text-black" to="/services">
+                                                        Services
+                                                    </NavLink>
+                                                </li>
+                                                <li>
+                                                    <NavLink className="text-black" to="/gallery">
+                                                        Gallery
+                                                    </NavLink>
+                                                </li>
+                                            </Navbar.Collapse>
+                                        </Navbar>
+                                    </div>
+                                </div>
+                                <div className="mr-0 lg:mr-0 flex items-center justify-end mt-[5px] lg:mt-0 w-[170px] lg:w-auto">
+                                    <div className="w-full lg:w-auto mr-2 lg:mr-0">
+                                        <button
+                                            onClick={() => handleRegisterAsModal()}
+                                            className="text-white h-[34px] lg:h-[42px] bg-[#58B9D0] font-medium text-xs lg:text-base rounded-md px-2 py-0 lg:px-5 lg:py-2 hover:bg-[#333333] hover:text-white ml-2 lg:ml-0"
                                         >
-                                            <li>
-                                                <NavLink
-                                                    className={
-                                                        activeMenuItem === 'item1'
-                                                            ? 'active'
-                                                            : 'text-black'
-                                                    }
-                                                    onClick={() => handleMenuItemClick('item1')}
-                                                    to="/"
-                                                >
-                                                    Home
-                                                </NavLink>
-                                            </li>
-                                            <li>
-                                                <NavLink
-                                                    className={
-                                                        activeMenuItem === 'item2'
-                                                            ? 'active'
-                                                            : 'text-[#ececec]'
-                                                    }
-                                                    onClick={() => {
-                                                        handleMenuItemClick('item2');
-                                                    }}
-                                                    active
-                                                    to="/about-us"
-                                                >
-                                                    About Us
-                                                </NavLink>
-                                            </li>
-                                            <li>
-                                                <NavLink
-                                                    className={
-                                                        activeMenuItem === 'item3'
-                                                            ? 'active'
-                                                            : 'text-black'
-                                                    }
-                                                    onClick={() => handleMenuItemClick('item3')}
-                                                    to="/services"
-                                                >
-                                                    Services
-                                                </NavLink>
-                                            </li>
-                                            <li>
-                                                <NavLink
-                                                    className={
-                                                        activeMenuItem === 'item4'
-                                                            ? 'active'
-                                                            : 'text-black'
-                                                    }
-                                                    onClick={() => handleMenuItemClick('item4')}
-                                                    to="/gallery"
-                                                >
-                                                    Gallery
-                                                </NavLink>
-                                            </li>
-                                        </Navbar.Collapse>
-                                    </Navbar>
-                                </div>
-                                {/* <div className="main_menu">
-                  <Navbar fluid rounded className="bg-transparent pt-0 pb-0">
-                    <div className="flex md:order-2 text-black">
-                      <Navbar.Toggle />
-                    </div>
-                    <Navbar.Collapse className="w-80 md:w-auto rounded-xl border border-gray-700 md:border-0 absolute right-6 top-16 z-10 bg-white md:bg-transparent md:static px-4 pb-2 md:px-0 md:pb-0 lg:bg-transparent">
-                      <li>
-                        <NavLink
-                          className={
-                            activeMenuItem === "item1" ? "active" : "text-black"
-                          }
-                          onClick={() => handleMenuItemClick("item1")}
-                          to="/"
-                        >
-                          Home
-                        </NavLink>
-                      </li>
-                      <li>
-                        <NavLink
-                          className={
-                            activeMenuItem === "item2" ? "active" : "text-black"
-                          }
-                          onClick={() => handleMenuItemClick("item2")}
-                          to="/about-us"
-                        >
-                          About Us
-                        </NavLink>
-                      </li>
-                      <li>
-                        <NavLink
-                          className={
-                            activeMenuItem === "item3" ? "active" : "text-black"
-                          }
-                          onClick={() => handleMenuItemClick("item3")}
-                          to="/services"
-                        >
-                          Services
-                        </NavLink>
-                      </li>
-                      <li>
-                        <NavLink
-                          className={
-                            activeMenuItem === "item4" ? "active" : "text-black"
-                          }
-                          onClick={() => handleMenuItemClick("item4")}
-                          to="/gallery"
-                        >
-                          Gallery
-                        </NavLink>
-                      </li>
-                    </Navbar.Collapse>
-                  </Navbar>
-                </div> */}
-                            </div>
-                            {/* Main menu ends here */}
-                            {/* Login section start here */}
-                            <div className="mr-0 lg:mr-0 flex items-center justify-end mt-[5px] lg:mt-0 w-[170px] lg:w-auto">
-                                <div className="w-full lg:w-auto mr-2 lg:mr-0">
-                                    {/*{token ? (*/}
-                                    {/*  <button*/}
-                                    {/*    onClick={() => handleLogout()}*/}
-                                    {/*    className="text-[#58B9D0] h-[34px] lg:h-[42px] bg-transparent border border-[#58B9D0] font-medium text-xs lg:text-base rounded-md px-2 py-1 lg:px-5 lg:py-2 hover:bg-[#58B9D0] hover:text-white lg:mr-2 md:mr-4"*/}
-                                    {/*  >*/}
-                                    {/*    Logout*/}
-                                    {/*  </button>*/}
-                                    {/*) : (*/}
-                                    {/*  <button*/}
-                                    {/*    onClick={() => handleLogin()}*/}
-                                    {/*    className="text-[#58B9D0] h-[34px] lg:h-[42px] bg-transparent border border-[#58B9D0] font-medium text-xs lg:text-base rounded-md px-2 py-1 lg:px-5 lg:py-2 hover:bg-[#58B9D0] hover:text-white lg:mr-2 md:mr-4"*/}
-                                    {/*  >*/}
-                                    {/*    Log In*/}
-                                    {/*  </button>*/}
-                                    {/*)}*/}
-
-                                    <button
-                                        //onClick={() => handleGetStart()}
-                                        onClick={() => handleRegisterAsModal()}
-                                        className="text-white h-[34px] lg:h-[42px] bg-[#58B9D0] font-medium text-xs lg:text-base rounded-md px-2 py-0 lg:px-5 lg:py-2 hover:bg-[#333333] hover:text-white ml-2 lg:ml-0"
-                                    >
-                                        <div className="flex items-center">Join Us</div>
-                                    </button>
+                                            <div className="flex items-center">Join Us</div>
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
-                            {/* Login section ends here */}
                         </div>
                     </div>
                 </div>
                 {location.pathname === '/' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-16">
+                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-16 pt-20">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="banner_content_top_shape01_box">
                                     <img
@@ -476,7 +385,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/about-us' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0">
+                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-16 pt-20">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div
@@ -524,7 +433,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/services' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0">
+                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-16 pt-20">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div
@@ -574,7 +483,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/gallery' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0">
+                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-16 pt-20">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div
@@ -624,7 +533,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/faq' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0">
+                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-16 pt-20">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div
@@ -674,7 +583,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/service-veterinary' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0">
+                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-16 pt-20">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div
@@ -724,7 +633,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/service-training' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0">
+                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-16 pt-20">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div
@@ -774,7 +683,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/service-grooming' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0">
+                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-16 pt-20">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div
@@ -824,7 +733,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/service-walking' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0">
+                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-16 pt-20">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div
@@ -874,7 +783,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/service-sitting' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0">
+                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-16 pt-20">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div
@@ -924,7 +833,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/service-boarding' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0">
+                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-16 pt-20">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div
@@ -974,7 +883,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/service-paravet' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0">
+                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-16 pt-20">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div
@@ -1024,7 +933,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/service-transportation' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0">
+                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-16 pt-20">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div
@@ -1074,7 +983,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/service-petmart' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0">
+                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-16 pt-20">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div
@@ -1124,7 +1033,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/service-petbreeder' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0">
+                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-16 pt-20">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div
@@ -1174,7 +1083,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/privacy-policy' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0">
+                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-16 pt-20">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div
@@ -1223,7 +1132,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/register-service-provider' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0">
+                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-16 pt-20">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div
