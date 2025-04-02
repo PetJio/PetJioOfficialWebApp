@@ -2,6 +2,7 @@ import React, { useRef, useEffect, useState, Suspense } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import {
+  Pet_Breeder_services,
   services_box_left_shape01,
   servicesCat,
   servicesDog,
@@ -37,7 +38,7 @@ const PetBreeder = () => {
               </div>
               <div className="lg:flex px-4 relative z-20">
                 <div className="lg:w-5/12 mb-4 lg:mb-0">
-                  <img src={veterinary_img} alt="veterinary_img" />
+                  <img src={Pet_Breeder_services} alt="Pet_Breeder_services" />
                 </div>
                 <div className="lg:w-7/12">
                   <div

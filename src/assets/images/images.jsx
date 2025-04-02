@@ -166,8 +166,26 @@ import bird01 from "../imagesource/bird01.png";
 import bird02 from "../imagesource/bird02.png";
 import cat01 from "../imagesource/cat01.png";
 import cat02 from "../imagesource/cat02.png";
+import trainingService from "../imagesource/training_service.jpg";
+import Pet_Grooming_service from "../imagesource/Pet_Grooming_service.png";
+import Pet_Walking_services from "../imagesource/Pet_Walking_services.png";
+import Pet_Siting_service from "../imagesource/Pet_Siting_service.png";
+import Pet_Boarding_secrices from "../imagesource/Pet_Boarding_secrices.png";
+import ParaVet_services from "../imagesource/ParaVet_services.png";
+import Pet_Transport_services from "../imagesource/Pet_Transport_services.png";
+import Petmart_services from "../imagesource/Petmart_services.png";
+import Pet_Breeder_services from "../imagesource/Pet_Breeder_services.png";
 
 export {
+  Pet_Breeder_services,
+  Petmart_services,
+  Pet_Transport_services,
+  ParaVet_services,
+  Pet_Boarding_secrices,
+  Pet_Siting_service,
+  Pet_Walking_services,
+  Pet_Grooming_service,
+  trainingService,
   bird01,
   bird02,
   cat01,

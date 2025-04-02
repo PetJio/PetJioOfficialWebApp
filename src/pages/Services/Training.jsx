@@ -5,6 +5,7 @@ import {
   services_box_left_shape01,
   servicesCat,
   servicesDog,
+  trainingService,
   veterinary_img,
 } from "../../assets/images/images";
 
@@ -37,7 +38,11 @@ const Training = () => {
               </div>
               <div className="lg:flex px-4 relative z-20">
                 <div className="lg:w-5/12 mb-4 lg:mb-0">
-                  <img src={veterinary_img} alt="veterinary_img" />
+                  <img
+                    src={trainingService}
+                    alt="trainingService"
+                    className="rounded-xl"
+                  />
                 </div>
                 <div className="lg:w-7/12">
                   <div
