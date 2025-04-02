@@ -345,7 +345,7 @@ const Header = () => {
               {/* Login section start here */}
               <div className="mr-0 lg:mr-0 flex items-center justify-end mt-[5px] lg:mt-0 w-[170px] lg:w-auto">
                 <div className="w-full lg:w-auto mr-2 lg:mr-0">
-                  {token ? (
+                  {/* {token ? (
                     <button
                       onClick={() => handleLogout()}
                       className="text-[#58B9D0] h-[34px] lg:h-[42px] bg-transparent border border-[#58B9D0] font-medium text-xs lg:text-base rounded-md px-2 py-1 lg:px-5 lg:py-2 hover:bg-[#58B9D0] hover:text-white lg:mr-2 md:mr-4"
@@ -359,7 +359,7 @@ const Header = () => {
                     >
                       Log In
                     </button>
-                  )}
+                  )} */}
 
                   <button
                     //onClick={() => handleGetStart()}

@@ -158,7 +158,7 @@ const Landing = () => {
                 OUR SERVICES
               </p>
               <h2 className="text-[#003041] text-[25px] leading-[35px] lg:text-[48px] lg:leading-[58px] font-semibold text-center">
-                Best Services For Your Pet’s
+                Quality Services For Your Pet’s
               </h2>
             </div>
             <div
@@ -546,7 +546,7 @@ const Landing = () => {
                       <FaBriefcaseMedical className="text-3xl" />
                     </div>
                     <h3 className="text-black text-xl font-medium pb-2">
-                      We Gave Special Care
+                      We ensure Special Care
                     </h3>
                     <p className="text-[#A5A4A4] text-sm font-medium pb-2">
                       Compassionate services tailored to meet the unique needs
@@ -560,7 +560,7 @@ const Landing = () => {
                       <BiSolidShieldPlus className="text-3xl" />
                     </div>
                     <h3 className="text-black text-xl font-medium pb-2">
-                      Best Medical Care We Have
+                      Quality and Quick medical services
                     </h3>
                     <p className="text-[#A5A4A4] text-sm font-medium pb-2">
                       We offer expert veterinary care to keep your pets healthy
@@ -666,61 +666,61 @@ const Landing = () => {
                 <p className="font-medium text-base lg:text-2xl text-[#FD912F] pb-3">
                   TESTIMONIALS
                 </p>
-                <h2 className="text-[#003041] text-[25px] leading-[35px] lg:text-[48px] lg:leading-[58px] font-semibold">
-                  What Out Client’s Have to Say!
+                <h2 className="text-[#003041] text-[25px] leading-[35px] lg:text-[40px] lg:leading-[50px] font-semibold">
+                  What our Customer's Have to Say!
                 </h2>
               </div>
               <div className="testy-slider_container">
                 <Slider {...testimonials_setting}>
                   <div className="testi_slider_section">
                     <h3 className="text-[#003041] text-xl lg:text-2xl font-semibold pb-2 lg:pb-6">
-                      A Game-Changer for Pet Parents!
+                      A Lifesaver for Busy Pet Parents!
                     </h3>
                     <p className="text-[#656565] text-base lg:text-xl font-medium pb-4">
-                      “ I found everything I needed for my new puppy on this
-                      website! From training tips to the best pet care products,
-                      it’s been a lifesaver. Highly recommend to all pet lovers!
-                      “
+                      “ Petjio! has made my life so much easier. From booking
+                      vet appointments to finding a reliable pet sitter,
+                      everything is just a tap away. My Labrador, Bruno, loves
+                      the groomers, and I love the convenience! “
                     </p>
                     <div className="mb-4">
                       <img src={ratingIcon} alt="ratingIcon" />
                     </div>
                     <p className="text-[#4494A8] text-base lg:text-xl font-medium pb-4">
-                      - Daniel James
+                      - Rohit
                     </p>
                   </div>
                   <div className="testi_slider_section">
                     <h3 className="text-[#003041] text-xl lg:text-2xl font-semibold pb-2 lg:pb-6">
-                      A Game-Changer for Pet Parents!
+                      Trustworthy & Reliable!
                     </h3>
                     <p className="text-[#656565] text-base lg:text-xl font-medium pb-4">
-                      “ I found everything I needed for my new puppy on this
-                      website! From training tips to the best pet care products,
-                      it’s been a lifesaver. Highly recommend to all pet lovers!
-                      “
+                      “I was always worried about leaving my cat, Mimi, when I
+                      traveled. Thanks to Petjio!, I found a loving and
+                      responsible pet sitter who sent me updates and pictures
+                      daily. Now, I have peace of mind! “
                     </p>
                     <div className="mb-4">
                       <img src={ratingIcon} alt="ratingIcon" />
                     </div>
                     <p className="text-[#4494A8] text-base lg:text-xl font-medium pb-4">
-                      - Daniel James
+                      - Ananya
                     </p>
                   </div>
                   <div className="testi_slider_section">
                     <h3 className="text-[#003041] text-xl lg:text-2xl font-semibold pb-2 lg:pb-6">
-                      A Game-Changer for Pet Parents!
+                      Best Pet Care Service Ever!
                     </h3>
                     <p className="text-[#656565] text-base lg:text-xl font-medium pb-4">
-                      “ I found everything I needed for my new puppy on this
-                      website! From training tips to the best pet care products,
-                      it’s been a lifesaver. Highly recommend to all pet lovers!
-                      “
+                      “I recently adopted a puppy, and Petjio! has been my go-to
+                      for training tips, quality food recommendations, and even
+                      playdates! This platform truly understands pet parents'
+                      needs. “
                     </p>
                     <div className="mb-4">
                       <img src={ratingIcon} alt="ratingIcon" />
                     </div>
                     <p className="text-[#4494A8] text-base lg:text-xl font-medium pb-4">
-                      - Daniel James
+                      - Vikram
                     </p>
                   </div>
                 </Slider>
