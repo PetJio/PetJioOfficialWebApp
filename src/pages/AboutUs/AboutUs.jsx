@@ -71,9 +71,9 @@ const AboutUs = () => {
                         </div>
                         <div data-aos="fade-left" data-aos-duration="2000" className="lg:w-6/12">
                             <div className="section_title_area pb-6 text-center lg:text-left">
-                                <p className="font-medium text-base lg:text-2xl text-[#FD912F] pb-3">
-                                    ABOUT US
-                                </p>
+                                {/*<p className="font-medium text-base lg:text-2xl text-[#FD912F] pb-3">*/}
+                                {/*    ABOUT US*/}
+                                {/*</p>*/}
                                 <h2 className="text-[#003041] text-[25px] leading-[35px] lg:text-[48px] lg:leading-[58px] font-semibold">
                                     The Revolution That Bloomed From A Passion Of Petcare!
                                 </h2>
@@ -101,15 +101,15 @@ const AboutUs = () => {
             {/* About Bottom section start here */}
             <div className="about_section relative py-16 lg:py-24 mb-8">
                 <div className="mission_vission_dog_box">
-                    <img src={mission_vission_dog} alt="mission_vission_dog" />
+                    <img src={mission_vission_dog} alt="mission_vission_dog" className={'max-w-[175px]'} />
                 </div>
                 <div className="max-w-6xl mx-auto relative">
                     <div className="lg:flex justify-between gap-8 px-4 lg:px-0">
                         <div data-aos="fade-left" data-aos-duration="2000" className="lg:w-5/12">
                             <div className="section_title_area pb-6 text-center lg:text-left">
-                                <p className="font-medium text-base lg:text-2xl text-[#FD912F] pb-3">
-                                    VISION AND MISSION
-                                </p>
+                                {/*<p className="font-medium text-base lg:text-2xl text-[#FD912F] pb-3">*/}
+                                {/*    VISION AND MISSION*/}
+                                {/*</p>*/}
                                 <h2 className="text-[#003041] text-[25px] leading-[35px] lg:text-[48px] lg:leading-[58px] font-semibold">
                                     Nothing Ruff, Just Happy Tail Wags!
                                 </h2>
@@ -159,9 +159,9 @@ const AboutUs = () => {
                         data-aos-duration="1000"
                         className="section_title_area w-7/12 mx-auto pb-4 lg:pb-12"
                     >
-                        <p className="text-center font-medium text-base lg:text-2xl text-[#FD912F] pb-3">
-                            OUR TEAM
-                        </p>
+                        {/*<p className="text-center font-medium text-base lg:text-2xl text-[#FD912F] pb-3">*/}
+                        {/*    OUR TEAM*/}
+                        {/*</p>*/}
                         <h2 className="text-[#003041] text-[25px] leading-[35px] lg:text-[48px] lg:leading-[58px] font-semibold text-center">
                             Meet The Pawsome Team
                         </h2>
@@ -171,7 +171,7 @@ const AboutUs = () => {
                         data-aos-duration="1000"
                         className="lg:flex justify-center items-center gap-8 mb-8"
                     >
-                        <div className="bg-white p-4 shadow-xl rounded-xl text-center mx-auto lg:mx-0 w-8/12 lg:w-3/12 mb-4 lg:mb-0">
+                        <div className="bg-white p-4 shadow-lg rounded-xl text-center mx-auto lg:mx-0 w-8/12 lg:w-3/12 mb-4 lg:mb-0">
                             <div className="mb-3">
                                 <img
                                     src={pratik_sen_img}
@@ -186,7 +186,7 @@ const AboutUs = () => {
                                 A marketing and advertising specialist with 24+ years of experience
                             </p>
                         </div>
-                        <div className="bg-white p-4 shadow-xl rounded-xl text-center mx-auto lg:mx-0 w-8/12 lg:w-3/12 mb-4 lg:mb-0">
+                        <div className="bg-white p-4 shadow-lg rounded-xl text-center mx-auto lg:mx-0 w-8/12 lg:w-3/12 mb-4 lg:mb-0">
                             <div className="mb-3">
                                 <img
                                     src={satyajit_sen_img}
@@ -202,7 +202,7 @@ const AboutUs = () => {
                                 social, and more...
                             </p>
                         </div>
-                        <div className="bg-white p-4 shadow-xl rounded-xl text-center mx-auto lg:mx-0 w-8/12 lg:w-3/12 mb-4 lg:mb-0">
+                        <div className="bg-white p-4 shadow-lg rounded-xl text-center mx-auto lg:mx-0 w-8/12 lg:w-3/12 mb-4 lg:mb-0">
                             <div className="mb-3">
                                 <img
                                     src={mohammad_shadab_img}
@@ -224,7 +224,7 @@ const AboutUs = () => {
                         data-aos-duration="2000"
                         className="lg:flex justify-center items-center gap-8 mb-8"
                     >
-                        <div className="bg-white p-4 shadow-xl rounded-xl text-center mx-auto lg:mx-0 w-8/12 lg:w-3/12 mb-4 lg:mb-0">
+                        <div className="bg-white p-4 shadow-lg rounded-xl text-center mx-auto lg:mx-0 w-8/12 lg:w-3/12 mb-4 lg:mb-0">
                             <div className="mb-3">
                                 <img
                                     src={dipankar_dey_img}
@@ -240,7 +240,7 @@ const AboutUs = () => {
                                 rescue and welfare
                             </p>
                         </div>
-                        <div className="bg-white p-4 shadow-xl rounded-xl text-center mx-auto lg:mx-0 w-8/12 lg:w-3/12 mb-4 lg:mb-0">
+                        <div className="bg-white p-4 shadow-lg rounded-xl text-center mx-auto lg:mx-0 w-8/12 lg:w-3/12 mb-4 lg:mb-0">
                             <div className="mb-3">
                                 <img
                                     src={suvendu_das_img}
@@ -256,7 +256,7 @@ const AboutUs = () => {
                                 experience
                             </p>
                         </div>
-                        <div className="bg-white p-4 shadow-xl rounded-xl text-center mx-auto lg:mx-0 w-8/12 lg:w-3/12 mb-4 lg:mb-0">
+                        <div className="bg-white p-4 shadow-lg rounded-xl text-center mx-auto lg:mx-0 w-8/12 lg:w-3/12 mb-4 lg:mb-0">
                             <div className="mb-3">
                                 <img
                                     src={apurbo_img}
@@ -278,7 +278,7 @@ const AboutUs = () => {
                         data-aos-duration="2000"
                         className="lg:flex justify-center items-center gap-8"
                     >
-                        <div className="bg-white p-4 shadow-xl rounded-xl text-center mx-auto lg:mx-0 w-8/12 lg:w-3/12 mb-4 lg:mb-0">
+                        <div className="bg-white p-4 shadow-lg rounded-xl text-center mx-auto lg:mx-0 w-8/12 lg:w-3/12 mb-4 lg:mb-0">
                             <div className="mb-3">
                                 <img src={ritu_img} alt="ritu_img" className="w-full rounded-xl" />
                             </div>

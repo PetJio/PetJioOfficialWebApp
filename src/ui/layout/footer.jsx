@@ -175,7 +175,7 @@ const Footer = () => {
                                 <h4 className="text-sm text-white font-medium pb-1 block">
                                     Email:
                                 </h4>
-                                <p className="text-xs text-white">registeratpetjio.in</p>
+                                <p className="text-xs text-white">register@petjio.in</p>
                             </div>
                             <div className="mt-8">
                                 <ul className="flex justify-center lg:justify-start gap-5">
