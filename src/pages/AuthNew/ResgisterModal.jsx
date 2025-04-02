@@ -1,230 +1,280 @@
-import { FcGoogle } from "react-icons/fc";
-import { LoginImg } from "../../assets/images/images";
-import { Modal } from "flowbite-react";
-import { useState } from "react";
-import LoginModal from "./LoginModal";
-import { useForm } from "react-hook-form";
-import { useDispatch } from "react-redux";
-import { registerUser } from "../../reducers/AuthSlice";
-import { toast } from "react-toastify";
-import { FaFacebookF } from "react-icons/fa6";
+import { FcGoogle } from 'react-icons/fc';
+import { LoginImg } from '../../assets/images/images';
+import { Modal } from 'flowbite-react';
+import { useState } from 'react';
+import LoginModal from './LoginModal';
+import { useForm } from 'react-hook-form';
+import { useDispatch } from 'react-redux';
+import { registerUser } from '../../reducers/AuthSlice';
+import { toast } from 'react-toastify';
+import { FaFacebookF } from 'react-icons/fa6';
+import { useNavigate } from 'react-router-dom';
+import PetDetailsModal from '../../Modals/PetDetails.jsx';
 
 const RegisterModal = ({
-  openRegistrationModal,
-  setOpenRegistrationModal,
-  openLoginModal,
-  setOpenLoginModal,
+    openRegistrationModal,
+    setOpenRegistrationModal,
+    openLoginModal,
+    setOpenLoginModal,
+    setOpenPetDetailsModal,
+    type,
 }) => {
-  const [error, setError] = useState([]);
-  const handleLogin = () => {
-    setOpenRegistrationModal(false);
-    setOpenLoginModal(true);
-  };
-  const {
-    register,
-    handleSubmit,
-    watch,
-    formState: { errors },
-  } = useForm();
-  const dispatch = useDispatch();
-  const onSubmit = (data) => {
-    console.log("Data", data);
+    const dispatch = useDispatch();
+    const navigate = useNavigate();
+    const [error, setError] = useState([]);
 
-    dispatch(registerUser(data)).then((res) => {
-      console.log("Resp", res);
-      if (res?.payload?.status_code === 201) {
-        toast.success(res?.payload?.message, {
-          position: "top-right",
-          autoClose: 5000,
-          hideProgressBar: false,
-          closeOnClick: true,
-          progress: undefined,
-          theme: "light",
-        });
+    const {
+        register,
+        handleSubmit,
+        watch,
+        formState: { errors },
+    } = useForm();
+
+    const onSubmit = (data) => {
+        if (type === 'USER') {
+            setOpenPetDetailsModal(true);
+
+        } else {
+
+        }
+        setOpenRegistrationModal(false);
+    };
+
+    const handleLogin = () => {
         setOpenRegistrationModal(false);
         setOpenLoginModal(true);
-      } else if (res?.payload?.response?.data?.status_code === 422) {
-        console.log("error");
+    };
 
-        setError(res?.payload?.response?.data);
-      }
-    });
-  };
-  console.log("error", error);
+    return (
+        <>
+            <Modal
+                size="5xl"
+                show={openRegistrationModal}
+                onClose={() => setOpenRegistrationModal(false)}
+            >
+                <Modal.Header className="border-0 absolute right-10 top-10 bg-white rounded-lg p-0 pop_title">
+                    &nbsp;
+                </Modal.Header>
+                <Modal.Body>
+                    <div className="my-0 lg:my-0 px-0 lg:mx-0 flex justify-center items-center">
+                        <div className="w-full my-0 mx-auto">
+                            <div className="lg:flex py-8 lg:py-0">
+                                <div className="w-full lg:w-6/12 lg:pr-10 lg:pl-4 flex justify-center items-center">
+                                    <div className="w-full lg:w-full">
+                                        <h1 className="text-center font-medium text-xl lg:text-[30px] leading-[45px] text-black pb-4 lg:pb-12">
+                                            Register
+                                        </h1>
+                                        <div>
+                                            <form onSubmit={handleSubmit(onSubmit)}>
+                                                <div className="flex gap-4">
+                                                    <div className="mb-4 w-6/12">
+                                                        <input
+                                                            type="text"
+                                                            className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
+                                                            placeholder="First Name"
+                                                            {...register('first_name', {
+                                                                required: 'true',
+                                                            })}
+                                                        />
+                                                        {errors.first_name && (
+                                                            <span className="text-red-500">
+                                                                First Name is required
+                                                            </span>
+                                                        )}
+                                                    </div>
+                                                    <div className="mb-4 w-6/12">
+                                                        <input
+                                                            placeholder="Last Name"
+                                                            type="text"
+                                                            className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
+                                                            {...register('last_name', {
+                                                                required: true,
+                                                            })}
+                                                        />
+                                                        {errors.last_name && (
+                                                            <span className="text-red-500">
+                                                                Last Name is required
+                                                            </span>
+                                                        )}
+                                                    </div>
+                                                </div>
+                                                <div className="mb-4">
+                                                    <input
+                                                        type="email"
+                                                        className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
+                                                        placeholder="Email"
+                                                        {...register('email', { required: true })}
+                                                    />
+                                                    {errors.email && (
+                                                        <span className="text-red-500">
+                                                            Email is required
+                                                        </span>
+                                                    )}
+                                                </div>
+                                                <div className="mb-4">
+                                                    <input
+                                                        type="number"
+                                                        className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
+                                                        placeholder="Phone No"
+                                                        {...register('phoneNo', { required: true })}
+                                                    />
+                                                    {errors.phoneNo && (
+                                                        <span className="text-red-500">
+                                                            Phone no is required
+                                                        </span>
+                                                    )}
+                                                </div>
+                                                <div className="mb-4">
+                                                    <input
+                                                        type="text"
+                                                        className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
+                                                        placeholder="Street Address"
+                                                        {...register('street', { required: true })}
+                                                    />
+                                                    {errors.street && (
+                                                        <span className="text-red-500">
+                                                            Street address is required
+                                                        </span>
+                                                    )}
+                                                </div>
 
-  const password = watch("password");
-  return (
-    <>
-      <Modal
-        size="5xl"
-        show={openRegistrationModal}
-        onClose={() => setOpenRegistrationModal(false)}
-      >
-        <Modal.Header className="border-0 absolute right-10 top-10 bg-white rounded-lg p-0 pop_title">
-          &nbsp;
-        </Modal.Header>
-        <Modal.Body>
-          <div className="my-0 lg:my-0 px-0 lg:mx-0 flex justify-center items-center">
-            <div className="w-full my-0 mx-auto">
-              <div className="lg:flex py-8 lg:py-0">
-                <div className="w-full lg:w-6/12 lg:pr-10 lg:pl-4 flex justify-center items-center">
-                  <div className="w-full lg:w-full">
-                    <h1 className="text-center font-medium text-xl lg:text-[30px] leading-[45px] text-black pb-4 lg:pb-12">
-                      Sign Up
-                    </h1>
-                    <div>
-                      <form onSubmit={handleSubmit(onSubmit)}>
-                        <div className="flex gap-4">
-                          <div className="mb-4 w-6/12">
-                            <input
-                              type="text"
-                              className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
-                              placeholder="First Name"
-                              {...register("first_name", {
-                                required: "true",
-                              })}
-                            />
-                            {errors.first_name && (
-                              <span className="text-red-500">
-                                First Name is required
-                              </span>
-                            )}
-                          </div>
-                          <div className="mb-4 w-6/12">
-                            <input
-                              placeholder="Last Name"
-                              type="text"
-                              className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
-                              {...register("last_name", {
-                                required: true,
-                              })}
-                            />
-                            {errors.last_name && (
-                              <span className="text-red-500">
-                                Last Name is required
-                              </span>
-                            )}
-                          </div>
-                        </div>
-                        <div className="mb-4">
-                          <input
-                            type="email"
-                            className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
-                            placeholder="Email"
-                            {...register("email", { required: true })}
-                          />
-                          {errors.email && (
-                            <span className="text-red-500">
-                              Email is required
-                            </span>
-                          )}
-                        </div>
-                        <div className="mb-4">
-                          <input
-                            type="text"
-                            className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
-                            placeholder="Username"
-                            {...register("username", { required: true })}
-                          />
-                          {errors.username && (
-                            <span className="text-red-500">
-                              User Name is required
-                            </span>
-                          )}
-                        </div>
-                        <div className="mb-4">
-                          <input
-                            placeholder="Password"
-                            type="password"
-                            className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
-                            {...register("password", { required: true })}
-                          />
-                          {errors.password && (
-                            <span className="text-red-500">
-                              Password is required
-                            </span>
-                          )}
-                        </div>
-                        <div className="mb-4">
-                          <input
-                            placeholder="Confirm Password"
-                            type="password"
-                            className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
-                            {...register("confirm_password", {
-                              required: "Confirm Password is required",
-                              validate: (value) =>
-                                value === password || "Password do not Match",
-                            })}
-                          />
-                          {errors.confirm_password && (
-                            <span className="text-red-500">
-                              {errors.confirm_password.message}
-                            </span>
-                          )}
-                        </div>
+                                                <div className="mb-4">
+                                                    <input
+                                                        type="text"
+                                                        className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
+                                                        placeholder="City"
+                                                        {...register('city', { required: true })}
+                                                    />
+                                                    {errors.city && (
+                                                        <span className="text-red-500">
+                                                            City is required
+                                                        </span>
+                                                    )}
+                                                </div>
 
-                        <button className="text-white bg-[#58b9d0] font-Manrope font-medium mb-2 hover:bg-black focus:ring-4 focus:outline-none focus:ring-blue-300 rounded-lg lg:text-xl w-full px-5 py-2.5 text-center">
-                          Sign Up
-                        </button>
-                      </form>
-                      <div className="break_area relative pt-2 pb-2">
-                        <p className="text-[#615D5D] text-sm leading-[22px] px-4 relative z-10 text-center w-[160px] mx-auto bg-white">
-                          Or Continue With
-                        </p>
-                      </div>
-                      <div className="flex justify-center items-center mt-4 gap-4">
-                        <div className="flex justify-center items-center border border-[#747474] px-4 py-2 rounded-md">
-                          <FcGoogle className="text-2xl mr-1.5" />
-                          <p className="text-black text-base">Google</p>
-                        </div>
-                        <div className="flex justify-center items-center border border-[#747474] px-4 py-2 rounded-md">
-                          <FaFacebookF className="text-xl mr-1.5 text-[#45619d]" />
-                          <p className="text-black text-base">Facebook</p>
-                        </div>
-                      </div>
-                      {error && (
-                        <>
-                          {error?.data?.map((err) => {
-                            return (
-                              <>
-                                <div className="text-center mt-5 text-red-600">
-                                  {err?.message}
+                                                <div className="mb-4">
+                                                    <input
+                                                        type="text"
+                                                        className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
+                                                        placeholder="State"
+                                                        {...register('state', { required: true })}
+                                                    />
+                                                    {errors.state && (
+                                                        <span className="text-red-500">
+                                                            State is required
+                                                        </span>
+                                                    )}
+                                                </div>
+
+                                                <div className="mb-4">
+                                                    <input
+                                                        type="text"
+                                                        className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
+                                                        placeholder="Postal Code"
+                                                        {...register('postalCode', {
+                                                            required: true,
+                                                        })}
+                                                    />
+                                                    {errors.postalCode && (
+                                                        <span className="text-red-500">
+                                                            Postal code is required
+                                                        </span>
+                                                    )}
+                                                </div>
+                                               {type === 'WARRIOR' && (
+                                                   <>
+                                                       <div className="mb-4">
+                                                           <label className="block text-sm font-medium text-gray-700 mb-2">
+                                                               Pet Warrior Services You Undertake
+                                                           </label>
+                                                           <div className="flex flex-wrap gap-4">
+                                                               <div className="flex items-center">
+                                                                   <input
+                                                                       type="checkbox"
+                                                                       {...register('petWarrior.feeding')}
+                                                                       className="h-4 w-4 text-purple-600 focus:ring-purple-500 border-gray-300 rounded"
+                                                                   />
+                                                                   <label className="ml-2 block text-sm text-gray-900">
+                                                                       Feeding
+                                                                   </label>
+                                                               </div>
+                                                               <div className="flex items-center">
+                                                                   <input
+                                                                       type="checkbox"
+                                                                       {...register('petWarrior.rescue')}
+                                                                       className="h-4 w-4 text-purple-600 focus:ring-purple-500 border-gray-300 rounded"
+                                                                   />
+                                                                   <label className="ml-2 block text-sm text-gray-900">
+                                                                       Rescue
+                                                                   </label>
+                                                               </div>
+                                                               <div className="flex items-center">
+                                                                   <input
+                                                                       type="checkbox"
+                                                                       {...register('petWarrior.sterilization')}
+                                                                       className="h-4 w-4 text-purple-600 focus:ring-purple-500 border-gray-300 rounded"
+                                                                   />
+                                                                   <label className="ml-2 block text-sm text-gray-900">
+                                                                       Sterilization/Vaccination
+                                                                   </label>
+                                                               </div>
+                                                               <div className="flex items-center">
+                                                                   <input
+                                                                       type="checkbox"
+                                                                       {...register('petWarrior.homeCare')}
+                                                                       className="h-4 w-4 text-purple-600 focus:ring-purple-500 border-gray-300 rounded"
+                                                                   />
+                                                                   <label className="ml-2 block text-sm text-gray-900">
+                                                                       Home Care
+                                                                   </label>
+                                                               </div>
+                                                           </div>
+                                                       </div>
+                                                       <div className="mb-4">
+                                                           <select {...register("serviceableArea", { required: true })} className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3">
+                                                               <option value="">Select Serviceable Area</option>
+                                                               <option value="3km">3 km</option>
+                                                               <option value="5km">5 km</option>
+                                                               <option value="10km">10 km</option>
+                                                           </select>
+                                                           {errors.serviceableArea && <p className="text-red-500">Serviceable Area is required</p>}
+                                                       </div>
+                                                   </>
+
+                                               )}
+                                                <button className="text-white bg-[#58b9d0] font-Manrope font-medium mb-2 hover:bg-black focus:ring-4 focus:outline-none focus:ring-blue-300 rounded-lg lg:text-xl w-full px-5 py-2.5 text-center">
+                                                    Register
+                                                </button>
+                                            </form>
+                                            {error && (
+                                                <>
+                                                    {error?.data?.map((err) => {
+                                                        return (
+                                                            <>
+                                                                <div className="text-center mt-5 text-red-600">
+                                                                    {err?.message}
+                                                                </div>
+                                                            </>
+                                                        );
+                                                    })}
+                                                </>
+                                            )}
+                                        </div>
+                                    </div>
                                 </div>
-                              </>
-                            );
-                          })}
-                        </>
-                      )}
-                      <div className="text-center mt-10">
-                        <p className="text-[#615D5D] text-sm">
-                          Have an account?
-                          <button
-                            onClick={() => handleLogin()}
-                            className="text-[#58b9d0] hover:text-blackblack pl-[5px]"
-                          >
-                            Log In
-                          </button>
-                        </p>
-                      </div>
+                                <div className="w-6/12 bg-cover hidden lg:block">
+                                    <img src={LoginImg} alt="LoginImg" />
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                  </div>
-                </div>
-                <div className="w-6/12 bg-cover hidden lg:block">
-                  <img src={LoginImg} alt="LoginImg" />
-                </div>
-              </div>
-            </div>
-          </div>
-        </Modal.Body>
-      </Modal>
+                </Modal.Body>
+            </Modal>
 
-      {openLoginModal && (
-        <LoginModal
-          openLoginModal={openLoginModal}
-          setOpenLoginModal={setOpenLoginModal}
-        />
-      )}
-    </>
-  );
+            {openLoginModal && (
+                <LoginModal openLoginModal={openLoginModal} setOpenLoginModal={setOpenLoginModal} />
+            )}
+        </>
+    );
 };
 export default RegisterModal;

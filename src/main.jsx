@@ -7,13 +7,11 @@ import store from '../src/stores/store.js';
 import { GoogleOAuthProvider } from '@react-oauth/google';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
-  <GoogleOAuthProvider
-    clientId={import.meta.env.VITE_SOCIAL_AUTH_GOOGLE_CLINT_ID}
-  >
-    <React.StrictMode>
-      <Provider store={store}>
-        <App />
-      </Provider>
-    </React.StrictMode>
-  </GoogleOAuthProvider>
+    <GoogleOAuthProvider clientId={import.meta.env.VITE_SOCIAL_AUTH_GOOGLE_CLINT_ID}>
+        <React.StrictMode>
+            <Provider store={store}>
+                <App />
+            </Provider>
+        </React.StrictMode>
+    </GoogleOAuthProvider>
 );

@@ -1,171 +1,176 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState } from 'react';
 
 import {
-  Label,
-  // Select,
-  TextInput,
-  // Datepicker,
-  Radio,
-  Textarea,
-  FileInput,
-  Datepicker,
-} from "flowbite-react";
-import { Select as FlowbiteSelect } from "flowbite-react";
-import { Controller, useForm } from "react-hook-form";
-import { useDispatch, useSelector } from "react-redux";
+    Label,
+    // Select,
+    TextInput,
+    // Datepicker,
+    Radio,
+    Textarea,
+    FileInput,
+    Datepicker,
+} from 'flowbite-react';
+import { Select as FlowbiteSelect } from 'flowbite-react';
+import { Controller, useForm } from 'react-hook-form';
+import { useDispatch, useSelector } from 'react-redux';
 
-import Select from "react-select";
-import { toast, ToastContainer } from "react-toastify";
-import { MdDelete, MdEdit } from "react-icons/md";
-import { photorealisticImage } from "../../assets/images/images";
+import Select from 'react-select';
+import { toast, ToastContainer } from 'react-toastify';
+import { MdDelete, MdEdit } from 'react-icons/md';
+import { photorealisticImage } from '../../assets/images/images';
 // import { viewProfile } from "../../reducers/ProfileSlice";
-import { updateProfile } from "../../reducers/AuthSlice";
-import { getProfile } from "../../reducers/AuthSlice";
-import { uploadAvatar } from "../../reducers/AuthSlice.js";
-import ChangePassword from "./ChangePassword.jsx";
+import { updateProfile } from '../../reducers/AuthSlice';
+import { getProfile } from '../../reducers/AuthSlice';
+import { uploadAvatar } from '../../reducers/AuthSlice.js';
+import ChangePassword from './ChangePassword.jsx';
 
 const AccountSettings = () => {
-  const dispatch = useDispatch();
-  const { profileData } = useSelector((state) => state?.auth);
-  const [selectedFile, setSelectedFile] = useState(null);
-  console.log("profileData", profileData);
-  useEffect(() => {
-    dispatch(getProfile());
-  }, []);
-  const {
-    register,
-    handleSubmit,
-    watch,
-    control,
-    setValue,
-    formState: { errors },
-  } = useForm();
-  useEffect(() => {
-    setValue("first_name", profileData?.userDetails?.first_name);
-    setValue("last_name", profileData?.userDetails?.last_name);
-    setValue("email", profileData?.userDetails?.email);
-    setValue("phone", profileData?.userDetails?.phone);
-  }, []);
-  const onSubmit = (data) => {
-    console.log("Data", data);
-
-    dispatch(updateProfile(data)).then((res) => {
-      console.log("Res", res);
-      if (res?.payload?.status_code === 200) {
-        toast.success(res?.payload?.message);
+    const dispatch = useDispatch();
+    const { profileData } = useSelector((state) => state?.auth);
+    const [selectedFile, setSelectedFile] = useState(null);
+    console.log('profileData', profileData);
+    useEffect(() => {
         dispatch(getProfile());
-      }
-    });
-  };
-  const handleFileChange = (event) => {
-    const file = event.target.files[0];
-    if (file) {
-      setSelectedFile(file);
-      const formData = new FormData();
-      formData.append("avatar", file);
-      dispatch(uploadAvatar(formData)).then((res) => {
-        console.log("Res: ", res);
-        if (res?.payload?.status_code === 200) {
-          dispatch(getProfile());
+    }, []);
+    const {
+        register,
+        handleSubmit,
+        watch,
+        control,
+        setValue,
+        formState: { errors },
+    } = useForm();
+    useEffect(() => {
+        setValue('first_name', profileData?.userDetails?.first_name);
+        setValue('last_name', profileData?.userDetails?.last_name);
+        setValue('email', profileData?.userDetails?.email);
+        setValue('phone', profileData?.userDetails?.phone);
+    }, []);
+    const onSubmit = (data) => {
+        console.log('Data', data);
+
+        dispatch(updateProfile(data)).then((res) => {
+            console.log('Res', res);
+            if (res?.payload?.status_code === 200) {
+                toast.success(res?.payload?.message);
+                dispatch(getProfile());
+            }
+        });
+    };
+    const handleFileChange = (event) => {
+        const file = event.target.files[0];
+        if (file) {
+            setSelectedFile(file);
+            const formData = new FormData();
+            formData.append('avatar', file);
+            dispatch(uploadAvatar(formData)).then((res) => {
+                console.log('Res: ', res);
+                if (res?.payload?.status_code === 200) {
+                    dispatch(getProfile());
+                }
+            });
         }
-      });
-    }
-  };
-  return (
-    <div>
-      <div>
-        <ToastContainer />
-        <div className="bg-white rounded-2xl p-10 mb-4 flex gap-10">
-          <div className="w-8/12">
-            <div className="account_setting_section">
-              <h2 className="text-3xl font-semibold pb-0">Personal Details</h2>
-              <div>
-                <form onSubmit={handleSubmit(onSubmit)}>
-                  <div className="pt-6">
-                    <div className="common-section-box-content">
-                      <div className="lg:flex gap-8 mb-4">
-                        <div className="account_user_section w-8/12 lg:w-4/12 mb-2 lg:mb-0">
-                          {profileData?.userDetails?.avatar !== null ? (
-                            <img
-                              src={
-                                profileData?.base +
-                                "/" +
-                                profileData?.userDetails?.avatar
-                              }
-                              alt="Profile Preview"
-                              className="object-cover w-full h-full rounded-lg"
-                            />
-                          ) : (
-                            <img
-                              src={photorealisticImage}
-                              alt="Profile Preview"
-                              className="object-cover w-full h-full rounded-lg"
-                            />
-                          )}
-                          <div className="absolute right-1 top-1">
-                            <button
-                              type="button"
-                              className="bg-white p-2 rounded-full shadow-md text-[#757575] hover:bg-[#ff1a03] hover:text-white"
-                            >
-                              <FileInput
-                                className="absolute opacity-0 h-3 w-5 border border-black"
-                                id="file"
-                                accept="image/*"
-                                onChange={handleFileChange}
-                              />
-                              <MdEdit className="text-xl" />
-                            </button>
-                          </div>
-                          &nbsp;
-                        </div>
-                      </div>
-                      <div className="lg:flex gap-6 mb-3">
-                        <div className="w-full lg:w-6/12">
-                          <div className="mb-1 block">
-                            <Label>First Name </Label>
-                          </div>
-                          <TextInput
-                            id="base"
-                            type="text"
-                            sizing="md"
-                            {...register("first_name", { required: true })}
-                          />
-                        </div>
-                        <div className="w-full lg:w-6/12">
-                          <div className="mb-1 block">
-                            <Label>Last Name </Label>
-                          </div>
-                          <TextInput
-                            id="base"
-                            type="text"
-                            sizing="md"
-                            {...register("last_name", { required: true })}
-                          />
-                        </div>
-                      </div>
-                      <div className="lg:flex gap-6 mb-3">
-                        <div className="w-full lg:w-6/12">
-                          <div className="mb-1 block">
-                            <Label>
-                              Email <span className="text-[#ff1a03]"></span>
-                            </Label>
-                          </div>
-                          <TextInput
-                            id="base"
-                            type="text"
-                            sizing="md"
-                            required
-                            {...register("email", {
-                              required: "Email is required",
-                              pattern: {
-                                value: /\S+@\S+\.\S+/,
-                                message:
-                                  "Entered value does not match email format",
-                              },
-                            })}
-                          />
-                        </div>
-                        {/* <div className="w-full lg:w-6/12">
+    };
+    return (
+        <div>
+            <div>
+                <ToastContainer />
+                <div className="bg-white rounded-2xl p-10 mb-4 flex gap-10">
+                    <div className="w-8/12">
+                        <div className="account_setting_section">
+                            <h2 className="text-3xl font-semibold pb-0">Personal Details</h2>
+                            <div>
+                                <form onSubmit={handleSubmit(onSubmit)}>
+                                    <div className="pt-6">
+                                        <div className="common-section-box-content">
+                                            <div className="lg:flex gap-8 mb-4">
+                                                <div className="account_user_section w-8/12 lg:w-4/12 mb-2 lg:mb-0">
+                                                    {profileData?.userDetails?.avatar !== null ? (
+                                                        <img
+                                                            src={
+                                                                profileData?.base +
+                                                                '/' +
+                                                                profileData?.userDetails?.avatar
+                                                            }
+                                                            alt="Profile Preview"
+                                                            className="object-cover w-full h-full rounded-lg"
+                                                        />
+                                                    ) : (
+                                                        <img
+                                                            src={photorealisticImage}
+                                                            alt="Profile Preview"
+                                                            className="object-cover w-full h-full rounded-lg"
+                                                        />
+                                                    )}
+                                                    <div className="absolute right-1 top-1">
+                                                        <button
+                                                            type="button"
+                                                            className="bg-white p-2 rounded-full shadow-md text-[#757575] hover:bg-[#ff1a03] hover:text-white"
+                                                        >
+                                                            <FileInput
+                                                                className="absolute opacity-0 h-3 w-5 border border-black"
+                                                                id="file"
+                                                                accept="image/*"
+                                                                onChange={handleFileChange}
+                                                            />
+                                                            <MdEdit className="text-xl" />
+                                                        </button>
+                                                    </div>
+                                                    &nbsp;
+                                                </div>
+                                            </div>
+                                            <div className="lg:flex gap-6 mb-3">
+                                                <div className="w-full lg:w-6/12">
+                                                    <div className="mb-1 block">
+                                                        <Label>First Name </Label>
+                                                    </div>
+                                                    <TextInput
+                                                        id="base"
+                                                        type="text"
+                                                        sizing="md"
+                                                        {...register('first_name', {
+                                                            required: true,
+                                                        })}
+                                                    />
+                                                </div>
+                                                <div className="w-full lg:w-6/12">
+                                                    <div className="mb-1 block">
+                                                        <Label>Last Name </Label>
+                                                    </div>
+                                                    <TextInput
+                                                        id="base"
+                                                        type="text"
+                                                        sizing="md"
+                                                        {...register('last_name', {
+                                                            required: true,
+                                                        })}
+                                                    />
+                                                </div>
+                                            </div>
+                                            <div className="lg:flex gap-6 mb-3">
+                                                <div className="w-full lg:w-6/12">
+                                                    <div className="mb-1 block">
+                                                        <Label>
+                                                            Email{' '}
+                                                            <span className="text-[#ff1a03]"></span>
+                                                        </Label>
+                                                    </div>
+                                                    <TextInput
+                                                        id="base"
+                                                        type="text"
+                                                        sizing="md"
+                                                        required
+                                                        {...register('email', {
+                                                            required: 'Email is required',
+                                                            pattern: {
+                                                                value: /\S+@\S+\.\S+/,
+                                                                message:
+                                                                    'Entered value does not match email format',
+                                                            },
+                                                        })}
+                                                    />
+                                                </div>
+                                                {/* <div className="w-full lg:w-6/12">
                           <div className="mb-1 block">
                             <Label>Phone</Label>
                           </div>
@@ -182,26 +187,26 @@ const AccountSettings = () => {
                           />
                         
                         </div> */}
-                      </div>
+                                            </div>
 
-                      <div className="gap-4 my-6">
-                        <button
-                          type="submit"
-                          className="bg-[#626adf] text-white hover:bg-[#1a9bd9] px-7 py-2 rounded-md text-base font-medium"
-                        >
-                          Save
-                        </button>
-                      </div>
+                                            <div className="gap-4 my-6">
+                                                <button
+                                                    type="submit"
+                                                    className="bg-[#626adf] text-white hover:bg-[#1a9bd9] px-7 py-2 rounded-md text-base font-medium"
+                                                >
+                                                    Save
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
                     </div>
-                  </div>
-                </form>
-              </div>
-            </div>
-          </div>
-          <div className="w-4/12">
-            <div className="account_setting_section">
-              <h2 className="text-3xl font-semibold pb-0">Update password</h2>
-              {/* <div>
+                    <div className="w-4/12">
+                        <div className="account_setting_section">
+                            <h2 className="text-3xl font-semibold pb-0">Update password</h2>
+                            {/* <div>
                 <form onSubmit={handleSubmit(onSubmit)}>
                   <div className="pt-6">
                     <div className="common-section-box-content">
@@ -237,13 +242,13 @@ const AccountSettings = () => {
                   </div>
                 </form>
               </div> */}
-              <ChangePassword />
+                            <ChangePassword />
+                        </div>
+                    </div>
+                </div>
             </div>
-          </div>
         </div>
-      </div>
-    </div>
-  );
+    );
 };
 
 export default AccountSettings;
