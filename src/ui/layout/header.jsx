@@ -91,9 +91,6 @@ const Header = () => {
     const [menuOpen, setMenuOpen] = useState(false);
     const [submenuOpen, setSubmenuOpen] = useState(false); // New state for category submenu
 
-    const handleToggleClick = () => {
-        setMenuOpen((prev) => !prev);
-    };
     const handleMenuItemClick = (menuItem) => {
         if (menuItem === 'item5') {
             // For Categories, open the submenu instead of closing the main menu
@@ -115,6 +112,10 @@ const Header = () => {
             })
         );
     }, []);
+
+    const toggleMenu = () => {
+        setMenuOpen(!menuOpen);
+    };
 
     useEffect(() => {
         const handleStorageChange = () => {
@@ -211,6 +212,10 @@ const Header = () => {
     const [lastScrollY, setLastScrollY] = useState(0);
     const toggleRef2 = useRef(null);
 
+    const handleToggleClick = () => {
+        setMenuOpen((prev) => !prev);
+    };
+
     useEffect(() => {
         const handleScroll = () => {
             const currentScrollY = window.scrollY;
@@ -239,9 +244,8 @@ const Header = () => {
                 }
             >
                 <div
-                    className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-                        scrollingUp ? 'bg-transparent' : 'bg-white shadow-sm'
-                    }`}
+                    className={`fixed top-0 w-full z-50 transition-all duration-300 ${scrollingUp ? 'bg-transparent' : 'bg-white shadow-sm'
+                        }`}
                 >
                     <div className="pt-3 pb-5 px-5 md:px-3 md:pt-4 flex max-w-6xl mx-auto">
                         <div className="w-full">
@@ -257,13 +261,17 @@ const Header = () => {
                                     <div className="main_menu">
                                         <Navbar fluid rounded className="bg-transparent">
                                             <div className="mobile_icon md:order-2 block md:hidden">
-                                                <button ref={toggleRef2} className="toggle-button">
+                                                <button ref={toggleRef2} className="toggle-button"  onClick={toggleMenu}>
                                                     <GiHamburgerMenu className="text-2xl text-[#ff59d8]" />
                                                 </button>
                                             </div>
-                                            <Navbar.Collapse className="mobile_menu_area w-80 rounded-xl border border-gray-700 md:border-0 absolute right-6 top-16 z-10 bg-white md:bg-transparent md:static px-4 pb-2 md:px-0 md:pb-0 lg:bg-transparent">
+                                            <Navbar.Collapse
+                                                // className="mobile_menu_area w-80 rounded-xl border border-gray-700 md:border-0 absolute right-6 top-16 z-10 bg-white md:bg-transparent md:static px-4 pb-2 md:px-0 md:pb-0 lg:bg-transparent"
+                                                className={`mobile_menu_area w-80 rounded-xl border border-gray-700 md:border-0 absolute right-6 top-16 z-10 bg-white md:bg-transparent md:static px-4 pb-2 md:px-0 md:pb-0 lg:bg-transparent transition-transform duration-300 ${menuOpen ? 'block' : 'hidden'
+                                                    }`}
+                                            >
                                                 <li>
-                                                    <NavLink className="text-black" to="/">
+                                                    <NavLink className="text-black" to="/" onClick={() => setMenuOpen(false)}>
                                                         Home
                                                     </NavLink>
                                                 </li>
@@ -271,17 +279,17 @@ const Header = () => {
                                                     <NavLink
                                                         className="text-[#ececec]"
                                                         to="/about-us"
-                                                    >
+                                                        onClick={() => setMenuOpen(false)} >
                                                         About Us
                                                     </NavLink>
                                                 </li>
                                                 <li>
-                                                    <NavLink className="text-black" to="/services">
+                                                    <NavLink className="text-black" to="/services" onClick={() => setMenuOpen(false)}>
                                                         Services
                                                     </NavLink>
                                                 </li>
                                                 <li>
-                                                    <NavLink className="text-black" to="/gallery">
+                                                    <NavLink className="text-black" to="/gallery" onClick={() => setMenuOpen(false)}>
                                                         Gallery
                                                     </NavLink>
                                                 </li>
