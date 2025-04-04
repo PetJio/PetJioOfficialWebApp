@@ -1642,10 +1642,10 @@ const Header = () => {
                 isOpen={serviceType === 'PARAVET' && !openRegistrationModal}
                 setIsOpen={setServiceType}
             />
-            <PetMart
+            {/* <PetMart
                 isOpen={serviceType === 'PETMART' && !openRegistrationModal}
                 setIsOpen={setServiceType}
-            />
+            /> */}
             <BreederModal
                 isOpen={serviceType === 'BREEDER' && !openRegistrationModal}
                 setIsOpen={setServiceType}
