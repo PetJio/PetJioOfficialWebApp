@@ -45,7 +45,7 @@ const Services = () => {
                             {/*    OUR SERVICES*/}
                             {/*</p>*/}
                             <h2 className="text-[#003041] text-[25px] leading-[35px] lg:text-[48px] lg:leading-[58px] font-semibold text-center">
-                                Best Services For Your Pet’s
+                                Quality Services For Your Pet’s
                             </h2>
                         </div>
                         <div

@@ -26,6 +26,9 @@ import PetBreeder from '../pages/Services/PetBreeder.jsx';
 import Gallery from '../pages/Gallery/Gallery.jsx';
 import PrivacyPolicy from '../pages/PrivacyPolicy/PrivacyPolicy.jsx';
 import Register from '../pages/Register/Register.jsx';
+import Dogs from '../pages/Blogs/Dogs.jsx';
+import Cats from '../pages/Blogs/Cats.jsx';
+import Birds from '../pages/Blogs/Birds.jsx';
 
 const allRoutes = [
     {
@@ -112,6 +115,21 @@ const allRoutes = [
         path: '/privacy-policy',
         element: <OutsideLayout />,
         children: [{ index: true, element: <PrivacyPolicy /> }],
+    },
+    {
+        path: '/dogs',
+        element: <OutsideLayout />,
+        children: [{ index: true, element: <Dogs /> }],
+    },
+    {
+        path: '/cats',
+        element: <OutsideLayout />,
+        children: [{ index: true, element: <Cats /> }],
+    },
+    {
+        path: '/birds',
+        element: <OutsideLayout />,
+        children: [{ index: true, element: <Birds /> }],
     },
     {
         path: '/forgot-password',

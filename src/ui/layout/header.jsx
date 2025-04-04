@@ -63,17 +63,17 @@ import 'slick-carousel/slick/slick-theme.css';
 import Slider from 'react-slick';
 import { featuresVideo } from '../../reducers/PdfUploadSlice';
 import PetDetailsModal from '../../Modals/PetDetails.jsx';
-import GroomingModal     from '../../Modals/GroomingModal.jsx';
+import GroomingModal from '../../Modals/GroomingModal.jsx';
 import VeterinaryModal from '../../Modals/VeterinaryModal.jsx';
 import TrainingModal from '../../Modals/TrainingModal.js';
 import BoardingModal from '../../Modals/BoardingModal.jsx';
-import TransportModal   from '../../Modals/TransportModal.js';
+import TransportModal from '../../Modals/TransportModal.js';
 import ParaVetModal from '../../Modals/ParaVetModal.jsx';
 import PetMart from '../../pages/Services/PetMart.jsx';
 import BreederModal from '../../Modals/BreederModal.jsx';
 import NGOModal from '../../Modals/NGOModal.js';
 
-import PetJioVideo from "../../assets/video/Petjio.mp4"
+import PetJioVideo from '../../assets/video/Petjio.mp4';
 
 const Header = () => {
     const [displayVideo, setDisplayVideo] = useState(false);
@@ -200,7 +200,6 @@ const Header = () => {
     };
 
     const handleBackServiceRegisterModal = () => {
-
         setOpenRegisterAsModal(true);
         setOpenRegisterAsServiceModal(false);
     };
@@ -217,17 +216,16 @@ const Header = () => {
 
             if (currentScrollY === 0) {
                 setScrollingUp(true);
-            }  else {
+            } else {
                 setScrollingUp(false);
             }
 
             setLastScrollY(currentScrollY);
         };
 
-        window.addEventListener("scroll", handleScroll);
-        return () => window.removeEventListener("scroll", handleScroll);
+        window.addEventListener('scroll', handleScroll);
+        return () => window.removeEventListener('scroll', handleScroll);
     }, [lastScrollY]);
-
 
     return (
         <>
@@ -239,12 +237,12 @@ const Header = () => {
                         : 'header_section_inner_page w-full lg:pb-0'
                 }
             >
-              <div
-                  className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-                      scrollingUp ? "bg-transparent" : "bg-white shadow-sm"
-                  }`}
-              >
-                    <div className="pt-3 pb-5  px-5 md:px-3 md:pt-4 flex max-w-6xl mx-auto">
+                <div
+                    className={`fixed top-0 w-full z-50 transition-all duration-300 ${
+                        scrollingUp ? 'bg-transparent' : 'bg-white shadow-sm'
+                    }`}
+                >
+                    <div className="pt-3 pb-5 px-5 md:px-3 md:pt-4 flex max-w-6xl mx-auto">
                         <div className="w-full">
                             <div className="header_top flex justify-between items-center">
                                 <div className="w-4/12 lg:w-auto">
@@ -269,7 +267,10 @@ const Header = () => {
                                                     </NavLink>
                                                 </li>
                                                 <li>
-                                                    <NavLink className="text-[#ececec]" to="/about-us">
+                                                    <NavLink
+                                                        className="text-[#ececec]"
+                                                        to="/about-us"
+                                                    >
                                                         About Us
                                                     </NavLink>
                                                 </li>
@@ -339,7 +340,8 @@ const Header = () => {
                                         </div>
                                         <button
                                             onClick={() => setDisplayVideo(true)}
-                                            className="flex gap-0.5 justify-center text-black hover:text-[#58b9d0] text-sm lg:text-base font-medium">
+                                            className="flex gap-0.5 justify-center text-black hover:text-[#58b9d0] text-sm lg:text-base font-medium"
+                                        >
                                             <img
                                                 src={video_play_btn}
                                                 alt="video_play_btn"
@@ -385,7 +387,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/about-us' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-16 pt-20">
+                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-0 pt-28">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div
@@ -433,7 +435,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/services' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-16 pt-20">
+                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-0 pt-28">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div
@@ -483,7 +485,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/gallery' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-16 pt-20">
+                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-0 pt-28">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div
@@ -533,7 +535,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/faq' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-16 pt-20">
+                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-0 pt-28">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div
@@ -583,7 +585,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/service-veterinary' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-16 pt-20">
+                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-0 pt-28">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div
@@ -633,7 +635,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/service-training' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-16 pt-20">
+                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-0 pt-28">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div
@@ -683,7 +685,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/service-grooming' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-16 pt-20">
+                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-0 pt-28">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div
@@ -733,7 +735,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/service-walking' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-16 pt-20">
+                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-0 pt-28">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div
@@ -783,7 +785,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/service-sitting' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-16 pt-20">
+                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-0 pt-28">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div
@@ -833,7 +835,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/service-boarding' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-16 pt-20">
+                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-0 pt-28">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div
@@ -883,7 +885,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/service-paravet' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-16 pt-20">
+                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-0 pt-28">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div
@@ -933,7 +935,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/service-transportation' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-16 pt-20">
+                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-0 pt-28">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div
@@ -983,7 +985,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/service-petmart' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-16 pt-20">
+                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-0 pt-28">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div
@@ -1033,7 +1035,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/service-petbreeder' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-16 pt-20">
+                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-0 pt-28">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div
@@ -1083,7 +1085,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/privacy-policy' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-16 pt-20">
+                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-0 pt-28">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div
@@ -1132,7 +1134,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/register-service-provider' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-16 pt-20">
+                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-0 pt-28">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div
@@ -1176,6 +1178,156 @@ const Header = () => {
                                     </div>
                                     <div className="w-8/12 mx-auto lg:w-7/12 flex justify-end">
                                         <img src={gallery_banner_pic} alt="gallery_banner_pic" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </>
+                ) : location.pathname === '/dogs' ? (
+                    <>
+                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-0 pt-28">
+                            <div className="max-w-6xl mx-auto relative">
+                                <div className="lg:flex">
+                                    <div
+                                        data-aos="fade-right"
+                                        data-aos-duration="2000"
+                                        className="w-full lg:w-5/12 lg:py-28 relative z-20"
+                                    >
+                                        <div className="banner_content_top_shape01_box_inner z-0">
+                                            <img
+                                                src={banner_content_top_shape01}
+                                                alt="banner_content_top_shape01"
+                                            />
+                                        </div>
+                                        <div className="relative">
+                                            <div className="IoPawSharp_iner_banner01">
+                                                <img
+                                                    src={IoPawSharp_iner_banner01}
+                                                    alt="IoPawSharp_iner_banner01"
+                                                    className=""
+                                                />
+                                            </div>
+                                            <div className="IoPawSharp_inner_banner02">
+                                                <img
+                                                    src={IoPawSharp_inner_banner02}
+                                                    alt="IoPawSharp_inner_banner02"
+                                                />
+                                            </div>
+                                            <h2 className="text-[25px] leading-[30px] lg:text-[68px] lg:leading-[68px] font-bold font-DM-Serif-Display text-[#003041] pb-2 lg:pb-6 relative z-10">
+                                                Blogs
+                                            </h2>
+                                        </div>
+                                        <p className="text-sm lg:text-base text-[#767676] font-normal pb-0 lg:pb-8">
+                                            At <strong>Petjio!</strong>, we make pet ownership
+                                            effortless and enjoyable by bringing all essential pet
+                                            care services to one digital platform. Whether you're a
+                                            first-time pet parent or an experienced one, we’ve got
+                                            you covered with reliable, top-quality solutions
+                                            tailored to your pet’s needs.
+                                        </p>
+                                    </div>
+                                    <div className="w-8/12 mx-auto lg:w-7/12 flex justify-end">
+                                        <img src={service_banner_pic} alt="service_banner_pic" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </>
+                ) : location.pathname === '/cats' ? (
+                    <>
+                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-0 pt-28">
+                            <div className="max-w-6xl mx-auto relative">
+                                <div className="lg:flex">
+                                    <div
+                                        data-aos="fade-right"
+                                        data-aos-duration="2000"
+                                        className="w-full lg:w-5/12 lg:py-28 relative z-20"
+                                    >
+                                        <div className="banner_content_top_shape01_box_inner z-0">
+                                            <img
+                                                src={banner_content_top_shape01}
+                                                alt="banner_content_top_shape01"
+                                            />
+                                        </div>
+                                        <div className="relative">
+                                            <div className="IoPawSharp_iner_banner01">
+                                                <img
+                                                    src={IoPawSharp_iner_banner01}
+                                                    alt="IoPawSharp_iner_banner01"
+                                                    className=""
+                                                />
+                                            </div>
+                                            <div className="IoPawSharp_inner_banner02">
+                                                <img
+                                                    src={IoPawSharp_inner_banner02}
+                                                    alt="IoPawSharp_inner_banner02"
+                                                />
+                                            </div>
+                                            <h2 className="text-[25px] leading-[30px] lg:text-[68px] lg:leading-[68px] font-bold font-DM-Serif-Display text-[#003041] pb-2 lg:pb-6 relative z-10">
+                                                Blogs
+                                            </h2>
+                                        </div>
+                                        <p className="text-sm lg:text-base text-[#767676] font-normal pb-0 lg:pb-8">
+                                            At <strong>Petjio!</strong>, we make pet ownership
+                                            effortless and enjoyable by bringing all essential pet
+                                            care services to one digital platform. Whether you're a
+                                            first-time pet parent or an experienced one, we’ve got
+                                            you covered with reliable, top-quality solutions
+                                            tailored to your pet’s needs.
+                                        </p>
+                                    </div>
+                                    <div className="w-8/12 mx-auto lg:w-7/12 flex justify-end">
+                                        <img src={service_banner_pic} alt="service_banner_pic" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </>
+                ) : location.pathname === '/birds' ? (
+                    <>
+                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-0 pt-28">
+                            <div className="max-w-6xl mx-auto relative">
+                                <div className="lg:flex">
+                                    <div
+                                        data-aos="fade-right"
+                                        data-aos-duration="2000"
+                                        className="w-full lg:w-5/12 lg:py-28 relative z-20"
+                                    >
+                                        <div className="banner_content_top_shape01_box_inner z-0">
+                                            <img
+                                                src={banner_content_top_shape01}
+                                                alt="banner_content_top_shape01"
+                                            />
+                                        </div>
+                                        <div className="relative">
+                                            <div className="IoPawSharp_iner_banner01">
+                                                <img
+                                                    src={IoPawSharp_iner_banner01}
+                                                    alt="IoPawSharp_iner_banner01"
+                                                    className=""
+                                                />
+                                            </div>
+                                            <div className="IoPawSharp_inner_banner02">
+                                                <img
+                                                    src={IoPawSharp_inner_banner02}
+                                                    alt="IoPawSharp_inner_banner02"
+                                                />
+                                            </div>
+                                            <h2 className="text-[25px] leading-[30px] lg:text-[68px] lg:leading-[68px] font-bold font-DM-Serif-Display text-[#003041] pb-2 lg:pb-6 relative z-10">
+                                                Blogs
+                                            </h2>
+                                        </div>
+                                        <p className="text-sm lg:text-base text-[#767676] font-normal pb-0 lg:pb-8">
+                                            At <strong>Petjio!</strong>, we make pet ownership
+                                            effortless and enjoyable by bringing all essential pet
+                                            care services to one digital platform. Whether you're a
+                                            first-time pet parent or an experienced one, we’ve got
+                                            you covered with reliable, top-quality solutions
+                                            tailored to your pet’s needs.
+                                        </p>
+                                    </div>
+                                    <div className="w-8/12 mx-auto lg:w-7/12 flex justify-end">
+                                        <img src={service_banner_pic} alt="service_banner_pic" />
                                     </div>
                                 </div>
                             </div>
@@ -1464,10 +1616,7 @@ const Header = () => {
                 </Modal.Body>
             </Modal>
 
-            <PetDetailsModal
-                isOpen={openPetDetailsModal}
-                setIsOpen={setOpenPetDetailsModal}
-            />
+            <PetDetailsModal isOpen={openPetDetailsModal} setIsOpen={setOpenPetDetailsModal} />
 
             <GroomingModal
                 isOpen={serviceType === 'GROOMING' && !openRegistrationModal}
@@ -1506,28 +1655,28 @@ const Header = () => {
                 setIsOpen={setServiceType}
             />
 
-   <Modal
-       size="2xl"
-       show={displayVideo}
-       onClose={() => setDisplayVideo(false)}
-   >
-       <Modal.Header className="border-0 absolute right-10 top-10 bg-white rounded-lg p-0 pop_title">
-           &nbsp;
-       </Modal.Header>
-       <Modal.Body>
-           <div className="w-full lg:w-full">
-               <h1 className="text-center font-medium text-xl lg:text-[25px] leading-[45px] text-black pb-4 lg:pb-6">
-                   Our App's Demo Video
-               </h1>
-               <div className="flex justify-center">
-                   <video className="w-full max-w-[267px] rounded-[30px]" controls autoPlay>
-                       <source src={PetJioVideo} type="video/mp4" />
-                       Your browser does not support the video tag.
-                   </video>
-               </div>
-           </div>
-       </Modal.Body>
-   </Modal>
+            <Modal size="2xl" show={displayVideo} onClose={() => setDisplayVideo(false)}>
+                <Modal.Header className="border-0 absolute right-10 top-10 bg-white rounded-lg p-0 pop_title">
+                    &nbsp;
+                </Modal.Header>
+                <Modal.Body>
+                    <div className="w-full lg:w-full">
+                        <h1 className="text-center font-medium text-xl lg:text-[25px] leading-[45px] text-black pb-4 lg:pb-6">
+                            Our App's Demo Video
+                        </h1>
+                        <div className="flex justify-center">
+                            <video
+                                className="w-full max-w-[267px] rounded-[30px]"
+                                controls
+                                autoPlay
+                            >
+                                <source src={PetJioVideo} type="video/mp4" />
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                    </div>
+                </Modal.Body>
+            </Modal>
 
             <Modal
                 size="5xl"
