@@ -464,7 +464,10 @@ const Landing = () => {
                                 we make certain that your furry (or feathered) friend is never
                                 alone, even when you're away.
                             </p>
-                            <Link className="inline-block items-center text-white bg-[#58B9D0] font-medium text-xs lg:text-[18px] rounded-lg px-3 py-2 lg:px-6 lg:py-4 hover:bg-[#333333] hover:text-white">
+                            <Link
+                                to="/about-us"
+                                className="inline-block items-center text-white bg-[#58B9D0] font-medium text-xs lg:text-[18px] rounded-lg px-3 py-2 lg:px-6 lg:py-4 hover:bg-[#333333] hover:text-white"
+                            >
                                 Read More
                             </Link>
                         </div>

@@ -387,7 +387,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/about-us' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-0 pt-28">
+                        <div className="banner_content px-5 lg:px-0 pb-0 lg:pb-0 pt-28">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div
@@ -435,7 +435,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/services' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-0 pt-28">
+                        <div className="banner_content px-5 lg:px-0 pb-0 lg:pb-0 pt-28">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div
@@ -485,7 +485,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/gallery' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-0 pt-28">
+                        <div className="banner_content px-5 lg:px-0 pb-0 lg:pb-0 pt-28">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div
@@ -535,7 +535,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/faq' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-0 pt-28">
+                        <div className="banner_content px-5 lg:px-0 pb-0 lg:pb-0 pt-28">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div
@@ -585,7 +585,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/service-veterinary' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-0 pt-28">
+                        <div className="banner_content px-5 lg:px-0 pb-0 lg:pb-0 pt-28">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div
@@ -635,7 +635,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/service-training' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-0 pt-28">
+                        <div className="banner_content px-5 lg:px-0 pb-0 lg:pb-0 pt-28">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div
@@ -685,7 +685,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/service-grooming' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-0 pt-28">
+                        <div className="banner_content px-5 lg:px-0 pb-0 lg:pb-0 pt-28">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div
@@ -735,7 +735,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/service-walking' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-0 pt-28">
+                        <div className="banner_content px-5 lg:px-0 pb-0 lg:pb-0 pt-28">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div
@@ -785,7 +785,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/service-sitting' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-0 pt-28">
+                        <div className="banner_content px-5 lg:px-0 pb-0 lg:pb-0 pt-28">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div
@@ -835,7 +835,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/service-boarding' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-0 pt-28">
+                        <div className="banner_content px-5 lg:px-0 pb-0 lg:pb-0 pt-28">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div
@@ -885,7 +885,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/service-paravet' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-0 pt-28">
+                        <div className="banner_content px-5 lg:px-0 pb-0 lg:pb-0 pt-28">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div
@@ -935,7 +935,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/service-transportation' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-0 pt-28">
+                        <div className="banner_content px-5 lg:px-0 pb-0 lg:pb-0 pt-28">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div
@@ -985,7 +985,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/service-petmart' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-0 pt-28">
+                        <div className="banner_content px-5 lg:px-0 pb-0 lg:pb-0 pt-28">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div
@@ -1035,7 +1035,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/service-petbreeder' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-0 pt-28">
+                        <div className="banner_content px-5 lg:px-0 pb-0 lg:pb-0 pt-28">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div
@@ -1085,7 +1085,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/privacy-policy' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-0 pt-28">
+                        <div className="banner_content px-5 lg:px-0 pb-0 lg:pb-0 pt-28">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div
@@ -1134,7 +1134,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/register-service-provider' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-0 pt-28">
+                        <div className="banner_content px-5 lg:px-0 pb-0 lg:pb-0 pt-28">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div
@@ -1185,7 +1185,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/dogs' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-0 pt-28">
+                        <div className="banner_content px-5 lg:px-0 pb-0 lg:pb-0 pt-28">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div
@@ -1235,7 +1235,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/cats' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-0 pt-28">
+                        <div className="banner_content px-5 lg:px-0 pb-0 lg:pb-0 pt-28">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div
@@ -1285,7 +1285,7 @@ const Header = () => {
                     </>
                 ) : location.pathname === '/birds' ? (
                     <>
-                        <div className="banner_content px-5 lg:px-0 pb-4 lg:pb-0 pt-28">
+                        <div className="banner_content px-5 lg:px-0 pb-0 lg:pb-0 pt-28">
                             <div className="max-w-6xl mx-auto relative">
                                 <div className="lg:flex">
                                     <div

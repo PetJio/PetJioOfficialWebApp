@@ -215,8 +215,8 @@ const Footer = () => {
             {/* Footer bottom start here */}
             <div className="mt-2 text-center border-t border-[#373737]">
                 <div className="max-w-6xl mx-auto">
-                    <div className="flex justify-between items-center py-5">
-                        <div>
+                    <div className="lg:flex justify-between items-center py-5">
+                        <div className="pb-1 lg:pb-0">
                             <p className="text-sm text-white font-normal">
                                 Copyright © 2025 Petjio! All rights reserved.
                             </p>
