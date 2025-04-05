@@ -33,9 +33,7 @@ const RegisterModal = ({
     const onSubmit = (data) => {
         if (type === 'USER') {
             setOpenPetDetailsModal(true);
-
         } else {
-
         }
         setOpenRegistrationModal(false);
     };
@@ -181,67 +179,85 @@ const RegisterModal = ({
                                                         </span>
                                                     )}
                                                 </div>
-                                               {type === 'WARRIOR' && (
-                                                   <>
-                                                       <div className="mb-4">
-                                                           <label className="block text-sm font-medium text-gray-700 mb-2">
-                                                               Pet Warrior Services You Undertake
-                                                           </label>
-                                                           <div className="flex flex-wrap gap-4">
-                                                               <div className="flex items-center">
-                                                                   <input
-                                                                       type="checkbox"
-                                                                       {...register('petWarrior.feeding')}
-                                                                       className="h-4 w-4 text-purple-600 focus:ring-purple-500 border-gray-300 rounded"
-                                                                   />
-                                                                   <label className="ml-2 block text-sm text-gray-900">
-                                                                       Feeding
-                                                                   </label>
-                                                               </div>
-                                                               <div className="flex items-center">
-                                                                   <input
-                                                                       type="checkbox"
-                                                                       {...register('petWarrior.rescue')}
-                                                                       className="h-4 w-4 text-purple-600 focus:ring-purple-500 border-gray-300 rounded"
-                                                                   />
-                                                                   <label className="ml-2 block text-sm text-gray-900">
-                                                                       Rescue
-                                                                   </label>
-                                                               </div>
-                                                               <div className="flex items-center">
-                                                                   <input
-                                                                       type="checkbox"
-                                                                       {...register('petWarrior.sterilization')}
-                                                                       className="h-4 w-4 text-purple-600 focus:ring-purple-500 border-gray-300 rounded"
-                                                                   />
-                                                                   <label className="ml-2 block text-sm text-gray-900">
-                                                                       Sterilization/Vaccination
-                                                                   </label>
-                                                               </div>
-                                                               <div className="flex items-center">
-                                                                   <input
-                                                                       type="checkbox"
-                                                                       {...register('petWarrior.homeCare')}
-                                                                       className="h-4 w-4 text-purple-600 focus:ring-purple-500 border-gray-300 rounded"
-                                                                   />
-                                                                   <label className="ml-2 block text-sm text-gray-900">
-                                                                       Home Care
-                                                                   </label>
-                                                               </div>
-                                                           </div>
-                                                       </div>
-                                                       <div className="mb-4">
-                                                           <select {...register("serviceableArea", { required: true })} className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3">
-                                                               <option value="">Select Serviceable Area</option>
-                                                               <option value="3km">3 km</option>
-                                                               <option value="5km">5 km</option>
-                                                               <option value="10km">10 km</option>
-                                                           </select>
-                                                           {errors.serviceableArea && <p className="text-red-500">Serviceable Area is required</p>}
-                                                       </div>
-                                                   </>
-
-                                               )}
+                                                {type === 'WARRIOR' && (
+                                                    <>
+                                                        <div className="mb-4">
+                                                            <label className="block text-sm font-medium text-gray-700 mb-2">
+                                                                Pet Warrior Services You Undertake
+                                                            </label>
+                                                            <div className="flex flex-wrap gap-4">
+                                                                <div className="flex items-center">
+                                                                    <input
+                                                                        type="checkbox"
+                                                                        {...register(
+                                                                            'petWarrior.feeding'
+                                                                        )}
+                                                                        className="h-4 w-4 text-purple-600 focus:ring-purple-500 border-gray-300 rounded"
+                                                                    />
+                                                                    <label className="ml-2 block text-sm text-gray-900">
+                                                                        Feeding
+                                                                    </label>
+                                                                </div>
+                                                                <div className="flex items-center">
+                                                                    <input
+                                                                        type="checkbox"
+                                                                        {...register(
+                                                                            'petWarrior.rescue'
+                                                                        )}
+                                                                        className="h-4 w-4 text-purple-600 focus:ring-purple-500 border-gray-300 rounded"
+                                                                    />
+                                                                    <label className="ml-2 block text-sm text-gray-900">
+                                                                        Rescue
+                                                                    </label>
+                                                                </div>
+                                                                <div className="flex items-center">
+                                                                    <input
+                                                                        type="checkbox"
+                                                                        {...register(
+                                                                            'petWarrior.sterilization'
+                                                                        )}
+                                                                        className="h-4 w-4 text-purple-600 focus:ring-purple-500 border-gray-300 rounded"
+                                                                    />
+                                                                    <label className="ml-2 block text-sm text-gray-900">
+                                                                        Sterilization/Vaccination
+                                                                    </label>
+                                                                </div>
+                                                                <div className="flex items-center">
+                                                                    <input
+                                                                        type="checkbox"
+                                                                        {...register(
+                                                                            'petWarrior.homeCare'
+                                                                        )}
+                                                                        className="h-4 w-4 text-purple-600 focus:ring-purple-500 border-gray-300 rounded"
+                                                                    />
+                                                                    <label className="ml-2 block text-sm text-gray-900">
+                                                                        Home Care
+                                                                    </label>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div className="mb-4">
+                                                            <select
+                                                                {...register('serviceableArea', {
+                                                                    required: true,
+                                                                })}
+                                                                className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
+                                                            >
+                                                                <option value="">
+                                                                    Select Serviceable Area
+                                                                </option>
+                                                                <option value="3km">3 km</option>
+                                                                <option value="5km">5 km</option>
+                                                                <option value="10km">10 km</option>
+                                                            </select>
+                                                            {errors.serviceableArea && (
+                                                                <p className="text-red-500">
+                                                                    Serviceable Area is required
+                                                                </p>
+                                                            )}
+                                                        </div>
+                                                    </>
+                                                )}
                                                 <button className="text-white bg-[#58b9d0] font-Manrope font-medium mb-2 hover:bg-black focus:ring-4 focus:outline-none focus:ring-blue-300 rounded-lg lg:text-xl w-full px-5 py-2.5 text-center">
                                                     Register
                                                 </button>

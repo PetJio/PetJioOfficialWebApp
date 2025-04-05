@@ -74,7 +74,7 @@ import BreederModal from '../../Modals/BreederModal.jsx';
 import NGOModal from '../../Modals/NGOModal.js';
 
 import PetJioVideo from '../../assets/video/Petjio.mp4';
-import serviceUnavailableImage from "../../assets/imagesource/serviceUnavailable.png"
+import serviceUnavailableImage from '../../assets/imagesource/serviceUnavailable.png';
 
 const Header = () => {
     const [displayVideo, setDisplayVideo] = useState(false);

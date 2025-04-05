@@ -30,71 +30,136 @@ const BoardingModal = ({ isOpen, setIsOpen }) => {
                                     <form onSubmit={handleSubmit(onSubmit)}>
                                         {/* Boarding Type */}
                                         <div className="mb-4">
-                                            <select {...register("boardingType", { required: true })} className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3">
+                                            <select
+                                                {...register('boardingType', { required: true })}
+                                                className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
+                                            >
                                                 <option value="">Select Boarding Type</option>
                                                 <option value="home">Home Boarding</option>
-                                                <option value="commercial">Commercial/Kennel Setup</option>
+                                                <option value="commercial">
+                                                    Commercial/Kennel Setup
+                                                </option>
                                             </select>
-                                            {errors.boardingType && <p className="text-red-500">This field is required</p>}
+                                            {errors.boardingType && (
+                                                <p className="text-red-500">
+                                                    This field is required
+                                                </p>
+                                            )}
                                         </div>
 
                                         {/* Address & Details */}
                                         <div className="mb-4">
-                                            <input type="text" placeholder="Address and Details" {...register("address", { required: true })} className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3" />
-                                            {errors.address && <p className="text-red-500">Address is required</p>}
+                                            <input
+                                                type="text"
+                                                placeholder="Address and Details"
+                                                {...register('address', { required: true })}
+                                                className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
+                                            />
+                                            {errors.address && (
+                                                <p className="text-red-500">Address is required</p>
+                                            )}
                                         </div>
 
                                         {/* Area of House */}
                                         <div className="mb-4">
-                                            <input type="number" placeholder="Area of House (sq. feet)" {...register("houseArea", { required: true })} className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3" />
-                                            {errors.houseArea && <p className="text-red-500">This field is required</p>}
+                                            <input
+                                                type="number"
+                                                placeholder="Area of House (sq. feet)"
+                                                {...register('houseArea', { required: true })}
+                                                className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
+                                            />
+                                            {errors.houseArea && (
+                                                <p className="text-red-500">
+                                                    This field is required
+                                                </p>
+                                            )}
                                         </div>
 
                                         {/* AC/Non-AC */}
                                         <div className="mb-4">
-                                            <select {...register("ac", { required: true })} className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3">
+                                            <select
+                                                {...register('ac', { required: true })}
+                                                className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
+                                            >
                                                 <option value="">AC/Non-AC</option>
                                                 <option value="ac">AC</option>
                                                 <option value="non-ac">Non-AC</option>
                                             </select>
-                                            {errors.ac && <p className="text-red-500">This field is required</p>}
+                                            {errors.ac && (
+                                                <p className="text-red-500">
+                                                    This field is required
+                                                </p>
+                                            )}
                                         </div>
 
                                         {/* Helper Availability */}
                                         <div className="mb-4">
-                                            <select {...register("helper", { required: true })} className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3">
+                                            <select
+                                                {...register('helper', { required: true })}
+                                                className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
+                                            >
                                                 <option value="">Helper Availability</option>
                                                 <option value="self">Self Help</option>
                                                 <option value="helper">Have Helper</option>
                                             </select>
-                                            {errors.helper && <p className="text-red-500">This field is required</p>}
+                                            {errors.helper && (
+                                                <p className="text-red-500">
+                                                    This field is required
+                                                </p>
+                                            )}
                                         </div>
 
                                         {/* Number of Years in Business */}
                                         <div className="mb-4">
-                                            <input type="number" placeholder="Years in Business" {...register("experience", { required: true, min: 0 })} className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3" />
-                                            {errors.experience && <p className="text-red-500">Valid experience is required</p>}
+                                            <input
+                                                type="number"
+                                                placeholder="Years in Business"
+                                                {...register('experience', {
+                                                    required: true,
+                                                    min: 0,
+                                                })}
+                                                className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
+                                            />
+                                            {errors.experience && (
+                                                <p className="text-red-500">
+                                                    Valid experience is required
+                                                </p>
+                                            )}
                                         </div>
 
                                         {/* Food Option */}
                                         <div className="mb-4">
-                                            <select {...register("foodOption", { required: true })} className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3">
+                                            <select
+                                                {...register('foodOption', { required: true })}
+                                                className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
+                                            >
                                                 <option value="">Select Food Option</option>
                                                 <option value="commercial">Commercial Food</option>
                                                 <option value="home-cooked">Home Cooked</option>
                                             </select>
-                                            {errors.foodOption && <p className="text-red-500">This field is required</p>}
+                                            {errors.foodOption && (
+                                                <p className="text-red-500">
+                                                    This field is required
+                                                </p>
+                                            )}
                                         </div>
 
                                         {/* Walk and Duration */}
                                         <div className="mb-4">
-                                            <select {...register("walk", { required: true })} className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3">
+                                            <select
+                                                {...register('walk', { required: true })}
+                                                className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
+                                            >
                                                 <option value="">Select Walk Option</option>
                                                 <option value="no-walk">No Walk</option>
                                                 <option value="1">1 Walk</option>
                                                 <option value="2">2 Walks</option>
                                             </select>
-                                            {errors.walk && <p className="text-red-500">This field is required</p>}
+                                            {errors.walk && (
+                                                <p className="text-red-500">
+                                                    This field is required
+                                                </p>
+                                            )}
                                         </div>
 
                                         {/* Submit Button */}
@@ -102,11 +167,15 @@ const BoardingModal = ({ isOpen, setIsOpen }) => {
                                             Submit
                                         </button>
                                     </form>
-                                    {error && error?.data?.map((err) => (
-                                        <div className="text-center mt-5 text-red-600" key={err?.message}>
-                                            {err?.message}
-                                        </div>
-                                    ))}
+                                    {error &&
+                                        error?.data?.map((err) => (
+                                            <div
+                                                className="text-center mt-5 text-red-600"
+                                                key={err?.message}
+                                            >
+                                                {err?.message}
+                                            </div>
+                                        ))}
                                 </div>
                             </div>
                             <div className="w-6/12 bg-cover hidden lg:block">

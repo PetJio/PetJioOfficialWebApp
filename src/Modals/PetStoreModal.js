@@ -30,54 +30,124 @@ const PetStoreModal = ({ isOpen, setIsOpen }) => {
                                     <form onSubmit={handleSubmit(onSubmit)}>
                                         {/* Bakery Services */}
                                         <div className="mb-4">
-                                            <select {...register("bakeryServices", { required: true })} className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3">
+                                            <select
+                                                {...register('bakeryServices', { required: true })}
+                                                className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
+                                            >
                                                 <option value="">Bakery Services</option>
                                                 <option value="yes">Yes</option>
                                                 <option value="no">No</option>
                                             </select>
-                                            {errors.bakeryServices && <p className="text-red-500">This field is required</p>}
+                                            {errors.bakeryServices && (
+                                                <p className="text-red-500">
+                                                    This field is required
+                                                </p>
+                                            )}
                                         </div>
 
                                         {/* Dog Food Suppliers */}
                                         <div className="mb-4">
-                                            <input type="text" placeholder="Dog Food Suppliers" {...register("dogFoodSuppliers", { required: true })} className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3" />
-                                            {errors.dogFoodSuppliers && <p className="text-red-500">This field is required</p>}
+                                            <input
+                                                type="text"
+                                                placeholder="Dog Food Suppliers"
+                                                {...register('dogFoodSuppliers', {
+                                                    required: true,
+                                                })}
+                                                className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
+                                            />
+                                            {errors.dogFoodSuppliers && (
+                                                <p className="text-red-500">
+                                                    This field is required
+                                                </p>
+                                            )}
                                         </div>
 
                                         {/* Pet Store Location, Name, Store Number */}
                                         <div className="mb-4">
-                                            <input type="text" placeholder="Pet Store Location" {...register("storeLocation", { required: true })} className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3" />
-                                            {errors.storeLocation && <p className="text-red-500">This field is required</p>}
+                                            <input
+                                                type="text"
+                                                placeholder="Pet Store Location"
+                                                {...register('storeLocation', { required: true })}
+                                                className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
+                                            />
+                                            {errors.storeLocation && (
+                                                <p className="text-red-500">
+                                                    This field is required
+                                                </p>
+                                            )}
                                         </div>
                                         <div className="mb-4">
-                                            <input type="text" placeholder="Pet Store Name" {...register("storeName", { required: true })} className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3" />
-                                            {errors.storeName && <p className="text-red-500">This field is required</p>}
+                                            <input
+                                                type="text"
+                                                placeholder="Pet Store Name"
+                                                {...register('storeName', { required: true })}
+                                                className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
+                                            />
+                                            {errors.storeName && (
+                                                <p className="text-red-500">
+                                                    This field is required
+                                                </p>
+                                            )}
                                         </div>
                                         <div className="mb-4">
-                                            <input type="text" placeholder="Pet Store Number" {...register("storeNumber", { required: true })} className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3" />
-                                            {errors.storeNumber && <p className="text-red-500">This field is required</p>}
+                                            <input
+                                                type="text"
+                                                placeholder="Pet Store Number"
+                                                {...register('storeNumber', { required: true })}
+                                                className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
+                                            />
+                                            {errors.storeNumber && (
+                                                <p className="text-red-500">
+                                                    This field is required
+                                                </p>
+                                            )}
                                         </div>
 
                                         {/* Medicine Store */}
                                         <div className="mb-4">
-                                            <input type="text" placeholder="Medicine Store" {...register("medicineStore", { required: true })} className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3" />
-                                            {errors.medicineStore && <p className="text-red-500">This field is required</p>}
+                                            <input
+                                                type="text"
+                                                placeholder="Medicine Store"
+                                                {...register('medicineStore', { required: true })}
+                                                className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
+                                            />
+                                            {errors.medicineStore && (
+                                                <p className="text-red-500">
+                                                    This field is required
+                                                </p>
+                                            )}
                                         </div>
 
                                         {/* Pet Laboratories */}
                                         <div className="mb-4">
-                                            <input type="text" placeholder="Pet Laboratories" {...register("petLaboratories", { required: true })} className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3" />
-                                            {errors.petLaboratories && <p className="text-red-500">This field is required</p>}
+                                            <input
+                                                type="text"
+                                                placeholder="Pet Laboratories"
+                                                {...register('petLaboratories', { required: true })}
+                                                className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
+                                            />
+                                            {errors.petLaboratories && (
+                                                <p className="text-red-500">
+                                                    This field is required
+                                                </p>
+                                            )}
                                         </div>
 
                                         {/* Blood Test Option */}
                                         <div className="mb-4">
-                                            <select {...register("bloodTestOption", { required: true })} className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3">
+                                            <select
+                                                {...register('bloodTestOption', { required: true })}
+                                                className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
+                                            >
                                                 <option value="">Blood Test Option</option>
                                                 <option value="yes">Yes</option>
                                                 <option value="no">No</option>
                                             </select>
-                                            {errors.bloodTestOption && <p className="text-red-500">This field is required</p>}
+                                            {errors.bloodTestOption && (
+                                                <p className="text-red-500">
+                                                    This field is required
+                                                </p>
+                                            )}
                                         </div>
 
                                         {/* Submit Button */}
@@ -85,11 +155,15 @@ const PetStoreModal = ({ isOpen, setIsOpen }) => {
                                             Submit
                                         </button>
                                     </form>
-                                    {error && error?.data?.map((err) => (
-                                        <div className="text-center mt-5 text-red-600" key={err?.message}>
-                                            {err?.message}
-                                        </div>
-                                    ))}
+                                    {error &&
+                                        error?.data?.map((err) => (
+                                            <div
+                                                className="text-center mt-5 text-red-600"
+                                                key={err?.message}
+                                            >
+                                                {err?.message}
+                                            </div>
+                                        ))}
                                 </div>
                             </div>
                             <div className="w-6/12 bg-cover hidden lg:block">

@@ -70,34 +70,17 @@ const Gallery = () => {
                             <TabPanel>
                                 <div className="py-5">
                                     <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
-
                                         <div>
-                                            <img
-                                                src={G1}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G1} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={G2}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G2} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={G3}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G3} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={G4}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G4} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         {/*<div>*/}
                                         {/*    <img*/}
@@ -107,18 +90,10 @@ const Gallery = () => {
                                         {/*    />*/}
                                         {/*</div>*/}
                                         <div>
-                                            <img
-                                                src={G6}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G6} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={G7}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G7} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         {/*<div>*/}
                                         {/*    <img*/}
@@ -128,88 +103,40 @@ const Gallery = () => {
                                         {/*    />*/}
                                         {/*</div>*/}
                                         <div>
-                                            <img
-                                                src={G9}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G9} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={G10}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G10} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={G11}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G11} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal01}
-                                                alt="gal01"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal01} alt="gal01" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal02}
-                                                alt="gal02"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal02} alt="gal02" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal03}
-                                                alt="gal03"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal03} alt="gal03" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal04}
-                                                alt="gal04"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal04} alt="gal04" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal05}
-                                                alt="gal05"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal05} alt="gal05" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal06}
-                                                alt="gal06"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal06} alt="gal06" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal07}
-                                                alt="gal07"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal07} alt="gal07" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal08}
-                                                alt="gal08"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal08} alt="gal08" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal09}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal09} alt="gal09" className="rounded-2xl" />
                                         </div>
                                     </div>
                                 </div>
@@ -218,32 +145,16 @@ const Gallery = () => {
                                 <div className="py-5">
                                     <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
                                         <div>
-                                            <img
-                                                src={G1}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G1} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={G2}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G2} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={G3}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G3} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={G4}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G4} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         {/*<div>*/}
                                         {/*    <img*/}
@@ -253,18 +164,10 @@ const Gallery = () => {
                                         {/*    />*/}
                                         {/*</div>*/}
                                         <div>
-                                            <img
-                                                src={G6}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G6} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={G7}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G7} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         {/*<div>*/}
                                         {/*    <img*/}
@@ -274,88 +177,40 @@ const Gallery = () => {
                                         {/*    />*/}
                                         {/*</div>*/}
                                         <div>
-                                            <img
-                                                src={G9}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G9} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={G10}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G10} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={G11}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G11} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal01}
-                                                alt="gal01"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal01} alt="gal01" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal02}
-                                                alt="gal02"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal02} alt="gal02" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal03}
-                                                alt="gal03"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal03} alt="gal03" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal04}
-                                                alt="gal04"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal04} alt="gal04" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal05}
-                                                alt="gal05"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal05} alt="gal05" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal06}
-                                                alt="gal06"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal06} alt="gal06" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal07}
-                                                alt="gal07"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal07} alt="gal07" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal08}
-                                                alt="gal08"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal08} alt="gal08" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal09}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal09} alt="gal09" className="rounded-2xl" />
                                         </div>
                                     </div>
                                 </div>
@@ -364,32 +219,16 @@ const Gallery = () => {
                                 <div className="py-5">
                                     <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
                                         <div>
-                                            <img
-                                                src={G1}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G1} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={G2}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G2} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={G3}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G3} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={G4}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G4} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         {/*<div>*/}
                                         {/*    <img*/}
@@ -399,18 +238,10 @@ const Gallery = () => {
                                         {/*    />*/}
                                         {/*</div>*/}
                                         <div>
-                                            <img
-                                                src={G6}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G6} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={G7}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G7} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         {/*<div>*/}
                                         {/*    <img*/}
@@ -420,88 +251,40 @@ const Gallery = () => {
                                         {/*    />*/}
                                         {/*</div>*/}
                                         <div>
-                                            <img
-                                                src={G9}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G9} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={G10}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G10} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={G11}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G11} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal01}
-                                                alt="gal01"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal01} alt="gal01" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal02}
-                                                alt="gal02"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal02} alt="gal02" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal03}
-                                                alt="gal03"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal03} alt="gal03" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal04}
-                                                alt="gal04"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal04} alt="gal04" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal05}
-                                                alt="gal05"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal05} alt="gal05" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal06}
-                                                alt="gal06"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal06} alt="gal06" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal07}
-                                                alt="gal07"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal07} alt="gal07" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal08}
-                                                alt="gal08"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal08} alt="gal08" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal09}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal09} alt="gal09" className="rounded-2xl" />
                                         </div>
                                     </div>
                                 </div>
@@ -510,32 +293,16 @@ const Gallery = () => {
                                 <div className="py-5">
                                     <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
                                         <div>
-                                            <img
-                                                src={G1}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G1} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={G2}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G2} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={G3}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G3} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={G4}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G4} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         {/*<div>*/}
                                         {/*    <img*/}
@@ -545,18 +312,10 @@ const Gallery = () => {
                                         {/*    />*/}
                                         {/*</div>*/}
                                         <div>
-                                            <img
-                                                src={G6}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G6} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={G7}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G7} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         {/*<div>*/}
                                         {/*    <img*/}
@@ -566,88 +325,40 @@ const Gallery = () => {
                                         {/*    />*/}
                                         {/*</div>*/}
                                         <div>
-                                            <img
-                                                src={G9}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G9} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={G10}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G10} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={G11}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G11} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal01}
-                                                alt="gal01"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal01} alt="gal01" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal02}
-                                                alt="gal02"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal02} alt="gal02" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal03}
-                                                alt="gal03"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal03} alt="gal03" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal04}
-                                                alt="gal04"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal04} alt="gal04" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal05}
-                                                alt="gal05"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal05} alt="gal05" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal06}
-                                                alt="gal06"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal06} alt="gal06" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal07}
-                                                alt="gal07"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal07} alt="gal07" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal08}
-                                                alt="gal08"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal08} alt="gal08" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal09}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal09} alt="gal09" className="rounded-2xl" />
                                         </div>
                                     </div>
                                 </div>
@@ -656,32 +367,16 @@ const Gallery = () => {
                                 <div className="py-5">
                                     <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
                                         <div>
-                                            <img
-                                                src={G1}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G1} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={G2}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G2} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={G3}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G3} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={G4}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G4} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         {/*<div>*/}
                                         {/*    <img*/}
@@ -691,18 +386,10 @@ const Gallery = () => {
                                         {/*    />*/}
                                         {/*</div>*/}
                                         <div>
-                                            <img
-                                                src={G6}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G6} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={G7}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G7} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         {/*<div>*/}
                                         {/*    <img*/}
@@ -712,88 +399,40 @@ const Gallery = () => {
                                         {/*    />*/}
                                         {/*</div>*/}
                                         <div>
-                                            <img
-                                                src={G9}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G9} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={G10}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G10} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={G11}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G11} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal01}
-                                                alt="gal01"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal01} alt="gal01" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal02}
-                                                alt="gal02"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal02} alt="gal02" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal03}
-                                                alt="gal03"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal03} alt="gal03" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal04}
-                                                alt="gal04"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal04} alt="gal04" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal05}
-                                                alt="gal05"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal05} alt="gal05" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal06}
-                                                alt="gal06"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal06} alt="gal06" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal07}
-                                                alt="gal07"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal07} alt="gal07" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal08}
-                                                alt="gal08"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal08} alt="gal08" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal09}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal09} alt="gal09" className="rounded-2xl" />
                                         </div>
                                     </div>
                                 </div>
@@ -802,32 +441,16 @@ const Gallery = () => {
                                 <div className="py-5">
                                     <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
                                         <div>
-                                            <img
-                                                src={G1}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G1} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={G2}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G2} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={G3}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G3} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={G4}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G4} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         {/*<div>*/}
                                         {/*    <img*/}
@@ -837,18 +460,10 @@ const Gallery = () => {
                                         {/*    />*/}
                                         {/*</div>*/}
                                         <div>
-                                            <img
-                                                src={G6}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G6} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={G7}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G7} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         {/*<div>*/}
                                         {/*    <img*/}
@@ -858,88 +473,40 @@ const Gallery = () => {
                                         {/*    />*/}
                                         {/*</div>*/}
                                         <div>
-                                            <img
-                                                src={G9}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G9} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={G10}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G10} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={G11}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={G11} alt="gal09" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal01}
-                                                alt="gal01"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal01} alt="gal01" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal02}
-                                                alt="gal02"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal02} alt="gal02" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal03}
-                                                alt="gal03"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal03} alt="gal03" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal04}
-                                                alt="gal04"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal04} alt="gal04" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal05}
-                                                alt="gal05"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal05} alt="gal05" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal06}
-                                                alt="gal06"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal06} alt="gal06" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal07}
-                                                alt="gal07"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal07} alt="gal07" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal08}
-                                                alt="gal08"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal08} alt="gal08" className="rounded-2xl" />
                                         </div>
                                         <div>
-                                            <img
-                                                src={gal09}
-                                                alt="gal09"
-                                                className="rounded-2xl"
-                                            />
+                                            <img src={gal09} alt="gal09" className="rounded-2xl" />
                                         </div>
                                     </div>
                                 </div>

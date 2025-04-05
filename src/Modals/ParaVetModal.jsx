@@ -32,7 +32,7 @@ const ParaVetModal = ({ isOpen, setIsOpen }) => {
                                             {/* Service Type */}
                                             <div className="mb-4">
                                                 <select
-                                                    {...register("serviceType", { required: true })}
+                                                    {...register('serviceType', { required: true })}
                                                     className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
                                                 >
                                                     <option value="">Select Service Type</option>
@@ -40,18 +40,33 @@ const ParaVetModal = ({ isOpen, setIsOpen }) => {
                                                     <option value="home">Home</option>
                                                     <option value="chamber">Chamber</option>
                                                 </select>
-                                                {errors.serviceType && <p className="text-red-500">This field is required</p>}
+                                                {errors.serviceType && (
+                                                    <p className="text-red-500">
+                                                        This field is required
+                                                    </p>
+                                                )}
                                             </div>
 
                                             {/* Serviceable Area */}
                                             <div className="mb-4">
-                                                <select {...register("serviceableArea", { required: true })} className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3">
-                                                    <option value="">Select Serviceable Area</option>
+                                                <select
+                                                    {...register('serviceableArea', {
+                                                        required: true,
+                                                    })}
+                                                    className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
+                                                >
+                                                    <option value="">
+                                                        Select Serviceable Area
+                                                    </option>
                                                     <option value="3km">3 km</option>
                                                     <option value="5km">5 km</option>
                                                     <option value="10km">10 km</option>
                                                 </select>
-                                                {errors.serviceableArea && <p className="text-red-500">Serviceable Area is required</p>}
+                                                {errors.serviceableArea && (
+                                                    <p className="text-red-500">
+                                                        Serviceable Area is required
+                                                    </p>
+                                                )}
                                             </div>
 
                                             {/* Submit Button */}
@@ -62,7 +77,10 @@ const ParaVetModal = ({ isOpen, setIsOpen }) => {
                                         {error && (
                                             <>
                                                 {error?.data?.map((err) => (
-                                                    <div className="text-center mt-5 text-red-600" key={err?.message}>
+                                                    <div
+                                                        className="text-center mt-5 text-red-600"
+                                                        key={err?.message}
+                                                    >
                                                         {err?.message}
                                                     </div>
                                                 ))}

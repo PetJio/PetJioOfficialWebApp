@@ -30,27 +30,54 @@ const TransportModal = ({ isOpen, setIsOpen }) => {
                                     <form onSubmit={handleSubmit(onSubmit)}>
                                         {/* Transport Type */}
                                         <div className="mb-4">
-                                            <select {...register("transportType", { required: true })} className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3">
+                                            <select
+                                                {...register('transportType', { required: true })}
+                                                className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
+                                            >
                                                 <option value="">Select Transport Type</option>
                                                 <option value="intra-city">Intra-City</option>
                                                 <option value="inter-city">Inter-City</option>
                                                 <option value="Domestic">Domestic</option>
                                                 <option value="international">International</option>
                                             </select>
-                                            {errors.transportType && <p className="text-red-500">This field is required</p>}
+                                            {errors.transportType && (
+                                                <p className="text-red-500">
+                                                    This field is required
+                                                </p>
+                                            )}
                                         </div>
 
                                         {/* Vehicle Type and Number for Intra-City and Inter-City */}
                                         <div className="mb-4">
-                                            <input type="text" placeholder="Type of Vehicle" {...register("vehicleType")} className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3" />
-                                            <input type="number" placeholder="Number of Vehicles" {...register("vehicleNumber")} className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3 mt-2" />
-                                            <input type="text" placeholder="Vehicle Registration Number" {...register("vehicleRegNumber")} className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3 mt-2" />
+                                            <input
+                                                type="text"
+                                                placeholder="Type of Vehicle"
+                                                {...register('vehicleType')}
+                                                className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
+                                            />
+                                            <input
+                                                type="number"
+                                                placeholder="Number of Vehicles"
+                                                {...register('vehicleNumber')}
+                                                className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3 mt-2"
+                                            />
+                                            <input
+                                                type="text"
+                                                placeholder="Vehicle Registration Number"
+                                                {...register('vehicleRegNumber')}
+                                                className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3 mt-2"
+                                            />
                                         </div>
 
                                         {/* Transport Mode for National */}
                                         <div className="mb-4">
-                                            <select {...register("nationalTransportMode")} className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3">
-                                                <option value="">Select National Transport Mode</option>
+                                            <select
+                                                {...register('nationalTransportMode')}
+                                                className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
+                                            >
+                                                <option value="">
+                                                    Select National Transport Mode
+                                                </option>
                                                 <option value="train">Train</option>
                                                 <option value="road">Road</option>
                                                 <option value="air">Air</option>
@@ -59,19 +86,35 @@ const TransportModal = ({ isOpen, setIsOpen }) => {
 
                                         {/* Transport Mode for International */}
                                         <div className="mb-4">
-                                            <select {...register("internationalTransportMode")} className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3">
-                                                <option value="air">International Transport (Air Only)</option>
+                                            <select
+                                                {...register('internationalTransportMode')}
+                                                className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
+                                            >
+                                                <option value="air">
+                                                    International Transport (Air Only)
+                                                </option>
                                             </select>
                                         </div>
 
                                         {/* IATA Approved Crates */}
                                         <div className="mb-4">
-                                            <select {...register("iataApprovedCrates", { required: true })} className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3">
-                                                <option value="">IATA Approved Crates Provided?</option>
+                                            <select
+                                                {...register('iataApprovedCrates', {
+                                                    required: true,
+                                                })}
+                                                className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
+                                            >
+                                                <option value="">
+                                                    IATA Approved Crates Provided?
+                                                </option>
                                                 <option value="yes">Yes</option>
                                                 <option value="no">No</option>
                                             </select>
-                                            {errors.iataApprovedCrates && <p className="text-red-500">This field is required</p>}
+                                            {errors.iataApprovedCrates && (
+                                                <p className="text-red-500">
+                                                    This field is required
+                                                </p>
+                                            )}
                                         </div>
 
                                         {/* Submit Button */}
@@ -79,11 +122,15 @@ const TransportModal = ({ isOpen, setIsOpen }) => {
                                             Submit
                                         </button>
                                     </form>
-                                    {error && error?.data?.map((err) => (
-                                        <div className="text-center mt-5 text-red-600" key={err?.message}>
-                                            {err?.message}
-                                        </div>
-                                    ))}
+                                    {error &&
+                                        error?.data?.map((err) => (
+                                            <div
+                                                className="text-center mt-5 text-red-600"
+                                                key={err?.message}
+                                            >
+                                                {err?.message}
+                                            </div>
+                                        ))}
                                 </div>
                             </div>
                             <div className="w-6/12 bg-cover hidden lg:block">

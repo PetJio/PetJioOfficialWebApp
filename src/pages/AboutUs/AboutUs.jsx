@@ -101,7 +101,11 @@ const AboutUs = () => {
             {/* About Bottom section start here */}
             <div className="about_section relative py-16 lg:py-24 mb-8">
                 <div className="mission_vission_dog_box">
-                    <img src={mission_vission_dog} alt="mission_vission_dog" className={'max-w-[175px]'} />
+                    <img
+                        src={mission_vission_dog}
+                        alt="mission_vission_dog"
+                        className={'max-w-[175px]'}
+                    />
                 </div>
                 <div className="max-w-6xl mx-auto relative">
                     <div className="lg:flex justify-between gap-8 px-4 lg:px-0">

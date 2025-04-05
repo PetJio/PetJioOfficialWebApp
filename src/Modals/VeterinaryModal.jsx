@@ -32,16 +32,26 @@ const VeterinaryModal = ({ isOpen, setIsOpen }) => {
                                             {/* Current Work Status */}
                                             <div className="mb-4">
                                                 <select
-                                                    {...register("workStatus", { required: true })}
+                                                    {...register('workStatus', { required: true })}
                                                     className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
                                                 >
-                                                    <option value="">Select Current Work Status</option>
-                                                    <option value="hospital">Registered with Hospital</option>
+                                                    <option value="">
+                                                        Select Current Work Status
+                                                    </option>
+                                                    <option value="hospital">
+                                                        Registered with Hospital
+                                                    </option>
                                                     <option value="own_clinic">Own Clinic</option>
-                                                    <option value="shared_clinic">Shared Clinic</option>
+                                                    <option value="shared_clinic">
+                                                        Shared Clinic
+                                                    </option>
                                                     <option value="home_visits">Home Visits</option>
                                                 </select>
-                                                {errors.workStatus && <p className="text-red-500">This field is required</p>}
+                                                {errors.workStatus && (
+                                                    <p className="text-red-500">
+                                                        This field is required
+                                                    </p>
+                                                )}
                                             </div>
 
                                             {/* Specialization */}
@@ -49,7 +59,7 @@ const VeterinaryModal = ({ isOpen, setIsOpen }) => {
                                                 <input
                                                     type="text"
                                                     placeholder="Specialization (e.g., Surgeon, Ortho)"
-                                                    {...register("specialization")}
+                                                    {...register('specialization')}
                                                     className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
                                                 />
                                             </div>
@@ -59,10 +69,14 @@ const VeterinaryModal = ({ isOpen, setIsOpen }) => {
                                                 <input
                                                     type="text"
                                                     placeholder="Registration Number"
-                                                    {...register("regNumber", { required: true })}
+                                                    {...register('regNumber', { required: true })}
                                                     className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
                                                 />
-                                                {errors.regNumber && <p className="text-red-500">Registration Number is required</p>}
+                                                {errors.regNumber && (
+                                                    <p className="text-red-500">
+                                                        Registration Number is required
+                                                    </p>
+                                                )}
                                             </div>
 
                                             {/* Qualification */}
@@ -70,10 +84,16 @@ const VeterinaryModal = ({ isOpen, setIsOpen }) => {
                                                 <input
                                                     type="text"
                                                     placeholder="Qualification"
-                                                    {...register("qualification", { required: true })}
+                                                    {...register('qualification', {
+                                                        required: true,
+                                                    })}
                                                     className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
                                                 />
-                                                {errors.qualification && <p className="text-red-500">Qualification is required</p>}
+                                                {errors.qualification && (
+                                                    <p className="text-red-500">
+                                                        Qualification is required
+                                                    </p>
+                                                )}
                                             </div>
 
                                             {/* Experience */}
@@ -81,17 +101,24 @@ const VeterinaryModal = ({ isOpen, setIsOpen }) => {
                                                 <input
                                                     type="number"
                                                     placeholder="Experience (Years)"
-                                                    {...register("experience", { required: true, min: 0 })}
+                                                    {...register('experience', {
+                                                        required: true,
+                                                        min: 0,
+                                                    })}
                                                     className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
                                                 />
-                                                {errors.experience && <p className="text-red-500">Valid experience is required</p>}
+                                                {errors.experience && (
+                                                    <p className="text-red-500">
+                                                        Valid experience is required
+                                                    </p>
+                                                )}
                                             </div>
 
                                             {/* Registration Certificate */}
                                             <div className="mb-4">
                                                 <input
                                                     type="file"
-                                                    {...register("regCertificate")}
+                                                    {...register('regCertificate')}
                                                     className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-2 px-3"
                                                 />
                                             </div>
@@ -100,10 +127,12 @@ const VeterinaryModal = ({ isOpen, setIsOpen }) => {
                                             <div className="mb-4 flex items-center gap-2">
                                                 <input
                                                     type="checkbox"
-                                                    {...register("onlineConsultation")}
+                                                    {...register('onlineConsultation')}
                                                     className="h-5 w-5 text-[#f1d9ff] border border-[#dfdfdf] rounded focus:ring-[#f1d9ff] focus:border-[#f1d9ff]"
                                                 />
-                                                <label className="text-sm text-[#888888]">Provide Online Consultation</label>
+                                                <label className="text-sm text-[#888888]">
+                                                    Provide Online Consultation
+                                                </label>
                                             </div>
 
                                             {/* Submit Button */}
@@ -114,7 +143,10 @@ const VeterinaryModal = ({ isOpen, setIsOpen }) => {
                                         {error && (
                                             <>
                                                 {error?.data?.map((err) => (
-                                                    <div className="text-center mt-5 text-red-600" key={err?.message}>
+                                                    <div
+                                                        className="text-center mt-5 text-red-600"
+                                                        key={err?.message}
+                                                    >
                                                         {err?.message}
                                                     </div>
                                                 ))}
