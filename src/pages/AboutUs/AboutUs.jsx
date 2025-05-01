@@ -1,16 +1,12 @@
-import React, { useRef, useEffect, useState, Suspense } from 'react';
+import { useEffect } from 'react';
 import {
     about_img_01,
-    about_left_graphic,
-    about_right_graphic,
-    aboutImg,
     apurbo_img,
     dipankar_dey_img,
     groupIcon,
     inner_about_right_bottom,
     IoPawShar01,
     IoPawSharp02,
-    IoPawSharp_about_01,
     IoPawSharp_vission01,
     IoPawSharp_vission02,
     mission_vission_dog,
@@ -20,8 +16,8 @@ import {
     ritu_img,
     satyajit_sen_img,
     suvendu_das_img,
+    atanu,
 } from '../../assets/images/images';
-import { Link } from 'react-router-dom';
 
 import AOS from 'aos';
 import 'aos/dist/aos.css';
@@ -30,6 +26,100 @@ const AboutUs = () => {
     useEffect(() => {
         AOS.init();
     }, []);
+
+    // Team member data for better maintainability
+    const teamMembers = [
+        // First row
+        [
+            {
+                img: pratik_sen_img,
+                name: "Pratik Sen",
+                description: "A marketing and advertising specialist with 24+ years of experience",
+                linkedIn: "https://www.linkedin.com/in/pratiik-senn-abb5411b"
+            },
+            {
+                img: satyajit_sen_img,
+                name: "Satyajit Sen",
+                description: "A strategic marketing leader, He expertises in e-commerce, search, social, and more...",
+                linkedIn: "https://www.linkedin.com/in/satyajit-sen-0525b75/"
+            },
+            {
+                img: atanu,
+                name: "Atanu Dasgupta",
+                description: "A technology leader with 25+ years in product engineering, AI (including multi-agent systems), and R&D.",
+                linkedIn: "https://www.linkedin.com/in/atanu-dasgupta-6188682/"
+            }
+        ],
+        // Second row
+        [
+            {
+                img: mohammad_shadab_img,
+                name: "Mohammad Shadab",
+                description: "He specializes in software development, cloud computing, With years of experience",
+                linkedIn: "www.linkedin.com/in/pratiik-senn-abb5411b"
+            },
+            {
+                img: dipankar_dey_img,
+                name: "Dipankar Dey",
+                description: "A devoted animal rescuer, has spent over 20 years working on animal rescue and welfare",
+                linkedIn: "https://www.linkedin.com/in/dipankar-dey-a4975029"
+            },
+            {
+                img: suvendu_das_img,
+                name: "Suvendu Das",
+                description: "An expert in web development, automation, and AI, with 16+ years of experience",
+                linkedIn: "https://www.linkedin.com/in/suvendu-das-/"
+            },
+
+        ],
+        [
+            {
+                img: apurbo_img,
+                name: "Apurba Ruidas",
+                description: "A versatile software developer, specializes in web, mobile, and desktop applications.",
+                linkedIn: "https://www.linkedin.com/in/apurba-ruidas/"
+            },
+            {
+                img: ritu_img,
+                name: "Rituparna Paul",
+                description: "A dedicated Paravet, specializes in animal patient care, with years of experience at ADF for Abala",
+                linkedIn: "https://www.linkedin.com/in/rituparna-paul-40b482345/"
+            },
+
+        ]
+    ];
+
+    // Reusable team member card component
+    const TeamMemberCard = ({ member }) => (
+        <div className="bg-white p-4 shadow-lg rounded-xl text-center mx-auto lg:mx-0 w-8/12 lg:w-3/12 mb-4 lg:mb-0">
+            <div className="mb-3">
+                <img src={member.img} alt={member.name} className="w-full rounded-xl" />
+            </div>
+            <p className="text-xl lg:text-2xl text-[#363636] font-semibold">
+                {member.name}
+            </p>
+            <p className="text-sm text-[#5C5C5C] mb-2">
+                {member.description}
+            </p>
+            <a
+                href={member.linkedIn}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-800 transition-colors text-sm font-medium mt-2"
+            >
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    className="w-5 h-5"
+                >
+                    <path d="M19 0h-14c-2.76 0-5 2.24-5 5v14c0 2.76 2.24 5 5 5h14c2.76 0 5-2.24 5-5v-14c0-2.76-2.24-5-5-5zm-11 19h-3v-10h3v10zm-1.5-11.28c-.97 0-1.75-.79-1.75-1.76s.78-1.76 1.75-1.76 1.75.79 1.75 1.76-.78 1.76-1.75 1.76zm13.5 11.28h-3v-5.5c0-1.1-.9-2-2-2s-2 .9-2 2v5.5h-3v-10h3v1.29c.41-.79 1.58-1.29 2.5-1.29 1.93 0 3.5 1.57 3.5 3.5v6.5z" />
+                </svg>
+                Connect on LinkedIn
+            </a>
+        </div>
+    );
+
     return (
         <div>
             {/* About Top section start here */}
@@ -71,9 +161,6 @@ const AboutUs = () => {
                         </div>
                         <div data-aos="fade-left" data-aos-duration="2000" className="lg:w-6/12">
                             <div className="section_title_area pb-6 text-center lg:text-left">
-                                {/*<p className="font-medium text-base lg:text-2xl text-[#FD912F] pb-3">*/}
-                                {/*    ABOUT US*/}
-                                {/*</p>*/}
                                 <h2 className="text-[#003041] text-[25px] leading-[35px] lg:text-[48px] lg:leading-[58px] font-semibold">
                                     The Revolution That Bloomed From A Passion Of Petcare!
                                 </h2>
@@ -85,7 +172,7 @@ const AboutUs = () => {
                             </p>
                             <p className="text-[#636363] text-sm lg:text-[18px] lg:leading-[26px] font-medium pb-8">
                                 Inspired by Pratik Sen and his daughter, Pratiksha Sen (Dona),
-                                Petjio! was born out of a deep passion for animals. Dona’s love for
+                                Petjio! was born out of a deep passion for animals. Dona's love for
                                 pets led to the creation of Elite K9 Club, a thriving canine
                                 sanctuary that ran for six years before closing due to the pandemic.
                                 Refusing to let her vision fade, she expanded it into Petjio!, a
@@ -98,22 +185,20 @@ const AboutUs = () => {
                 </div>
             </div>
             {/* About Top section ends here */}
+
             {/* About Bottom section start here */}
             <div className="about_section relative py-16 lg:py-24 mb-8">
                 <div className="mission_vission_dog_box">
                     <img
                         src={mission_vission_dog}
                         alt="mission_vission_dog"
-                        className={'max-w-[175px]'}
+                        className="max-w-[175px]"
                     />
                 </div>
                 <div className="max-w-6xl mx-auto relative">
                     <div className="lg:flex justify-between gap-8 px-4 lg:px-0">
                         <div data-aos="fade-left" data-aos-duration="2000" className="lg:w-5/12">
                             <div className="section_title_area pb-6 text-center lg:text-left">
-                                {/*<p className="font-medium text-base lg:text-2xl text-[#FD912F] pb-3">*/}
-                                {/*    VISION AND MISSION*/}
-                                {/*</p>*/}
                                 <h2 className="text-[#003041] text-[25px] leading-[35px] lg:text-[48px] lg:leading-[58px] font-semibold">
                                     Nothing Ruff, Just Happy Tail Wags!
                                 </h2>
@@ -134,27 +219,13 @@ const AboutUs = () => {
                                     <img src={IoPawSharp_vission01} alt="IoPawSharp_vission01" />
                                 </div>
                                 <img src={mission_vission_img} alt="mission_vission_img" />
-                                {/* <div className="customers_count bg-[#CCF6FF] w-[268px] p-4 inline-block shadow-2xl">
-                  <div className="flex items-center gap-4">
-                    <div className="bg-[#58B9D0] w-[64px] h-[64px] rounded-full flex justify-center items-center">
-                      <img src={groupIcon} alt="groupIcon" />
-                    </div>
-                    <div>
-                      <h3 className="text-[29px] text-[#3A3A3A] font-semibold">
-                        2000+
-                      </h3>
-                      <p className="text-[#747474] text-sm font-medium">
-                        Customers
-                      </p>
-                    </div>
-                  </div>
-                </div> */}
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
             {/* About Bottom section ends here */}
+
             {/* Our team section start here */}
             <div className="relative py-5 lg:py-20">
                 <div className="max-w-6xl mx-auto relative">
@@ -163,141 +234,25 @@ const AboutUs = () => {
                         data-aos-duration="1000"
                         className="section_title_area w-7/12 mx-auto pb-4 lg:pb-12"
                     >
-                        {/*<p className="text-center font-medium text-base lg:text-2xl text-[#FD912F] pb-3">*/}
-                        {/*    OUR TEAM*/}
-                        {/*</p>*/}
                         <h2 className="text-[#003041] text-[25px] leading-[35px] lg:text-[48px] lg:leading-[58px] font-semibold text-center">
                             Meet The Pawsome Team
                         </h2>
                     </div>
-                    <div
-                        data-aos="fade-up"
-                        data-aos-duration="1000"
-                        className="lg:flex justify-center items-center gap-8 mb-8"
-                    >
-                        <div className="bg-white p-4 shadow-lg rounded-xl text-center mx-auto lg:mx-0 w-8/12 lg:w-3/12 mb-4 lg:mb-0">
-                            <div className="mb-3">
-                                <img
-                                    src={pratik_sen_img}
-                                    alt="pratik_sen_img"
-                                    className="w-full rounded-xl"
-                                />
-                            </div>
-                            <p className="text-xl lg:text-2xl text-[#363636] font-semibold">
-                                Pratik Sen
-                            </p>
-                            <p className="text-sm text-[#5C5C5C]">
-                                A marketing and advertising specialist with 24+ years of experience
-                            </p>
+
+                    {teamMembers.map((row, rowIndex) => (
+                        <div
+                            key={`row-${rowIndex}`}
+                            data-aos="fade-up"
+                            data-aos-duration={1000 + rowIndex * 500}
+                            className="lg:flex justify-center items-center gap-8 mb-8"
+                        >
+                            {row.map((member, memberIndex) => (
+                                <TeamMemberCard key={`member-${rowIndex}-${memberIndex}`} member={member} />
+                            ))}
                         </div>
-                        <div className="bg-white p-4 shadow-lg rounded-xl text-center mx-auto lg:mx-0 w-8/12 lg:w-3/12 mb-4 lg:mb-0">
-                            <div className="mb-3">
-                                <img
-                                    src={satyajit_sen_img}
-                                    alt="satyajit_sen_img"
-                                    className="w-full rounded-xl"
-                                />
-                            </div>
-                            <p className="text-xl lg:text-2xl text-[#363636] font-semibold">
-                                Satyajit Sen
-                            </p>
-                            <p className="text-sm text-[#5C5C5C]">
-                                A strategic marketing leader, He expertises in e-commerce, search,
-                                social, and more...
-                            </p>
-                        </div>
-                        <div className="bg-white p-4 shadow-lg rounded-xl text-center mx-auto lg:mx-0 w-8/12 lg:w-3/12 mb-4 lg:mb-0">
-                            <div className="mb-3">
-                                <img
-                                    src={mohammad_shadab_img}
-                                    alt="mohammad_shadab_img"
-                                    className="w-full rounded-xl"
-                                />
-                            </div>
-                            <p className="text-xl lg:text-2xl text-[#363636] font-semibold">
-                                Mohammad Shadab
-                            </p>
-                            <p className="text-sm text-[#5C5C5C]">
-                                He specializes in software development, cloud computing, With years
-                                of experience
-                            </p>
-                        </div>
-                    </div>
-                    <div
-                        data-aos="fade-up"
-                        data-aos-duration="2000"
-                        className="lg:flex justify-center items-center gap-8 mb-8"
-                    >
-                        <div className="bg-white p-4 shadow-lg rounded-xl text-center mx-auto lg:mx-0 w-8/12 lg:w-3/12 mb-4 lg:mb-0">
-                            <div className="mb-3">
-                                <img
-                                    src={dipankar_dey_img}
-                                    alt="dipankar_dey_img"
-                                    className="w-full rounded-xl"
-                                />
-                            </div>
-                            <p className="text-xl lg:text-2xl text-[#363636] font-semibold">
-                                Dipankar Dey
-                            </p>
-                            <p className="text-sm text-[#5C5C5C]">
-                                A devoted animal rescuer, has spent over 20 years working on animal
-                                rescue and welfare
-                            </p>
-                        </div>
-                        <div className="bg-white p-4 shadow-lg rounded-xl text-center mx-auto lg:mx-0 w-8/12 lg:w-3/12 mb-4 lg:mb-0">
-                            <div className="mb-3">
-                                <img
-                                    src={suvendu_das_img}
-                                    alt="suvendu_das_img"
-                                    className="w-full rounded-xl"
-                                />
-                            </div>
-                            <p className="text-xl lg:text-2xl text-[#363636] font-semibold">
-                                Suvendu Das
-                            </p>
-                            <p className="text-sm text-[#5C5C5C]">
-                                An expert in web development, automation, and AI, with 16+ years of
-                                experience
-                            </p>
-                        </div>
-                        <div className="bg-white p-4 shadow-lg rounded-xl text-center mx-auto lg:mx-0 w-8/12 lg:w-3/12 mb-4 lg:mb-0">
-                            <div className="mb-3">
-                                <img
-                                    src={apurbo_img}
-                                    alt="apurbo_img"
-                                    className="w-full rounded-xl"
-                                />
-                            </div>
-                            <p className="text-xl lg:text-2xl text-[#363636] font-semibold">
-                                Apurba Ruidas
-                            </p>
-                            <p className="text-sm text-[#5C5C5C]">
-                                A versatile software developer, specializes in web, mobile, and
-                                desktop applications.{' '}
-                            </p>
-                        </div>
-                    </div>
-                    <div
-                        data-aos="fade-up"
-                        data-aos-duration="2000"
-                        className="lg:flex justify-center items-center gap-8"
-                    >
-                        <div className="bg-white p-4 shadow-lg rounded-xl text-center mx-auto lg:mx-0 w-8/12 lg:w-3/12 mb-4 lg:mb-0">
-                            <div className="mb-3">
-                                <img src={ritu_img} alt="ritu_img" className="w-full rounded-xl" />
-                            </div>
-                            <p className="text-xl lg:text-2xl text-[#363636] font-semibold pb-1">
-                                Rituparna Paul
-                            </p>
-                            <p className="text-sm text-[#5C5C5C]">
-                                A dedicated Paravet, specializes in animal patient care, with years
-                                of experience at ADF for Abala
-                            </p>
-                        </div>
-                    </div>
+                    ))}
                 </div>
             </div>
-            {/* Our team section ends here */}
         </div>
     );
 };

@@ -1,7 +1,7 @@
 import { FcGoogle } from 'react-icons/fc';
 import { LoginImg } from '../../assets/images/images';
 import { Modal } from 'flowbite-react';
-import { useState } from 'react';
+import React, { useState } from 'react';
 import LoginModal from './LoginModal';
 import { useForm } from 'react-hook-form';
 import { useDispatch } from 'react-redux';
@@ -10,6 +10,8 @@ import { toast } from 'react-toastify';
 import { FaFacebookF } from 'react-icons/fa6';
 import { useNavigate } from 'react-router-dom';
 import PetDetailsModal from '../../Modals/PetDetails.jsx';
+import { IoArrowBackOutline } from '../../assets/icons/index.jsx';
+import axios from 'axios';
 
 const RegisterModal = ({
     openRegistrationModal,
@@ -18,6 +20,7 @@ const RegisterModal = ({
     setOpenLoginModal,
     setOpenPetDetailsModal,
     type,
+    setPreModalSet,
 }) => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
@@ -30,17 +33,51 @@ const RegisterModal = ({
         formState: { errors },
     } = useForm();
 
-    const onSubmit = (data) => {
-        if (type === 'USER') {
-            setOpenPetDetailsModal(true);
-        } else {
+    const onSubmit = async (data) => {
+        const request = {
+            ...data,
+            role: type.toLowerCase().replace(/ /g, ''),
+        };
+
+        console.log(data, 'DATADATA');
+
+        try {
+            const response = await axios.post(
+                'https://ufggygtfm4.execute-api.ap-south-1.amazonaws.com/dev/register',
+                request,
+                {
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                }
+            );
+
+            console.log('API Response:', response.data);
+
+            // Handle success (optional)
+        } catch (error) {
+            if (error.response) {
+                console.error('API Error:', error.response.data);
+            } else {
+                console.error('Request Error:', error.message);
+            }
+        } finally {
+            if (type === 'USER') {
+                setOpenPetDetailsModal(true);
+            } else {
+                setOpenRegistrationModal(false);
+            }
         }
-        setOpenRegistrationModal(false);
     };
 
     const handleLogin = () => {
         setOpenRegistrationModal(false);
         setOpenLoginModal(true);
+    };
+
+    const handleBackClick = () => {
+        setOpenRegistrationModal(false);
+        setPreModalSet(true);
     };
 
     return (
@@ -58,7 +95,15 @@ const RegisterModal = ({
                         <div className="w-full my-0 mx-auto">
                             <div className="lg:flex py-8 lg:py-0">
                                 <div className="w-full lg:w-6/12 lg:pr-10 lg:pl-4 flex justify-center items-center">
-                                    <div className="w-full lg:w-full">
+                                    <div className="w-full lg:w-full relative">
+                                        <div className="absolute left-0 top-2">
+                                            <button
+                                                onClick={handleBackClick}
+                                                className="text-[#ff59d8] text-2xl bg-white hover:bg-black rounded-full p-1"
+                                            >
+                                                <IoArrowBackOutline />
+                                            </button>
+                                        </div>
                                         <h1 className="text-center font-medium text-xl lg:text-[30px] leading-[45px] text-black pb-4 lg:pb-12">
                                             Register
                                         </h1>
@@ -122,6 +167,28 @@ const RegisterModal = ({
                                                         </span>
                                                     )}
                                                 </div>
+                                                <div className="mb-4">
+                                                    <select
+                                                        className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
+                                                        {...register('gender', {
+                                                            required: true,
+                                                        })}
+                                                        defaultValue=""
+                                                    >
+                                                        <option value="" disabled>
+                                                            Select Gender
+                                                        </option>
+                                                        <option value="male">Male</option>
+                                                        <option value="female">Female</option>
+                                                        <option value="other">Other</option>
+                                                    </select>
+                                                    {errors.gender && (
+                                                        <span className="text-red-500">
+                                                            Gender is required
+                                                        </span>
+                                                    )}
+                                                </div>
+
                                                 <div className="mb-4">
                                                     <input
                                                         type="text"
@@ -286,10 +353,6 @@ const RegisterModal = ({
                     </div>
                 </Modal.Body>
             </Modal>
-
-            {openLoginModal && (
-                <LoginModal openLoginModal={openLoginModal} setOpenLoginModal={setOpenLoginModal} />
-            )}
         </>
     );
 };

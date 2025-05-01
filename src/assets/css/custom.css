@@ -74,7 +74,7 @@ body {
 }
 
 .header_section {
-    background: url(../imagesource/banner_new.png) no-repeat center center;
+    background: url(../imagesource/banner_new.webp) no-repeat center center;
     background-size: cover;
     /* background: rgb(245, 237, 238);
   background: linear-gradient(38deg, rgba(245, 237, 238, 1) 29%, rgba(241, 252, 253, 1) 64%, rgba(242, 249, 250, 1) 100%); */
@@ -1022,18 +1022,18 @@ body {
 
 @media only screen and (max-width: 767px) {
     .main_menu nav div > div {
-        border: none;
-        padding: 0;
-        margin: 0;
-        background: none;
+        /*border: none;*/
+        /*padding: 0;*/
+        /*margin: 0;*/
+        /*background: none;*/
     }
 
     .main_menu {
         position: absolute;
-        right: 0;
-        top: 15px;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
     }
-
     .main_menu ul {
         position: relative;
         margin: 0;
@@ -1299,4 +1299,8 @@ body {
     .header_toggle_position {
         left: -58px;
     }
+}
+
+.custom-modal div {
+    height: auto !important;
 }

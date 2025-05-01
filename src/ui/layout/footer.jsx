@@ -85,7 +85,7 @@ const Footer = () => {
                 <div className="md:flex justify-between lg:py-12">
                     <div className="w-full lg:w-4/12 text-center lg:text-left mb-8 lg:mb-0">
                         <div className="lg:flex justify-start inline-block">
-                            <img src={footerLogo} alt="footerLogo" className="mb-5" />
+                            <img src={footerLogo} alt="footerLogo" className="mb-5 w-[170px]" />
                         </div>
                         <p className="text-white text-sm font-medium pb-6">
                             Petjio! is a Pet tech platform for pet parents bringing complete Pet

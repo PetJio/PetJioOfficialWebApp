@@ -7,7 +7,7 @@ import rating_icon from '../imagesource/rating_icon.png';
 import testi_face from '../imagesource/testi_face.png';
 import post_img from '../imagesource/post_img.png';
 import post_img2 from '../imagesource/post_img2.png';
-import LoginImg from '../imagesource/login_img.png';
+import LoginImg from '../imagesource/login_img.webp';
 
 import smallLogo from '../imagesource/logo.png';
 import gCurve from '../imagesource/g_curve.png';
@@ -115,7 +115,7 @@ import IoPawSharp_banner02 from '../imagesource/IoPawSharp_banner02.png';
 import IoPawSharp_banner03 from '../imagesource/IoPawSharp_banner03.png';
 import mission_vission_img from '../imagesource/mission_vission_img.png';
 import mission_vission_dog from '../imagesource/mission_vission_dog.png';
-import about_banner_img from '../imagesource/about_banner_img.png';
+import about_banner_img from '../imagesource/about_banner_img.webp';
 import inner_about_right_bottom from '../imagesource/inner_about_right_bottom.png';
 import IoPawSharp_iner_banner01 from '../imagesource/IoPawSharp_iner_banner01.png';
 import IoPawSharp_inner_banner02 from '../imagesource/IoPawSharp_inner_banner02.png';
@@ -148,19 +148,18 @@ import gallery_left from '../imagesource/gallery_left.png';
 import apurbo_img from '../imagesource/apurbo_img.png';
 import veterinary_img from '../imagesource/veterinary_img.png';
 import ritu_img from '../imagesource/ritu_img.png';
-import users_register from '../imagesource/users_register.png';
-import services_register from '../imagesource/services_register.png';
-import warrior_register from '../imagesource/warrior_register.png';
-
+import users_register from '../imagesource/users_register.webp';
+import services_register from '../imagesource/services_register.webp';
+import warrior_register from '../imagesource/warrior_register.webp';
 import VetIcon from '../imagesource/services/Vet.png';
 import GroomingIcon from '../imagesource/services/Grooming.png';
-import TrainingIcon from '../imagesource/services/Training.png';
+import TrainingIcon from '../imagesource/services/Training.webp';
 import BoardingIcon from '../imagesource/services/Boarding.png';
-import WalkingIcon from '../imagesource/services/Walking.png';
-import SittingIcon from '../imagesource/services/Sitting.png';
+import WalkingIcon from '../imagesource/services/Walking.webp';
+import SittingIcon from '../imagesource/services/Sitting.webp';
 import TransportationIcon from '../imagesource/services/Transportation.png';
 import ParaVetIcon from '../imagesource/services/ParaVet.png';
-import PetmartIcon from '../imagesource/services/Petmart.png';
+import PetmartIcon from '../imagesource/services/Petmart.webp';
 import BreederIcon from '../imagesource/services/Breeder.png';
 import bird01 from '../imagesource/bird01.png';
 import bird02 from '../imagesource/bird02.png';
@@ -190,6 +189,10 @@ import G11 from '../imagesource/g11.jpg';
 import Ways_Your_Dog_Says_img from '../imagesource/Ways_Your_Dog_Says_img.jpg';
 import Surprising_Ways_Cats_img from '../imagesource/Surprising_Ways_Cats_img.jpg';
 import Bird_Happy_img from '../imagesource/Bird_Happy_img.jpg';
+import DeliveryPartner from '../imagesource/DeliveryPartner.webp';
+import PetStore from '../imagesource/PetStore.png';
+import Laboratory from '../imagesource/services/Laboratory.webp';
+import atanu from '../imagesource/atanu.png';
 
 export {
     Ways_Your_Dog_Says_img,
@@ -363,4 +366,8 @@ export {
     G9,
     G10,
     G11,
+    DeliveryPartner,
+    PetStore,
+    Laboratory,
+    atanu,
 };

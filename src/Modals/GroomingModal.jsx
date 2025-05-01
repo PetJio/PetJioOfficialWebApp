@@ -1,18 +1,147 @@
 import { Modal } from 'flowbite-react';
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { LoginImg } from '../assets/images/images.jsx';
+import { IoArrowBackOutline } from '../assets/icons/index.jsx';
+import axios from 'axios';
+import LocationSelector from '../components/LocationSelector/LocationSelector.jsx';
+import { toast } from 'react-toastify';
 
-const GroomingModal = ({ isOpen, setIsOpen }) => {
+const GroomingModal = ({
+    isOpen,
+    setIsOpen,
+    handleSuccess,
+    setIsLoader,
+    setIsOpenServiceModal,
+}) => {
     const [error, setError] = useState([]);
+
+    // Form for registration
     const {
         register,
         handleSubmit,
         watch,
+        setValue,
+        trigger,
         formState: { errors },
-    } = useForm();
+    } = useForm({
+        defaultValues: {
+            dobDay: '',
+            dobMonth: '',
+            dobYear: '',
+            dob: '',
+        },
+    });
 
-    const onSubmit = (data) => {};
+    const calculateAge = (dob) => {
+        const birthDate = new Date(dob);
+        const today = new Date();
+        return today.getFullYear() - birthDate.getFullYear();
+    };
+
+    // Function to validate the age
+    const validateAge = (dob) => {
+        const birthDate = new Date(dob);
+        const today = new Date();
+
+        if (!dob) {
+            return null;
+        }
+        // First check: reject future dates
+        if (birthDate > today) {
+            return 'Date cannot be in the future';
+        }
+
+        // Second check: validate age range
+        const age = calculateAge(dob);
+        return age <= 100 || 'Age must not exceed 100 years.';
+    };
+
+    // Handle registration submission
+    const onSubmit = async (data) => {
+        // Check if location is selected
+        if (!data.exactLocationAddress) {
+            // Show error and prevent form submission
+            trigger('exactLocationAddress'); // Trigger validation to show error message
+            return; // Stop form submission
+        }
+
+        if (setIsLoader) setIsLoader(true);
+
+        try {
+            // Get location data from localStorage
+            const locationData = localStorage.getItem('groomingLocation');
+            let lat = 12.213; // Default coordinates
+            let lng = 12.3243;
+
+            if (locationData) {
+                const parsedData = JSON.parse(locationData);
+                lat = parsedData.lat;
+                lng = parsedData.lng;
+            }
+
+            // Calculate DOB from day, month, year
+            const dobDay = data.dobDay;
+            const dobMonth = data.dobMonth;
+            const dobYear = data.dobYear;
+            const dob = dobDay && dobMonth && dobYear ? `${dobYear}-${dobMonth}-${dobDay}` : '';
+
+            // Format data for API
+            const requestData = {
+                firstName: data.firstName,
+                lastName: data.lastName,
+                email: data.email,
+                mobile: data.mobile,
+                gender: data.gender,
+                address: data.address,
+                city: data.city,
+                state: data.state,
+                pincode: data.pincode,
+                dob: dob,
+                role: ['grooming'],
+                workStatus: data.workStatus,
+                parlourName: data.parlourName,
+                parlourAdd: data.parlourAdd,
+                exactLocation: data.exactLocationAddress,
+                lat: lat,
+                lng: lng,
+            };
+
+            const response = await axios.post(
+                'https://ufggygtfm4.execute-api.ap-south-1.amazonaws.com/dev/register',
+                requestData,
+                {
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                }
+            );
+
+            const data2 = JSON.parse(response.data.role);
+            const uid = data2.uid;
+
+            // Clear location data
+            localStorage.removeItem('groomingLocation');
+
+            if (handleSuccess) {
+                handleSuccess(
+                    `Grooming service provider registered successfully! Your User ID is ${uid}.`
+                );
+            }
+            setIsOpen(false);
+        } catch (error) {
+            toast.error(error.response?.data?.message || 'Something went wrong. Please try again.');
+        } finally {
+            if (setIsLoader) setIsLoader(false);
+        }
+    };
+
+    const handleBackClick = () => {
+        setIsOpen(false);
+        if (setIsOpenServiceModal) {
+            setIsOpenServiceModal(true);
+        }
+    };
 
     return (
         <Modal size="5xl" show={isOpen} onClose={() => setIsOpen(false)}>
@@ -24,22 +153,152 @@ const GroomingModal = ({ isOpen, setIsOpen }) => {
                     <div className="w-full my-0 mx-auto">
                         <div className="lg:flex py-8 lg:py-0">
                             <div className="w-full lg:w-6/12 lg:pr-10 lg:pl-4 flex justify-center items-center">
-                                <div className="w-full lg:w-full">
+                                <div className="w-full lg:w-full relative">
+                                    <div className="absolute left-0 top-2">
+                                        <button
+                                            onClick={handleBackClick}
+                                            className="text-[#ff59d8] text-2xl bg-white hover:bg-black rounded-full p-1"
+                                        >
+                                            <IoArrowBackOutline />
+                                        </button>
+                                    </div>
                                     <h1 className="text-center font-medium text-xl lg:text-[30px] leading-[45px] text-black pb-4 lg:pb-12">
-                                        Grooming Details
+                                        Grooming
                                     </h1>
-                                    <div>
+                                    <div className="overflow-y-auto max-h-[70vh] pr-2">
                                         <form onSubmit={handleSubmit(onSubmit)}>
+                                            <h3 className="text-lg font-medium mb-3">
+                                                Personal Information
+                                            </h3>
+
+                                            <div className="mb-3">
+                                                <label
+                                                    htmlFor="firstName"
+                                                    className="block mb-2 text-sm font-medium text-[#333333]"
+                                                >
+                                                    First Name{' '}
+                                                    <span className="text-red-500">*</span>
+                                                </label>
+                                                <input
+                                                    id="firstName"
+                                                    type="text"
+                                                    className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
+                                                    placeholder="Enter your first name"
+                                                    {...register('firstName', {
+                                                        required: true,
+                                                    })}
+                                                />
+                                                {errors.firstName && (
+                                                    <span className="text-red-500">
+                                                            First Name is required
+                                                        </span>
+                                                )}
+                                            </div>
+
+                                            <div className="mb-3">
+                                                <label
+                                                    htmlFor="lastName"
+                                                    className="block mb-2 text-sm font-medium text-[#333333]"
+                                                >
+                                                    Last Name{' '}
+                                                    <span className="text-red-500">*</span>
+                                                </label>
+                                                <input
+                                                    id="lastName"
+                                                    placeholder="Enter your last name"
+                                                    type="text"
+                                                    className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
+                                                    {...register('lastName', {
+                                                        required: true,
+                                                    })}
+                                                />
+                                                {errors.lastName && (
+                                                    <span className="text-red-500">
+                                                            Last Name is required
+                                                        </span>
+                                                )}
+                                            </div>
+
+                                            <div className="mb-4">
+                                                <label
+                                                    htmlFor="email"
+                                                    className="block mb-2 text-sm font-medium text-[#333333]"
+                                                >
+                                                    Email
+                                                </label>
+                                                <input
+                                                    id="email"
+                                                    type="email"
+                                                    className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
+                                                    placeholder="Enter your email"
+                                                    {...register('email')}
+                                                />
+                                                {errors.email && (
+                                                    <span className="text-red-500">
+                                                        Email is required
+                                                    </span>
+                                                )}
+                                            </div>
+
+                                            <div className="mb-4">
+                                                <label
+                                                    htmlFor="mobile"
+                                                    className="block mb-2 text-sm font-medium text-[#333333]"
+                                                >
+                                                    Mobile Number{' '}
+                                                    <span className="text-red-500">*</span>
+                                                </label>
+                                                <div className="flex">
+                                                    <select
+                                                        disabled
+                                                        className="bg-gray-100 border border-[#dfdfdf] border-r-0 text-gray-700 text-sm rounded-l-lg block px-3 py-3 w-20"
+                                                    >
+                                                        <option>+91</option>
+                                                    </select>
+                                                    <input
+                                                        id="mobile"
+                                                        type="number"
+                                                        className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-r-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
+                                                        placeholder="Enter your mobile number"
+                                                        {...register('mobile', {
+                                                            required: 'Mobile number is required',
+                                                            pattern: {
+                                                                value: /^\d{10}$/,
+                                                                message:
+                                                                    'Please enter a valid 10-digit mobile number',
+                                                            },
+                                                        })}
+                                                    />
+                                                </div>
+                                                {errors.mobile && (
+                                                    <span className="text-red-500">
+                                                        {errors.mobile.message}
+                                                    </span>
+                                                )}
+                                            </div>
+
+                                            {/* Professional Information */}
+                                            <h3 className="text-lg font-medium mb-3 mt-6">
+                                                Professional Details
+                                            </h3>
+
                                             {/* Current Work Status */}
                                             <div className="mb-4">
+                                                <label
+                                                    htmlFor="workStatus"
+                                                    className="block mb-2 text-sm font-medium text-[#333333]"
+                                                >
+                                                    Current Work Status
+                                                </label>
                                                 <select
-                                                    {...register('workStatus', { required: true })}
+                                                    id="workStatus"
+                                                    {...register('workStatus')}
                                                     className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
                                                 >
-                                                    <option value="own">
+                                                    <option value="">
                                                         Select Current Work Status
                                                     </option>
-                                                    <option value="own">Own Parlour</option>
+                                                    <option value="owner">Own Parlour</option>
                                                     <option value="working">Working</option>
                                                 </select>
                                                 {errors.workStatus && (
@@ -51,10 +310,17 @@ const GroomingModal = ({ isOpen, setIsOpen }) => {
 
                                             {/* Parlour Name */}
                                             <div className="mb-4">
+                                                <label
+                                                    htmlFor="parlourName"
+                                                    className="block mb-2 text-sm font-medium text-[#333333]"
+                                                >
+                                                    Parlour Name
+                                                </label>
                                                 <input
+                                                    id="parlourName"
                                                     type="text"
-                                                    placeholder="Parlour Name"
-                                                    {...register('parlourName', { required: true })}
+                                                    placeholder="Enter parlour name"
+                                                    {...register('parlourName')}
                                                     className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
                                                 />
                                                 {errors.parlourName && (
@@ -64,126 +330,43 @@ const GroomingModal = ({ isOpen, setIsOpen }) => {
                                                 )}
                                             </div>
 
-                                            {/* Address */}
-                                            <div className="mb-4">
-                                                <input
-                                                    type="text"
-                                                    placeholder="Address"
-                                                    {...register('address', { required: true })}
-                                                    className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
-                                                />
-                                                {errors.address && (
-                                                    <p className="text-red-500">
-                                                        Address is required
+                                            {/* Location Details Section */}
+                                            <h3 className="text-lg font-medium mb-3 mt-6">
+                                                Location Details
+                                            </h3>
+
+                                            {/* Location Selector Component */}
+                                            <LocationSelector
+                                                setValue={setValue}
+                                                register={register}
+                                                watch={watch}
+                                                errors={errors}
+                                                trigger={trigger}
+                                                storageKey="groomingLocation" // Custom storage key for Grooming
+                                            />
+
+                                            <div className="mt-6">
+                                                {!watch('exactLocationAddress') && (
+                                                    <p className="text-orange-500 text-sm mb-2">
+                                                        ⚠️ Please select your exact location on the
+                                                        map before submitting
                                                     </p>
                                                 )}
+                                                <button className="text-white bg-[#58b9d0] font-Manrope font-medium mb-2 hover:bg-black focus:ring-4 focus:outline-none focus:ring-blue-300 rounded-lg lg:text-xl w-full px-5 py-2.5 text-center">
+                                                    Register
+                                                </button>
                                             </div>
-
-                                            {/* Visit Type */}
-                                            <div className="mb-4">
-                                                <select
-                                                    {...register('visitType', { required: true })}
-                                                    className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
-                                                >
-                                                    <option value="">
-                                                        Select Current Visit Type
-                                                    </option>
-                                                    <option value="home">Home Visit</option>
-                                                    <option value="parlour">Parlour Visit</option>
-                                                </select>
-                                                {errors.visitType && (
-                                                    <p className="text-red-500">
-                                                        This field is required
-                                                    </p>
-                                                )}
-                                            </div>
-
-                                            {/* Experience */}
-                                            <div className="mb-4">
-                                                <input
-                                                    type="number"
-                                                    placeholder="Experience (Years)"
-                                                    {...register('experience', {
-                                                        required: true,
-                                                        min: 0,
-                                                    })}
-                                                    className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
-                                                />
-                                                {errors.experience && (
-                                                    <p className="text-red-500">
-                                                        Valid experience is required
-                                                    </p>
-                                                )}
-                                            </div>
-
-                                            {/* Grooming Certification */}
-                                            <div className="mb-4">
-                                                <input
-                                                    type="text"
-                                                    placeholder="Grooming Certification (if any)"
-                                                    {...register('certification')}
-                                                    className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
-                                                />
-                                            </div>
-
-                                            {/* Category */}
-                                            <div className="mb-4">
-                                                <input
-                                                    type="text"
-                                                    placeholder="Category"
-                                                    {...register('category', { required: true })}
-                                                    className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
-                                                />
-                                                {errors.category && (
-                                                    <p className="text-red-500">
-                                                        Category is required
-                                                    </p>
-                                                )}
-                                            </div>
-
-                                            {/* Breed Size */}
-                                            <div className="mb-4">
-                                                <input
-                                                    type="text"
-                                                    placeholder="Breed Size"
-                                                    {...register('breedSize', { required: true })}
-                                                    className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
-                                                />
-                                                {errors.breedSize && (
-                                                    <p className="text-red-500">
-                                                        Breed Size is required
-                                                    </p>
-                                                )}
-                                            </div>
-
-                                            {/* Services */}
-                                            <div className="mb-4">
-                                                <textarea
-                                                    placeholder="Services Name & Description"
-                                                    {...register('services', { required: true })}
-                                                    className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
-                                                ></textarea>
-                                                {errors.services && (
-                                                    <p className="text-red-500">
-                                                        Services information is required
-                                                    </p>
-                                                )}
-                                            </div>
-                                            <button className="text-white bg-[#58b9d0] font-Manrope font-medium mb-2 hover:bg-black focus:ring-4 focus:outline-none focus:ring-blue-300 rounded-lg lg:text-xl w-full px-5 py-2.5 text-center">
-                                                Submit
-                                            </button>
                                         </form>
                                         {error && (
                                             <>
-                                                {error?.data?.map((err) => {
-                                                    return (
-                                                        <>
-                                                            <div className="text-center mt-5 text-red-600">
-                                                                {err?.message}
-                                                            </div>
-                                                        </>
-                                                    );
-                                                })}
+                                                {error?.data?.map((err, index) => (
+                                                    <div
+                                                        key={index}
+                                                        className="text-center mt-5 text-red-600"
+                                                    >
+                                                        {err?.message}
+                                                    </div>
+                                                ))}
                                             </>
                                         )}
                                     </div>

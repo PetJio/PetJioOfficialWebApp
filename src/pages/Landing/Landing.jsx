@@ -517,43 +517,43 @@ const Landing = () => {
                                         </p>
                                     </div>
                                 </div>
-                                <div className="bg-[#FDFDFD] lg:w-[285px] h-[296px] rounded-[70px] px-8 py-12 mb-6 flex justify-center items-center">
+                                <div className="bg-[#64D2A8] lg:w-[285px] h-[296px] rounded-[70px] px-8 py-12 mb-6 flex justify-center items-center">
                                     <div>
                                         <div className="w-[50px] h-[50px] bg-white flex justify-center items-center rounded-full mb-3">
                                             <FaPersonBreastfeeding className="text-3xl" />
                                         </div>
-                                        <h3 className="text-black text-xl font-medium pb-2">
+                                        <h3 className="text-white text-xl font-medium pb-2">
                                             The Petjio! Cares Excellent Service
                                         </h3>
-                                        <p className="text-[#A5A4A4] text-sm font-medium pb-2">
+                                        <p className="text-white text-sm font-medium pb-2">
                                             Petjio! encompasses the wide range of responsibilities
                                             and practices
                                         </p>
                                     </div>
                                 </div>
-                                <div className="bg-[#FDFDFD] lg:w-[285px] h-[296px] rounded-[70px] px-8 py-12 flex justify-center items-center">
+                                <div className="bg-[#AF8FE9] lg:w-[285px] h-[296px] rounded-[70px] px-8 py-12 flex justify-center items-center">
                                     <div>
                                         <div className="w-[50px] h-[50px] bg-white flex justify-center items-center rounded-full mb-3">
                                             <FaBriefcaseMedical className="text-3xl" />
                                         </div>
-                                        <h3 className="text-black text-xl font-medium pb-2">
+                                        <h3 className="text-white text-xl font-medium pb-2">
                                             We ensure Special Care
                                         </h3>
-                                        <p className="text-[#A5A4A4] text-sm font-medium pb-2">
+                                        <p className="text-white text-sm font-medium pb-2">
                                             Compassionate services tailored to meet the unique needs
                                             of each pet.
                                         </p>
                                     </div>
                                 </div>
-                                <div className="bg-[#FDFDFD] lg:w-[285px] h-[296px] rounded-[70px] px-8 py-12 flex justify-center items-center">
+                                <div className="bg-[#FF9A7B] lg:w-[285px] h-[296px] rounded-[70px] px-8 py-12 flex justify-center items-center">
                                     <div>
                                         <div className="w-[50px] h-[50px] bg-white flex justify-center items-center rounded-full mb-3">
                                             <BiSolidShieldPlus className="text-3xl" />
                                         </div>
-                                        <h3 className="text-black text-xl font-medium pb-2">
+                                        <h3 className="text-white text-xl font-medium pb-2">
                                             Quality and Quick medical services
                                         </h3>
-                                        <p className="text-[#A5A4A4] text-sm font-medium pb-2">
+                                        <p className="text-white text-sm font-medium pb-2">
                                             We offer expert veterinary care to keep your pets
                                             healthy and happy. From checkups to emergency services.
                                         </p>
