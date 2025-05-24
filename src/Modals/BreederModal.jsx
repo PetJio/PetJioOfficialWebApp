@@ -152,7 +152,7 @@ const BreederModal = ({
                 breedInfo: JSON.stringify(breedInfo),
                 noOfPetOwnCertificate: parseInt(data.noOfPetOwnCertificate || 0),
                 noOfChampionshipCertificate: parseInt(data.noOfChampionshipCertificate || 0),
-                hasBOB: data.hasBOB === 'yes',
+                bob: data.bob === 'yes',
                 litterRegistration: data.litterRegistration === 'yes',
                 transportServices: transportServicesArray.join(','),
 
@@ -381,7 +381,7 @@ const BreederModal = ({
                                             </div>
                                             <div className="mb-4">
                                                 <label
-                                                    htmlFor="hasBOB"
+                                                    htmlFor="bob"
                                                     className="block mb-2 text-sm font-medium text-[#333333]"
                                                 >
                                                     KCI certificate
@@ -392,7 +392,7 @@ const BreederModal = ({
                                                             type="radio"
                                                             id="hasBOB_yes"
                                                             value="yes"
-                                                            {...register('hasBOB')}
+                                                            {...register('bob')}
                                                             className="h-4 w-4"
                                                         />
                                                         <label
@@ -407,7 +407,7 @@ const BreederModal = ({
                                                             type="radio"
                                                             id="hasBOB_no"
                                                             value="no"
-                                                            {...register('hasBOB')}
+                                                            {...register('bob')}
                                                             className="h-4 w-4"
                                                         />
                                                         <label
@@ -466,7 +466,7 @@ const BreederModal = ({
                                             {/* Best of Breed (BOB) */}
                                             <div className="mb-4">
                                                 <label
-                                                    htmlFor="hasBOB"
+                                                    htmlFor="bob"
                                                     className="block mb-2 text-sm font-medium text-[#333333]"
                                                 >
                                                     Any Best of Breed (BOB)
@@ -477,7 +477,7 @@ const BreederModal = ({
                                                             type="radio"
                                                             id="hasBOB_yes"
                                                             value="yes"
-                                                            {...register('hasBOB')}
+                                                            {...register('bob')}
                                                             className="h-4 w-4"
                                                         />
                                                         <label
@@ -492,7 +492,7 @@ const BreederModal = ({
                                                             type="radio"
                                                             id="hasBOB_no"
                                                             value="no"
-                                                            {...register('hasBOB')}
+                                                            {...register('bob')}
                                                             className="h-4 w-4"
                                                         />
                                                         <label

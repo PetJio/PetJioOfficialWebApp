@@ -286,76 +286,8 @@ const WalkingModal = ({ isOpen, setIsOpen, setIsOpenServiceModal, handleSuccess,
                                                 )}
                                             </div>
 
-                                            <div className="mb-3">
-                                                <label
-                                                    htmlFor="address"
-                                                    className="block mb-2 text-sm font-medium text-[#333333]"
-                                                >
-                                                    Address
-                                                </label>
-                                                <input
-                                                    id="address"
-                                                    type="text"
-                                                    className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
-                                                    placeholder="Enter your address"
-                                                    {...register('address')}
-                                                />
-                                            </div>
-
-                                            <div className="flex flex-col sm:flex-row gap-2 sm:gap-4">
-                                                <div className="mb-3 w-full sm:w-4/12">
-                                                    <label
-                                                        htmlFor="city"
-                                                        className="block mb-2 text-sm font-medium text-[#333333]"
-                                                    >
-                                                        City
-                                                    </label>
-                                                    <input
-                                                        id="city"
-                                                        type="text"
-                                                        className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
-                                                        placeholder="City"
-                                                        {...register('city')}
-                                                    />
-                                                </div>
-                                                <div className="mb-3 w-full sm:w-4/12">
-                                                    <label
-                                                        htmlFor="state"
-                                                        className="block mb-2 text-sm font-medium text-[#333333]"
-                                                    >
-                                                        State
-                                                    </label>
-                                                    <input
-                                                        id="state"
-                                                        type="text"
-                                                        className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
-                                                        placeholder="State"
-                                                        {...register('state')}
-                                                    />
-                                                </div>
-                                                <div className="mb-3 w-full sm:w-4/12">
-                                                    <label
-                                                        htmlFor="pincode"
-                                                        className="block mb-2 text-sm font-medium text-[#333333]"
-                                                    >
-                                                        Pincode
-                                                    </label>
-                                                    <input
-                                                        id="pincode"
-                                                        type="text"
-                                                        className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
-                                                        placeholder="Pincode"
-                                                        {...register('pincode')}
-                                                    />
-                                                </div>
-                                            </div>
-
                                             {/* Location selector */}
                                             <div className="mb-5">
-                                                <label className="block mb-2 text-sm font-medium text-[#333333]">
-                                                    Exact Location{' '}
-                                                    <span className="text-red-500">*</span>
-                                                </label>
                                                 <LocationSelector
                                                     setValue={setValue}
                                                     register={register}

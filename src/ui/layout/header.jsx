@@ -44,6 +44,10 @@ import {
     DeliveryPartner,
     PetStore,
     Laboratory,
+    news,
+    news3,
+    news2,
+    news4,
 } from '../../assets/images/images';
 import {
     BsTwitterX,
@@ -338,6 +342,36 @@ const Header = () => {
         window.addEventListener('resize', handleResize);
         return () => window.removeEventListener('resize', handleResize);
     }, []);
+
+    const [isNews, setIsNews] = useState(true);
+
+
+    // Add this state to track the current news item
+    const [currentIndex, setCurrentIndex] = useState(0);
+
+// Add this array of news items
+    const newsItems = [
+        {
+            type: 'image',
+            content: news,
+            url: 'https://economictimes.indiatimes.com/tech/startups/pet-care-startup-petjio-world-in-talks-to-raise-1-5-million-seed-funding/articleshow/120717971.cms'
+        },
+        {
+            type: 'image',
+            content: news2,
+            url: 'https://startupnews.fyi/2025/04/29/pet-care-startup-petjio-world-in-talks-to-raise-1-5-million-seed-funding/'
+        },
+        {
+            type: 'image',
+            content: news3,
+            url: 'https://businessreviewlive.com/petjio-world-eyes-1-5m-seed-round-to-expand-pet-care-platform/'
+        },
+        {
+            type: 'image',
+            content: news4,
+            url: 'https://www.msn.com/en-in/money/news/pet-care-startup-petjio-world-in-talks-to-raise-1-5-million-seed-funding/ar-AA1DOhM7'
+        }
+    ];
 
     return (
         <>
@@ -1599,6 +1633,96 @@ const Header = () => {
                     }
                 />
             )}
+
+            <Modal
+                position="center"
+                className="custom-modal"
+                size="5xl"
+                show={isNews}
+                onClose={() => setIsNews(false)}
+            >
+                <Modal.Header className="border-0 absolute right-2 top-2 sm:right-3 sm:top-3 md:right-10 md:top-10 bg-white rounded-lg p-0 pop_title">
+                    &nbsp;
+                </Modal.Header>
+                <Modal.Body className="p-0 sm:p-2 md:p-4">
+                    <div className="mt-2 sm:mt-4 md:my-6 px-2 sm:px-4 flex justify-center items-center">
+                        <div className="w-full max-w-[95vw] sm:max-w-xl md:max-w-3xl bg-white rounded-lg p-2 sm:p-4 md:p-6 lg:p-10 text-center relative">
+                            {/* Left Navigation */}
+                            <button
+                                onClick={() => setCurrentIndex(prev => prev > 0 ? prev - 1 : newsItems.length - 1)}
+                                className="absolute left-0 sm:left-2 md:left-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white rounded-full p-2 shadow-md z-10 flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12"
+                                aria-label="Previous item"
+                            >
+                                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 sm:h-6 sm:w-6 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                                </svg>
+                            </button>
+
+                            {/* Content */}
+                            <div className="w-full mb-3 sm:mb-4 md:mb-6 px-4 sm:px-8 md:px-12">
+                                {newsItems[currentIndex].type === 'image' ? (
+                                    <img
+                                        src={newsItems[currentIndex].content}
+                                        alt={`news-${currentIndex + 1}`}
+                                        className="w-full h-auto rounded-lg object-contain max-h-[60vh] sm:max-h-[70vh] md:max-h-[75vh]"
+                                    />
+                                ) : (
+                                    <div className="aspect-video w-full">
+                                        <iframe
+                                            src={newsItems[currentIndex].content}
+                                            className="w-full border-0 rounded-lg"
+                                            style={{ height: "100%", minHeight: "300px" }}
+                                            title={`News Article ${currentIndex + 1}`}
+                                            sandbox="allow-same-origin allow-scripts"
+                                            loading="lazy"
+                                        />
+                                    </div>
+                                )}
+                            </div>
+
+                            {/* Read More */}
+                            <button
+                                onClick={() => window.open(newsItems[currentIndex].url, '_blank')}
+                                className="text-white bg-[#58B9D0] font-medium text-xs sm:text-sm md:text-base rounded-md px-5 py-2.5 sm:px-6 sm:py-3 hover:bg-[#333333] hover:text-white transition-all duration-300 mt-2 mb-2"
+                            >
+                                Read More
+                            </button>
+
+                            {/* Close Button */}
+                            <button
+                                onClick={() => setIsNews(false)}
+                                className="text-gray-700 border border-gray-300 bg-white font-medium text-xs sm:text-sm md:text-base rounded-md px-5 py-2.5 sm:px-6 sm:py-3 hover:bg-red-500 hover:text-white transition-all duration-300 mb-4 ml-4"
+                            >
+                                Close
+                            </button>
+
+                            {/* Right Navigation */}
+                            <button
+                                onClick={() => setCurrentIndex(prev => (prev + 1) % newsItems.length)}
+                                className="absolute right-0 sm:right-2 md:right-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white rounded-full p-2 shadow-md z-10 flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12"
+                                aria-label="Next item"
+                            >
+                                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 sm:h-6 sm:w-6 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                                </svg>
+                            </button>
+
+                            {/* Indicator Dots */}
+                            <div className="flex justify-center space-x-3 mt-2 sm:mt-4 pb-1 mb-4">
+                                {newsItems.map((_, index) => (
+                                    <button
+                                        key={index}
+                                        onClick={() => setCurrentIndex(index)}
+                                        className={`w-2 h-2 sm:w-3 sm:h-3 rounded-full ${currentIndex === index ? 'bg-[#58B9D0]' : 'bg-gray-300'}`}
+                                        aria-label={`Go to item ${index + 1}`}
+                                    />
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                </Modal.Body>
+            </Modal>
+
 
             <Modal
                 position="center"

@@ -193,6 +193,10 @@ import DeliveryPartner from '../imagesource/DeliveryPartner.webp';
 import PetStore from '../imagesource/PetStore.png';
 import Laboratory from '../imagesource/services/Laboratory.webp';
 import atanu from '../imagesource/atanu.png';
+import news from '../imagesource/news.webp';
+import news2 from '../imagesource/news2.png';
+import news3 from '../imagesource/news3.png';
+import news4 from '../imagesource/news4.png';
 
 export {
     Ways_Your_Dog_Says_img,
@@ -370,4 +374,8 @@ export {
     PetStore,
     Laboratory,
     atanu,
+    news,
+    news2,
+    news3,
+    news4,
 };

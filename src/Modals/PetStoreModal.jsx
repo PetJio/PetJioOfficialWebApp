@@ -126,7 +126,7 @@ const PetStoreModal = ({
                 storeName: data.storeName,
                 registrationNumber: data.registrationNumber,
                 gstNumber: data.gstNumber,
-                yearsInBusiness: parseInt(data.yearsInBusiness) || 0,
+                experienceInYears: parseInt(data.yearsInBusiness) || 0,
                 petProducts: products.join(','),
                 doctorAvailable: data.doctorAvailable === 'yes',
                 doctorName: data.doctorName || '',
