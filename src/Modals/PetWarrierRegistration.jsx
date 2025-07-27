@@ -1,13 +1,13 @@
-import { LoginImg } from '../assets/images/images';
 import { Modal } from 'flowbite-react';
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { IoArrowBackOutline } from '../assets/icons/index.jsx';
 import axios from 'axios';
-import LocationSelector from '../components/LocationSelector/LocationSelector.jsx';
 import { toast } from 'react-toastify';
+import LocationSelector from '../components/LocationSelector/LocationSelector.jsx';
+import { LoginImg } from '../assets/images/images';
 
-const PetWorrierRegistrationModal = ({ isOpen, setIsOpen, handleSuccess, setIsLoader, onBack }) => {
+const UserRegistrationForm = ({ isOpen, setIsOpen, handleSuccess, setIsLoader, onBack }) => {
     const [error, setError] = useState([]);
 
     const {
@@ -19,91 +19,55 @@ const PetWorrierRegistrationModal = ({ isOpen, setIsOpen, handleSuccess, setIsLo
         formState: { errors },
     } = useForm({
         defaultValues: {
-            dobDay: '',
-            dobMonth: '',
-            dobYear: '',
-            dob: '',
+            firstName: '',
+            lastName: '',
+            email: '',
+            mobile: '',
+            roles: [], // Default role
         },
     });
-
-    const calculateAge = (dob) => {
-        const birthDate = new Date(dob);
-        const today = new Date();
-        return today.getFullYear() - birthDate.getFullYear();
-    };
-
-    // Function to validate the age
-    const validateAge = (dob) => {
-        const birthDate = new Date(dob);
-        const today = new Date();
-
-        if (!dob) {
-            return null;
-        }
-        // First check: reject future dates
-        if (birthDate > today) {
-            return 'Date cannot be in the future';
-        }
-
-        // Second check: validate age range
-        const age = calculateAge(dob);
-        return age <= 100 || 'Age must not exceed 100 years.';
-    };
 
     const onSubmit = async (data) => {
         // Check if location is selected
         if (!data.exactLocationAddress) {
-            // Show error and prevent form submission
-            trigger('exactLocationAddress'); // Trigger validation to show error message
-            return; // Stop form submission
+            trigger('exactLocationAddress');
+            return;
         }
 
         setIsLoader(true);
         try {
             // Get location data from localStorage
-            const locationData = localStorage.getItem('petWorriorLocation');
-            let lat = 12.213; // Default coordinates
-            let lng = 12.3243;
+            const locationData = localStorage.getItem('userLocation');
+            const roles = localStorage.getItem('roles');
+            const parcedRole = roles ? JSON.parse(roles) : [];
+            const role = parcedRole.find((role) => role.id === 4);
 
-            if (locationData) {
-                const parsedData = JSON.parse(locationData);
-                lat = parsedData.lat;
-                lng = parsedData.lng;
-            }
-
-            // Calculate DOB from day, month, year
-            const dobDay = data.dobDay;
-            const dobMonth = data.dobMonth;
-            const dobYear = data.dobYear;
-            const dob = dobDay && dobMonth && dobYear ? `${dobYear}-${dobMonth}-${dobDay}` : '';
+            let lat = 28.7041; // Default coordinates for New Delhi
+            let lng = 77.1025;
 
             // Transform fields to match the API expectations
             const requestData = {
-                firstName: data.firstName,
-                lastName: data.lastName,
-                email: data.email,
-                mobile: data.mobile,
-                dob: dob,
-                gender: data.gender,
-                address: data.address,
-                pincode: data.pincode,
-                city: data.city,
-                state: data.state,
                 lat: lat,
                 lng: lng,
-                exactLocation: data.exactLocationAddress, // Send the detailed address to backend
-                role: 'petjioWarrior',
+                address: data.address,
+                pinCode: data.pinCode,
+                email: data.email,
+                mobile: data.mobile,
+                city: data.city,
+                state: data.state,
+                firstName: data.firstName,
+                lastName: data.lastName,
+                roles: role ? [role.value] : [],
                 petWarriorServices: {
                     feeding: data.petWarrior?.feeding || false,
                     rescue: data.petWarrior?.rescue || false,
                     sterilization: data.petWarrior?.sterilization || false,
                     homeCare: data.petWarrior?.homeCare || false,
                 },
-                serviceableArea: data.serviceableArea,
             };
 
             const response = await axios.post(
-                'https://ufggygtfm4.execute-api.ap-south-1.amazonaws.com/dev/register',
+                'https://admin.petgeo.in/api/user',
                 requestData,
                 {
                     headers: {
@@ -112,11 +76,13 @@ const PetWorrierRegistrationModal = ({ isOpen, setIsOpen, handleSuccess, setIsLo
                 }
             );
 
-            // Clear location data
-            localStorage.removeItem('petWorriorLocation');
+            if (response.data.statusCode === 201) {
+                handleSuccess('Pet Worrier successfully registered!');
+                setIsOpen(false);
+            } else {
+                toast.error(response.data.error.detail || 'Something went wrong. Please try again.');
+            }
 
-            handleSuccess('Pet Worrier successfully registered!');
-            setIsOpen(false);
         } catch (error) {
             toast.error(error.response?.data?.message || 'Something went wrong. Please try again.');
         } finally {
@@ -125,7 +91,7 @@ const PetWorrierRegistrationModal = ({ isOpen, setIsOpen, handleSuccess, setIsLo
     };
 
     const handleBackClick = () => {
-        onBack();
+        onBack && onBack();
         setIsOpen(false);
     };
 
@@ -150,10 +116,15 @@ const PetWorrierRegistrationModal = ({ isOpen, setIsOpen, handleSuccess, setIsLo
                                             </button>
                                         </div>
                                         <h1 className="text-center font-medium text-xl lg:text-[30px] leading-[45px] text-black pb-4 lg:pb-12">
-                                            Pet Warrior
+                                            Pet Worrier
                                         </h1>
                                         <div className="overflow-y-auto max-h-[70vh] pr-2">
                                             <form onSubmit={handleSubmit(onSubmit)}>
+                                                {/* Personal Information Section */}
+                                                <h3 className="text-lg font-medium mb-3">
+                                                    Personal Information
+                                                </h3>
+
                                                 <div className="mb-3">
                                                     <label
                                                         htmlFor="firstName"
@@ -168,12 +139,12 @@ const PetWorrierRegistrationModal = ({ isOpen, setIsOpen, handleSuccess, setIsLo
                                                         className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
                                                         placeholder="Enter your first name"
                                                         {...register('firstName', {
-                                                            required: true,
+                                                            required: 'First name is required',
                                                         })}
                                                     />
                                                     {errors.firstName && (
                                                         <span className="text-red-500">
-                                                            First Name is required
+                                                            {errors.firstName.message}
                                                         </span>
                                                     )}
                                                 </div>
@@ -188,20 +159,21 @@ const PetWorrierRegistrationModal = ({ isOpen, setIsOpen, handleSuccess, setIsLo
                                                     </label>
                                                     <input
                                                         id="lastName"
-                                                        placeholder="Enter your last name"
                                                         type="text"
                                                         className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
+                                                        placeholder="Enter your last name"
                                                         {...register('lastName', {
-                                                            required: true,
+                                                            required: 'Last name is required',
                                                         })}
                                                     />
                                                     {errors.lastName && (
                                                         <span className="text-red-500">
-                                                            Last Name is required
+                                                            {errors.lastName.message}
                                                         </span>
                                                     )}
                                                 </div>
-                                                <div className="mb-4">
+
+                                                <div className="mb-3">
                                                     <label
                                                         htmlFor="email"
                                                         className="block mb-2 text-sm font-medium text-[#333333]"
@@ -213,77 +185,49 @@ const PetWorrierRegistrationModal = ({ isOpen, setIsOpen, handleSuccess, setIsLo
                                                         type="email"
                                                         className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
                                                         placeholder="Enter your email"
-                                                        {...register('email')}
+                                                        {...register('email', {
+                                                            pattern: {
+                                                                value: /^\S+@\S+\.\S+$/,
+                                                                message:
+                                                                    'Please enter a valid email',
+                                                            },
+                                                        })}
                                                     />
                                                     {errors.email && (
                                                         <span className="text-red-500">
-                                                            Email is required
+                                                            {errors.email.message}
                                                         </span>
                                                     )}
                                                 </div>
-                                                <div className="mb-4">
+
+                                                <div className="mb-3">
                                                     <label
                                                         htmlFor="mobile"
                                                         className="block mb-2 text-sm font-medium text-[#333333]"
                                                     >
-                                                        Phone No{' '}
+                                                        Mobile Number{' '}
                                                         <span className="text-red-500">*</span>
                                                     </label>
                                                     <input
                                                         id="mobile"
-                                                        type="number"
+                                                        type="text"
                                                         className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
-                                                        placeholder="Enter your phone number"
-                                                        {...register('mobile', { required: true })}
+                                                        placeholder="Enter your mobile number"
+                                                        {...register('mobile', {
+                                                            required: 'Mobile number is required',
+                                                            pattern: {
+                                                                value: /^(\+\d{1,3})?\d{10,12}$/,
+                                                                message:
+                                                                    'Please enter a valid mobile number',
+                                                            },
+                                                        })}
                                                     />
                                                     {errors.mobile && (
                                                         <span className="text-red-500">
-                                                            Phone no is required
+                                                            {errors.mobile.message}
                                                         </span>
                                                     )}
                                                 </div>
-
-                                                {/* Location Details Section */}
-                                                <h3 className="text-lg font-medium mb-3 mt-6">
-                                                    Location Details
-                                                </h3>
-
-                                                {/* Location Selector Component */}
-                                                <LocationSelector
-                                                    setValue={setValue}
-                                                    register={register}
-                                                    watch={watch}
-                                                    errors={errors}
-                                                    trigger={trigger}
-                                                    storageKey="petWorriorLocation" // Custom storage key for Pet Warrior
-                                                />
-
-                                                <div className="mb-4">
-                                                    <label
-                                                        htmlFor="serviceableArea"
-                                                        className="block mb-2 text-sm font-medium text-[#333333]"
-                                                    >
-                                                        Serviceable Area
-                                                    </label>
-                                                    <select
-                                                        id="serviceableArea"
-                                                        {...register('serviceableArea')}
-                                                        className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
-                                                    >
-                                                        <option value="">
-                                                            Select Serviceable Area
-                                                        </option>
-                                                        <option value="3km">3 km</option>
-                                                        <option value="5km">5 km</option>
-                                                        <option value="10km">10 km</option>
-                                                    </select>
-                                                    {errors.serviceableArea && (
-                                                        <p className="text-red-500">
-                                                            Serviceable Area is required
-                                                        </p>
-                                                    )}
-                                                </div>
-
                                                 <h3 className="text-lg font-medium mb-3 mt-6">
                                                     Services Provided
                                                 </h3>
@@ -353,6 +297,21 @@ const PetWorrierRegistrationModal = ({ isOpen, setIsOpen, handleSuccess, setIsLo
                                                     </div>
                                                 </div>
 
+                                                {/* Location Details Section */}
+                                                <h3 className="text-lg font-medium mb-3 mt-6">
+                                                    Location Details
+                                                </h3>
+
+                                                {/* Location Selector Component */}
+                                                <LocationSelector
+                                                    setValue={setValue}
+                                                    register={register}
+                                                    watch={watch}
+                                                    errors={errors}
+                                                    trigger={trigger}
+                                                    storageKey="userLocation"
+                                                />
+
                                                 <div className="mt-6">
                                                     {!watch('exactLocationAddress') && (
                                                         <p className="text-orange-500 text-sm mb-2">
@@ -365,17 +324,12 @@ const PetWorrierRegistrationModal = ({ isOpen, setIsOpen, handleSuccess, setIsLo
                                                     </button>
                                                 </div>
                                             </form>
-                                            {error && (
-                                                <>
-                                                    {error?.data?.map((err, index) => (
-                                                        <div
-                                                            key={index}
-                                                            className="text-center mt-5 text-red-600"
-                                                        >
-                                                            {err?.message}
-                                                        </div>
+                                            {error.length > 0 && (
+                                                <div className="text-center mt-5 text-red-600">
+                                                    {error.map((err, index) => (
+                                                        <div key={index}>{err?.message}</div>
                                                     ))}
-                                                </>
+                                                </div>
                                             )}
                                         </div>
                                     </div>
@@ -391,4 +345,5 @@ const PetWorrierRegistrationModal = ({ isOpen, setIsOpen, handleSuccess, setIsLo
         </>
     );
 };
-export default PetWorrierRegistrationModal;
+
+export default UserRegistrationForm;

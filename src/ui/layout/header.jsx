@@ -10,6 +10,7 @@ import {
     MegaMenu,
     Checkbox,
 } from 'flowbite-react';
+import ServiceProviderModal from "../../Modals/ServiceProvider.jsx";
 import logo from '../../assets/imagesource/logo.png';
 import {
     about_banner_img,
@@ -48,6 +49,8 @@ import {
     news3,
     news2,
     news4,
+    userApp,
+    vendorApp,
 } from '../../assets/images/images';
 import {
     BsTwitterX,
@@ -83,6 +86,7 @@ import DeliveryPartnerModal from '../../Modals/DeliveryPartnerModal.jsx';
 import PetStoreModal from '../../Modals/PetStoreModal.jsx';
 
 import PetJioVideo from '../../assets/video/Petjio.mp4';
+import PetJioVideo2 from '../../assets/video/Petjio2.mp4';
 import serviceUnavailableImage from '../../assets/imagesource/serviceUnavailable.png';
 import SuccessModal from '../../Modals/SuccessModal';
 import UserRegistrationModal from '../../Modals/UserRegisterModal.jsx';
@@ -93,7 +97,7 @@ import PetDiagnosticModal from '../../Modals/PetDiagnosticModal.jsx';
 
 const Header = () => {
     const [displayVideo, setDisplayVideo] = useState(false);
-
+    const [videoType, setVideoType] = useState(null);
     const location = useLocation();
     const navigate = useNavigate();
     const { featuresVideoList } = useSelector((state) => state?.pdfs);
@@ -191,10 +195,6 @@ const Header = () => {
         setOpenRegistrationModal(true);
     };
 
-    // const handleLoginClose = () => {
-    //   setOpenLoginModal(false);
-    //   nevigate("/home");
-    // };
     const handleLogout = () => {
         dispatch(logout());
         nevigate('/');
@@ -205,8 +205,6 @@ const Header = () => {
         const token = localStorage.getItem('seneriToken');
         setToken(token);
     }, [token]);
-
-    // console.log("Token", token);
 
     const handleGetStart = () => {
         if (token) {
@@ -346,32 +344,130 @@ const Header = () => {
     const [isNews, setIsNews] = useState(true);
 
 
-    // Add this state to track the current news item
     const [currentIndex, setCurrentIndex] = useState(0);
 
-// Add this array of news items
     const newsItems = [
         {
             type: 'image',
+            content: news4,
+            url: 'https://www.msn.com/en-in/money/news/pet-care-startup-petjio-world-in-talks-to-raise-1-5-million-seed-funding/ar-AA1DOhM7',
+        },
+        {
+            type: 'image',
             content: news,
-            url: 'https://economictimes.indiatimes.com/tech/startups/pet-care-startup-petjio-world-in-talks-to-raise-1-5-million-seed-funding/articleshow/120717971.cms'
+            url: 'https://economictimes.indiatimes.com/tech/startups/pet-care-startup-petjio-world-in-talks-to-raise-1-5-million-seed-funding/articleshow/120717971.cms',
         },
         {
             type: 'image',
             content: news2,
-            url: 'https://startupnews.fyi/2025/04/29/pet-care-startup-petjio-world-in-talks-to-raise-1-5-million-seed-funding/'
+            url: 'https://startupnews.fyi/2025/04/29/pet-care-startup-petjio-world-in-talks-to-raise-1-5-million-seed-funding/',
         },
         {
             type: 'image',
             content: news3,
-            url: 'https://businessreviewlive.com/petjio-world-eyes-1-5m-seed-round-to-expand-pet-care-platform/'
+            url: 'https://businessreviewlive.com/petjio-world-eyes-1-5m-seed-round-to-expand-pet-care-platform/',
         },
-        {
-            type: 'image',
-            content: news4,
-            url: 'https://www.msn.com/en-in/money/news/pet-care-startup-petjio-world-in-talks-to-raise-1-5-million-seed-funding/ar-AA1DOhM7'
-        }
+
     ];
+
+
+    const fetchAndStoreRoles = async () => {
+      try {
+        setIsLoader(true);
+
+        const response = await fetch('https://admin.petgeo.in/api/role');
+        const data = await response.json();
+        //   const data = [
+        //       {
+        //           "id": 1,
+        //           "value": "grooming"
+        //       },
+        //       {
+        //           "id": 2,
+        //           "value": "walking"
+        //       },
+        //       {
+        //           "id": 3,
+        //           "value": "user"
+        //       },
+        //       {
+        //           "id": 4,
+        //           "value": "petjioWarrior"
+        //       },
+        //       {
+        //           "id": 7,
+        //           "value": "para vet"
+        //       },
+        //       {
+        //           "id": 8,
+        //           "value": "training"
+        //       },
+        //       {
+        //           "id": 9,
+        //           "value": "vaterinary"
+        //       },
+        //       {
+        //           "id": 10,
+        //           "value": "boarding"
+        //       },
+        //       {
+        //           "id": 11,
+        //           "value": "sitting"
+        //       },
+        //       {
+        //           "id": 12,
+        //           "value": "transport"
+        //       },
+        //       {
+        //           "id": 13,
+        //           "value": "breeder"
+        //       },
+        //       {
+        //           "id": 14,
+        //           "value": "nGO"
+        //       },
+        //       {
+        //           "id": 15,
+        //           "value": "veterinary"
+        //       },
+        //       {
+        //           "id": 16,
+        //           "value": "paraVet"
+        //       },
+        //       {
+        //           "id": 17,
+        //           "value": "delivery"
+        //       },
+        //       {
+        //           "id": 18,
+        //           "value": "petstore"
+        //       },
+        //       {
+        //           "id": 19,
+        //           "value": "admin"
+        //       },
+        //       {
+        //           "id": 20,
+        //           "value": "petDiagnostic"
+        //       }
+        //   ]
+
+          console.log(data, 'DATADATA');
+
+        localStorage.setItem('roles', JSON.stringify(data));
+
+        console.log('Roles data fetched and stored successfully');
+        return data;
+      } catch (error) {
+        console.error('Error fetching roles:', error);
+      } finally {
+        setIsLoader(false);
+      }
+    };
+
+    useEffect(() => {
+      fetchAndStoreRoles();
+    }, []);
 
     return (
         <>
@@ -586,44 +682,44 @@ const Header = () => {
                                         or scaly friends receive the love and attention they
                                         deserve.
                                     </p>
-                                    <div className="flex justify-start gap-2 flex-wrap">
-                                        <div className="mr-0 lg:mr-0">
-                                            <div className="w-full mx-auto lg:w-auto">
-                                                <button
-                                                    onClick={() => setDisplayVideo(true)}
-                                                    className="flex items-center gap-2 shadow-lg text-white bg-[#58B9D0] font-medium text-sm sm:text-base lg:text-[18px] rounded-lg hover:bg-[#333333] hover:text-white px-4 py-2 sm:px-6 sm:py-3 lg:px-8 lg:py-3 w-auto min-w-[160px] sm:min-w-[180px] lg:min-w-[220px]"
-                                                >
-                                                    <div className="relative animate-pulse mr-1 sm:mr-[10px]">
-                                                        <svg
-                                                            xmlns="http://www.w3.org/2000/svg"
-                                                            className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6"
-                                                            viewBox="0 0 24 24"
-                                                            fill="currentColor"
-                                                        >
-                                                            <path d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM10.5 16.5L16.5 12L10.5 7.5V16.5Z" />
-                                                        </svg>
-                                                        <div className="absolute -inset-1 rounded-full animate-ping bg-white opacity-30"></div>
-                                                    </div>
-                                                    <span className="whitespace-nowrap">
-                                                        Watch App Video
-                                                    </span>
-                                                </button>
-                                            </div>
-                                        </div>
-                                        {/*<button*/}
-                                        {/*      onClick={() => setDisplayVideo(true)}*/}
-                                        {/*      className="flex items-center justify-center gap-2 text-black hover:text-[#58b9d0] text-xs lg:text-[18px] font-medium  bg-white hover:bg-gray-200 shadow-lg rounded-lg w-[160px] h-[50px]"*/}
-                                        {/*  >*/}
-                                        {/*      <img*/}
-                                        {/*          src={video_play_btn}*/}
-                                        {/*          alt="video_play_btn"*/}
-                                        {/*          className="w-[30px] h-[30px] object-contain pt-[5px]"*/}
-                                        {/*      />*/}
-                                        {/*      <span className="leading-normal">*/}
-                                        {/*          Watch Video*/}
-                                        {/*      </span>*/}
-                                        {/*  </button>*/}
-                                    </div>
+                                    {/*<div className="flex justify-start gap-2 flex-wrap">*/}
+                                    {/*    <div className="mr-0 lg:mr-0">*/}
+                                    {/*        <div className="w-full mx-auto lg:w-auto">*/}
+                                    {/*            <button*/}
+                                    {/*                onClick={() => setDisplayVideo(true)}*/}
+                                    {/*                className="flex items-center gap-2 shadow-lg text-white bg-[#58B9D0] font-medium text-sm sm:text-base lg:text-[18px] rounded-lg hover:bg-[#333333] hover:text-white px-4 py-2 sm:px-6 sm:py-3 lg:px-8 lg:py-3 w-auto min-w-[160px] sm:min-w-[180px] lg:min-w-[220px]"*/}
+                                    {/*            >*/}
+                                    {/*                <div className="relative animate-pulse mr-1 sm:mr-[10px]">*/}
+                                    {/*                    <svg*/}
+                                    {/*                        xmlns="http://www.w3.org/2000/svg"*/}
+                                    {/*                        className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6"*/}
+                                    {/*                        viewBox="0 0 24 24"*/}
+                                    {/*                        fill="currentColor"*/}
+                                    {/*                    >*/}
+                                    {/*                        <path d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM10.5 16.5L16.5 12L10.5 7.5V16.5Z" />*/}
+                                    {/*                    </svg>*/}
+                                    {/*                    <div className="absolute -inset-1 rounded-full animate-ping bg-white opacity-30"></div>*/}
+                                    {/*                </div>*/}
+                                    {/*                <span className="whitespace-nowrap">*/}
+                                    {/*                    Watch App Video*/}
+                                    {/*                </span>*/}
+                                    {/*            </button>*/}
+                                    {/*        </div>*/}
+                                    {/*    </div>*/}
+                                    {/*    /!*<button*!/*/}
+                                    {/*    /!*      onClick={() => setDisplayVideo(true)}*!/*/}
+                                    {/*    /!*      className="flex items-center justify-center gap-2 text-black hover:text-[#58b9d0] text-xs lg:text-[18px] font-medium  bg-white hover:bg-gray-200 shadow-lg rounded-lg w-[160px] h-[50px]"*!/*/}
+                                    {/*    /!*  >*!/*/}
+                                    {/*    /!*      <img*!/*/}
+                                    {/*    /!*          src={video_play_btn}*!/*/}
+                                    {/*    /!*          alt="video_play_btn"*!/*/}
+                                    {/*    /!*          className="w-[30px] h-[30px] object-contain pt-[5px]"*!/*/}
+                                    {/*    /!*      />*!/*/}
+                                    {/*    /!*      <span className="leading-normal">*!/*/}
+                                    {/*    /!*          Watch Video*!/*/}
+                                    {/*    /!*      </span>*!/*/}
+                                    {/*    /!*  </button>*!/*/}
+                                    {/*</div>*/}
                                 </div>
                                 <div className="lg:w-7/12 realtive">
                                     <div className="birdsmall_banner01">
@@ -1649,12 +1745,27 @@ const Header = () => {
                         <div className="w-full max-w-[95vw] sm:max-w-xl md:max-w-3xl bg-white rounded-lg p-2 sm:p-4 md:p-6 lg:p-10 text-center relative">
                             {/* Left Navigation */}
                             <button
-                                onClick={() => setCurrentIndex(prev => prev > 0 ? prev - 1 : newsItems.length - 1)}
+                                onClick={() =>
+                                    setCurrentIndex((prev) =>
+                                        prev > 0 ? prev - 1 : newsItems.length - 1
+                                    )
+                                }
                                 className="absolute left-0 sm:left-2 md:left-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white rounded-full p-2 shadow-md z-10 flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12"
                                 aria-label="Previous item"
                             >
-                                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 sm:h-6 sm:w-6 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    className="h-5 w-5 sm:h-6 sm:w-6 text-gray-700"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                >
+                                    <path
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        strokeWidth={2}
+                                        d="M15 19l-7-7 7-7"
+                                    />
                                 </svg>
                             </button>
 
@@ -1664,14 +1775,14 @@ const Header = () => {
                                     <img
                                         src={newsItems[currentIndex].content}
                                         alt={`news-${currentIndex + 1}`}
-                                        className="w-full h-auto rounded-lg object-contain max-h-[60vh] sm:max-h-[70vh] md:max-h-[75vh]"
+                                        className="w-full h-auto rounded-lg object-contain max-h-[80vh] sm:max-h-[70vh] md:max-h-[60vh]"
                                     />
                                 ) : (
                                     <div className="aspect-video w-full">
                                         <iframe
                                             src={newsItems[currentIndex].content}
                                             className="w-full border-0 rounded-lg"
-                                            style={{ height: "100%", minHeight: "300px" }}
+                                            style={{ height: '100%', minHeight: '300px' }}
                                             title={`News Article ${currentIndex + 1}`}
                                             sandbox="allow-same-origin allow-scripts"
                                             loading="lazy"
@@ -1698,12 +1809,25 @@ const Header = () => {
 
                             {/* Right Navigation */}
                             <button
-                                onClick={() => setCurrentIndex(prev => (prev + 1) % newsItems.length)}
+                                onClick={() =>
+                                    setCurrentIndex((prev) => (prev + 1) % newsItems.length)
+                                }
                                 className="absolute right-0 sm:right-2 md:right-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white rounded-full p-2 shadow-md z-10 flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12"
                                 aria-label="Next item"
                             >
-                                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 sm:h-6 sm:w-6 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    className="h-5 w-5 sm:h-6 sm:w-6 text-gray-700"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                >
+                                    <path
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        strokeWidth={2}
+                                        d="M9 5l7 7-7 7"
+                                    />
                                 </svg>
                             </button>
 
@@ -1722,7 +1846,6 @@ const Header = () => {
                     </div>
                 </Modal.Body>
             </Modal>
-
 
             <Modal
                 position="center"
@@ -1812,15 +1935,13 @@ const Header = () => {
                     </div>
                 </Modal.Body>
             </Modal>
-            {/* Registration as Modal Ends here */}
 
-            {/* Registration as Service Modal Start here */}
             <Modal
                 position="center"
                 className="custom-modal"
                 size="5xl"
-                show={openRegisterAsServiceModal}
-                onClose={() => setOpenRegisterAsServiceModal(false)}
+                show={displayVideo}
+                onClose={() => setDisplayVideo(false)}
             >
                 <Modal.Header className="border-0 absolute right-10 top-10 bg-white rounded-lg p-0 pop_title">
                     &nbsp;
@@ -1831,204 +1952,36 @@ const Header = () => {
                             <div className="lg:flex py-8 lg:py-0">
                                 <div className="w-full lg:w-6/12 lg:pr-10 lg:pl-4 flex justify-center items-center">
                                     <div className="w-full lg:w-full">
-                                        <div className="relative">
-                                            <div className="absolute left-0 top-2">
-                                                <button
-                                                    onClick={handleBackServiceRegisterModal}
-                                                    className="text-[#ff59d8] text-2xl bg-white hover:bg-black rounded-full p-1"
-                                                >
-                                                    <IoArrowBackOutline />
-                                                </button>
-                                            </div>
-                                            <h1 className="text-center font-medium text-xl lg:text-[30px] leading-[45px] text-black pb-4 lg:pb-12">
-                                                Provide Service As
-                                            </h1>
-                                        </div>
-                                        <div className="overflow-y-auto max-h-[70vh] pr-2">
-                                            <div className="flex gap-4 justify-center items-center mb-3">
+                                        <h1 className="text-center font-medium text-xl lg:text-[30px] leading-[45px] text-black pb-4 lg:pb-6">
+                                            Choose Video
+                                        </h1>
+                                        <div>
+                                            <div className="flex gap-8 justify-center items-center mb-5">
                                                 <div>
                                                     <button
                                                         onClick={() => {
-                                                            setIsVetRegisterModal(true);
-                                                            setOpenRegisterAsServiceModal(false);
+                                                            setVideoType('USER');
                                                         }}
-                                                        className="border-2 border-[#c6c6c6] hover:border-[#df09a7] rounded-xl overflow-hidden"
+                                                        className="border-2 hover:border-[#df09a7] rounded-xl overflow-hidden"
                                                     >
                                                         <img
-                                                            className="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 lg:w-[150px] lg:h-[150px] object-contain"
-                                                            src={VetIcon}
-                                                            alt="VetIcon"
+                                                            className="w-28 h-28 sm:w-28 sm:h-28 md:w-32 md:h-32 lg:w-[150px] lg:h-[150px] object-contain"
+                                                            src={userApp}
+                                                            alt="users_register"
                                                         />
                                                     </button>
                                                 </div>
                                                 <div>
                                                     <button
                                                         onClick={() => {
-                                                            setIsGroomingRegisterModal(true);
-                                                            setOpenRegisterAsServiceModal(false);
+                                                            setVideoType('VENDOR');
                                                         }}
-                                                        className="border-2 border-[#c6c6c6] hover:border-[#df09a7] rounded-xl overflow-hidden"
+                                                        className="border-2  hover:border-[#df09a7] rounded-xl overflow-hidden"
                                                     >
                                                         <img
-                                                            className="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 lg:w-[150px] lg:h-[150px] object-contain"
-                                                            src={GroomingIcon}
-                                                            alt="GroomingIcon"
-                                                        />
-                                                    </button>
-                                                </div>
-                                                <div>
-                                                    <button
-                                                        onClick={() => {
-                                                            setIsTrainingRegisterModal(true);
-                                                            setOpenRegisterAsServiceModal(false);
-                                                        }}
-                                                        className="border-2 border-[#c6c6c6] hover:border-[#df09a7] rounded-xl overflow-hidden"
-                                                    >
-                                                        <img
-                                                            className="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 lg:w-[150px] lg:h-[150px] object-contain"
-                                                            src={TrainingIcon}
-                                                            alt="TrainingIcon"
-                                                        />
-                                                    </button>
-                                                </div>
-                                            </div>
-                                            <div className="flex gap-4 justify-center items-center mb-3">
-                                                <div>
-                                                    <button
-                                                        onClick={() => {
-                                                            setIsBoardingRegisterModal(true);
-                                                            setOpenRegisterAsServiceModal(false);
-                                                        }}
-                                                        className="border-2 border-[#c6c6c6] hover:border-[#df09a7] rounded-xl overflow-hidden"
-                                                    >
-                                                        <img
-                                                            className="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 lg:w-[150px] lg:h-[150px] object-contain"
-                                                            src={BoardingIcon}
-                                                            alt="BoardingIcon"
-                                                        />
-                                                    </button>
-                                                </div>
-                                                <div>
-                                                    <button
-                                                        onClick={() => {
-                                                            setIsWalkingRegisterModal(true);
-                                                            setOpenRegisterAsServiceModal(false);
-                                                        }}
-                                                        className="border-2 border-[#c6c6c6] hover:border-[#df09a7] rounded-xl overflow-hidden"
-                                                    >
-                                                        <img
-                                                            className="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 lg:w-[150px] lg:h-[150px] object-contain"
-                                                            src={WalkingIcon}
-                                                            alt="WalkingIcon"
-                                                        />
-                                                    </button>
-                                                </div>
-                                                <div>
-                                                    <button
-                                                        onClick={() => {
-                                                            setIsSittingRegisterModal(true);
-                                                            setOpenRegisterAsServiceModal(false);
-                                                        }}
-                                                        className="border-2 border-[#c6c6c6] hover:border-[#df09a7] rounded-xl overflow-hidden"
-                                                    >
-                                                        <img
-                                                            className="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 lg:w-[150px] lg:h-[150px] object-contain"
-                                                            src={SittingIcon}
-                                                            alt="SittingIcon"
-                                                        />
-                                                    </button>
-                                                </div>
-                                            </div>
-                                            <div className="flex gap-4 justify-center items-center mb-3">
-                                                <div>
-                                                    <button
-                                                        onClick={() => {
-                                                            setIsTransportRegisterModal(true);
-                                                            setOpenRegisterAsServiceModal(false);
-                                                        }}
-                                                        className="border-2 border-[#c6c6c6] hover:border-[#df09a7] rounded-xl overflow-hidden"
-                                                    >
-                                                        <img
-                                                            className="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 lg:w-[150px] lg:h-[150px] object-contain"
-                                                            src={TransportationIcon}
-                                                            alt="TransportationIcon"
-                                                        />
-                                                    </button>
-                                                </div>
-                                                <div>
-                                                    <button
-                                                        onClick={() => {
-                                                            setIsParaVetRegisterModal(true);
-                                                            setOpenRegisterAsServiceModal(false);
-                                                        }}
-                                                        className="border-2 border-[#c6c6c6] hover:border-[#df09a7] rounded-xl overflow-hidden"
-                                                    >
-                                                        <img
-                                                            className="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 lg:w-[150px] lg:h-[150px] object-contain"
-                                                            src={ParaVetIcon}
-                                                            alt="ParaVetIcon"
-                                                        />
-                                                    </button>
-                                                </div>
-                                                <div>
-                                                    <button
-                                                        onClick={() => {
-                                                            setIsNGORegisterModal(true);
-                                                            setOpenRegisterAsServiceModal(false);
-                                                        }}
-                                                        className="border-2 border-[#c6c6c6] hover:border-[#df09a7] rounded-xl overflow-hidden"
-                                                    >
-                                                        <img
-                                                            className="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 lg:w-[150px] lg:h-[150px] object-contain"
-                                                            src={NgoIcon}
-                                                            alt="NgoIcon"
-                                                        />
-                                                    </button>
-                                                </div>
-                                            </div>
-                                            <div className="flex gap-4 justify-center items-center mb-3">
-                                                <div>
-                                                    <button
-                                                        onClick={() => {
-                                                            setIsBreederRegisterModal(true);
-                                                            setOpenRegisterAsServiceModal(false);
-                                                        }}
-                                                        className="border-2 border-[#c6c6c6] hover:border-[#df09a7] rounded-xl overflow-hidden"
-                                                    >
-                                                        <img
-                                                            className="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 lg:w-[150px] lg:h-[150px] object-contain"
-                                                            src={BreederIcon}
-                                                            alt="BreederIcon"
-                                                        />
-                                                    </button>
-                                                </div>
-                                                <div>
-                                                    <button
-                                                        onClick={() => {
-                                                            setOpenPetStoreModal(true);
-                                                            setOpenRegisterAsServiceModal(false);
-                                                        }}
-                                                        className="border-2 border-[#c6c6c6] hover:border-[#df09a7] rounded-xl overflow-hidden"
-                                                    >
-                                                        <img
-                                                            className="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 lg:w-[150px] lg:h-[150px] object-contain"
-                                                            src={PetmartIcon}
-                                                            alt="PetStore"
-                                                        />
-                                                    </button>
-                                                </div>
-                                                <div>
-                                                    <button
-                                                        onClick={() => {
-                                                            setIsLaboratoryRegisterModal(true);
-                                                            setOpenRegisterAsServiceModal(false);
-                                                        }}
-                                                        className="border-2 border-[#c6c6c6] hover:border-[#df09a7] rounded-xl overflow-hidden"
-                                                    >
-                                                        <img
-                                                            className="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 lg:w-[150px] lg:h-[150px] object-contain"
-                                                            src={Laboratory}
-                                                            alt="Laboratory"
+                                                            className="w-28 h-28 sm:w-28 sm:h-28 md:w-32 md:h-32 lg:w-[150px] lg:h-[150px] object-contain"
+                                                            src={vendorApp}
+                                                            alt="warrior_register"
                                                         />
                                                     </button>
                                                 </div>
@@ -2044,6 +1997,21 @@ const Header = () => {
                     </div>
                 </Modal.Body>
             </Modal>
+
+
+            {/* Registration as Modal Ends here */}
+
+            {/* Registration as Service Modal Start here */}
+            <ServiceProviderModal
+                isOpen={openRegisterAsServiceModal}
+                setIsOpen={setOpenRegisterAsServiceModal}
+                handleSuccess={setSuccessMessage}
+                setIsLoader={setIsLoader}
+                onBack={() => {
+                    setOpenRegisterAsServiceModal(false);
+                    setOpenRegisterAsModal(true);
+                }}
+            />
 
             <VeterinaryModal
                 isOpen={isVetRegisterModal}
@@ -2139,7 +2107,7 @@ const Header = () => {
                 setIsLoader={setIsLoader}
             />
 
-            {displayVideo && (
+            {videoType && (
                 <video
                     className="w-full rounded-[30px] h-full absolute "
                     controls
@@ -2171,6 +2139,7 @@ const Header = () => {
                                 if (!isFullScreen) {
                                     videoElement.pause(); // Stop the video
                                     setDisplayVideo(false); // Close the modal
+                                    setVideoType(null); // Reset video type
                                 }
                             };
 
@@ -2208,7 +2177,7 @@ const Header = () => {
                         }
                     }}
                 >
-                    <source src={PetJioVideo} type="video/mp4" />
+                    <source src={videoType == 'USER' ? PetJioVideo2 : PetJioVideo} type="video/mp4" />
                     Your browser does not support the video tag.
                 </video>
             )}
@@ -2251,10 +2220,10 @@ const Header = () => {
                     setIsUserRegistrationModal(false);
                     setOpenRegisterAsModal(true);
                 }}
-                openModal={isUserRegistrationModal}
-                setOpenModal={setIsUserRegistrationModal}
                 handleSuccess={setSuccessMessage}
                 setIsLoader={setIsLoader}
+                isOpen={isUserRegistrationModal}
+                setIsOpen={setIsUserRegistrationModal}
             />
 
             <PetWorrierRegistrationModal

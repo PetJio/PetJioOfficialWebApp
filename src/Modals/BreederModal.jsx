@@ -75,7 +75,6 @@ const BreederModal = ({
         return today.getFullYear() - birthDate.getFullYear();
     };
 
-
     // Handle form submission
     const onSubmit = async (data) => {
         // Check if location is selected
@@ -233,51 +232,51 @@ const BreederModal = ({
                                             </h3>
 
                                             <div className="mb-3">
-                                                    <label
-                                                        htmlFor="firstName"
-                                                        className="block mb-2 text-sm font-medium text-[#333333]"
-                                                    >
-                                                        First Name{' '}
-                                                        <span className="text-red-500">*</span>
-                                                    </label>
-                                                    <input
-                                                        id="firstName"
-                                                        type="text"
-                                                        className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
-                                                        placeholder="Enter your first name"
-                                                        {...register('firstName', {
-                                                            required: true,
-                                                        })}
-                                                    />
-                                                    {errors.firstName && (
-                                                        <span className="text-red-500">
-                                                            First Name is required
-                                                        </span>
-                                                    )}
+                                                <label
+                                                    htmlFor="firstName"
+                                                    className="block mb-2 text-sm font-medium text-[#333333]"
+                                                >
+                                                    First Name{' '}
+                                                    <span className="text-red-500">*</span>
+                                                </label>
+                                                <input
+                                                    id="firstName"
+                                                    type="text"
+                                                    className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
+                                                    placeholder="Enter your first name"
+                                                    {...register('firstName', {
+                                                        required: true,
+                                                    })}
+                                                />
+                                                {errors.firstName && (
+                                                    <span className="text-red-500">
+                                                        First Name is required
+                                                    </span>
+                                                )}
                                             </div>
 
                                             <div className="mb-3">
-                                                    <label
-                                                        htmlFor="lastName"
-                                                        className="block mb-2 text-sm font-medium text-[#333333]"
-                                                    >
-                                                        Last Name{' '}
-                                                        <span className="text-red-500">*</span>
-                                                    </label>
-                                                    <input
-                                                        id="lastName"
-                                                        placeholder="Enter your last name"
-                                                        type="text"
-                                                        className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
-                                                        {...register('lastName', {
-                                                            required: true,
-                                                        })}
-                                                    />
-                                                    {errors.lastName && (
-                                                        <span className="text-red-500">
-                                                            Last Name is required
-                                                        </span>
-                                                    )}
+                                                <label
+                                                    htmlFor="lastName"
+                                                    className="block mb-2 text-sm font-medium text-[#333333]"
+                                                >
+                                                    Last Name{' '}
+                                                    <span className="text-red-500">*</span>
+                                                </label>
+                                                <input
+                                                    id="lastName"
+                                                    placeholder="Enter your last name"
+                                                    type="text"
+                                                    className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
+                                                    {...register('lastName', {
+                                                        required: true,
+                                                    })}
+                                                />
+                                                {errors.lastName && (
+                                                    <span className="text-red-500">
+                                                        Last Name is required
+                                                    </span>
+                                                )}
                                             </div>
 
                                             <div className="mb-4">
@@ -422,45 +421,44 @@ const BreederModal = ({
 
                                             {/* Certificates and Championships */}
                                             <div className=" mb-3">
-
-                                                    <label
-                                                        htmlFor="noOfPetOwnCertificate"
-                                                        className="block mb-2 text-sm font-medium text-[#333333]"
-                                                    >
-                                                        Pet Certificates
-                                                    </label>
-                                                    <input
-                                                        id="noOfPetOwnCertificate"
-                                                        type="number"
-                                                        placeholder="Number of Certificates"
-                                                        {...register('noOfPetOwnCertificate')}
-                                                        className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
-                                                    />
-                                                    {errors.noOfPetOwnCertificate && (
-                                                        <p className="text-red-500">
-                                                            Valid number is required
-                                                        </p>
-                                                    )}
+                                                <label
+                                                    htmlFor="noOfPetOwnCertificate"
+                                                    className="block mb-2 text-sm font-medium text-[#333333]"
+                                                >
+                                                    Pet Certificates
+                                                </label>
+                                                <input
+                                                    id="noOfPetOwnCertificate"
+                                                    type="number"
+                                                    placeholder="Number of Certificates"
+                                                    {...register('noOfPetOwnCertificate')}
+                                                    className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
+                                                />
+                                                {errors.noOfPetOwnCertificate && (
+                                                    <p className="text-red-500">
+                                                        Valid number is required
+                                                    </p>
+                                                )}
                                             </div>
                                             <div className="mb-3">
-                                                    <label
-                                                        htmlFor="noOfChampionshipCertificate"
-                                                        className="block mb-2 text-sm font-medium text-[#333333]"
-                                                    >
-                                                        Championship Certificate
-                                                    </label>
-                                                    <input
-                                                        id="noOfChampionshipCertificate"
-                                                        type="number"
-                                                        placeholder="Number of CC"
-                                                        {...register('noOfChampionshipCertificate')}
-                                                        className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
-                                                    />
-                                                    {errors.noOfChampionshipCertificate && (
-                                                        <p className="text-red-500">
-                                                            Valid number is required
-                                                        </p>
-                                                    )}
+                                                <label
+                                                    htmlFor="noOfChampionshipCertificate"
+                                                    className="block mb-2 text-sm font-medium text-[#333333]"
+                                                >
+                                                    Championship Certificate
+                                                </label>
+                                                <input
+                                                    id="noOfChampionshipCertificate"
+                                                    type="number"
+                                                    placeholder="Number of CC"
+                                                    {...register('noOfChampionshipCertificate')}
+                                                    className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
+                                                />
+                                                {errors.noOfChampionshipCertificate && (
+                                                    <p className="text-red-500">
+                                                        Valid number is required
+                                                    </p>
+                                                )}
                                             </div>
 
                                             {/* Best of Breed (BOB) */}

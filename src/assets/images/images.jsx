@@ -194,9 +194,11 @@ import PetStore from '../imagesource/PetStore.png';
 import Laboratory from '../imagesource/services/Laboratory.webp';
 import atanu from '../imagesource/atanu.png';
 import news from '../imagesource/news.webp';
-import news2 from '../imagesource/news2.png';
-import news3 from '../imagesource/news3.png';
-import news4 from '../imagesource/news4.png';
+import news2 from '../imagesource/news2.webp';
+import news3 from '../imagesource/news3.webp';
+import news4 from '../imagesource/news4.webp';
+import userApp from '../imagesource/services/userapp.png';
+import vendorApp from '../imagesource/services/vendorapp.png';
 
 export {
     Ways_Your_Dog_Says_img,
@@ -378,4 +380,6 @@ export {
     news2,
     news3,
     news4,
+    vendorApp,
+    userApp,
 };

@@ -199,8 +199,8 @@ const WalkingModal = ({ isOpen, setIsOpen, setIsOpenServiceModal, handleSuccess,
                                                 />
                                                 {errors.firstName && (
                                                     <span className="text-red-500">
-                                                            First Name is required
-                                                        </span>
+                                                        First Name is required
+                                                    </span>
                                                 )}
                                             </div>
 
@@ -223,8 +223,8 @@ const WalkingModal = ({ isOpen, setIsOpen, setIsOpenServiceModal, handleSuccess,
                                                 />
                                                 {errors.lastName && (
                                                     <span className="text-red-500">
-                                                            Last Name is required
-                                                        </span>
+                                                        Last Name is required
+                                                    </span>
                                                 )}
                                             </div>
 

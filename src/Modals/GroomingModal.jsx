@@ -190,8 +190,8 @@ const GroomingModal = ({
                                                 />
                                                 {errors.firstName && (
                                                     <span className="text-red-500">
-                                                            First Name is required
-                                                        </span>
+                                                        First Name is required
+                                                    </span>
                                                 )}
                                             </div>
 
@@ -214,8 +214,8 @@ const GroomingModal = ({
                                                 />
                                                 {errors.lastName && (
                                                     <span className="text-red-500">
-                                                            Last Name is required
-                                                        </span>
+                                                        Last Name is required
+                                                    </span>
                                                 )}
                                             </div>
 
@@ -276,6 +276,7 @@ const GroomingModal = ({
                                                     </span>
                                                 )}
                                             </div>
+
 
                                             {/* Professional Information */}
                                             <h3 className="text-lg font-medium mb-3 mt-6">

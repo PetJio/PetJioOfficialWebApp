@@ -33,60 +33,65 @@ const AboutUs = () => {
         [
             {
                 img: pratik_sen_img,
-                name: "Pratik Sen",
-                description: "A marketing and advertising specialist with 24+ years of experience",
-                linkedIn: "https://www.linkedin.com/in/pratiik-senn-abb5411b"
+                name: 'Pratik Sen',
+                description: 'A marketing and advertising specialist with 24+ years of experience',
+                linkedIn: 'https://www.linkedin.com/in/pratiik-senn-abb5411b',
             },
             {
                 img: satyajit_sen_img,
-                name: "Satyajit Sen",
-                description: "A strategic marketing leader, He expertises in e-commerce, search, social, and more...",
-                linkedIn: "https://www.linkedin.com/in/satyajit-sen-0525b75/"
+                name: 'Satyajit Sen',
+                description:
+                    'A strategic marketing leader, He expertises in e-commerce, search, social, and more...',
+                linkedIn: 'https://www.linkedin.com/in/satyajit-sen-0525b75/',
             },
             {
                 img: atanu,
-                name: "Atanu Dasgupta",
-                description: "A technology leader with 25+ years in product engineering, AI (including multi-agent systems), and R&D.",
-                linkedIn: "https://www.linkedin.com/in/atanu-dasgupta-6188682/"
-            }
+                name: 'Atanu Dasgupta',
+                description:
+                    'A technology leader with 25+ years in product engineering, AI (including multi-agent systems), and R&D.',
+                linkedIn: 'https://www.linkedin.com/in/atanu-dasgupta-6188682/',
+            },
         ],
         // Second row
         [
             {
                 img: mohammad_shadab_img,
-                name: "Mohammad Shadab",
-                description: "He specializes in software development, cloud computing, With years of experience",
-                linkedIn: "www.linkedin.com/in/pratiik-senn-abb5411b"
+                name: 'Mohammad Shadab',
+                description:
+                    'He specializes in software development, cloud computing, With years of experience',
+                linkedIn: 'www.linkedin.com/in/pratiik-senn-abb5411b',
             },
             {
                 img: dipankar_dey_img,
-                name: "Dipankar Dey",
-                description: "A devoted animal rescuer, has spent over 20 years working on animal rescue and welfare",
-                linkedIn: "https://www.linkedin.com/in/dipankar-dey-a4975029"
+                name: 'Dipankar Dey',
+                description:
+                    'A devoted animal rescuer, has spent over 20 years working on animal rescue and welfare',
+                linkedIn: 'https://www.linkedin.com/in/dipankar-dey-a4975029',
             },
             {
                 img: suvendu_das_img,
-                name: "Suvendu Das",
-                description: "An expert in web development, automation, and AI, with 16+ years of experience",
-                linkedIn: "https://www.linkedin.com/in/suvendu-das-/"
+                name: 'Suvendu Das',
+                description:
+                    'An expert in web development, automation, and AI, with 16+ years of experience',
+                linkedIn: 'https://www.linkedin.com/in/suvendu-das-/',
             },
-
         ],
         [
             {
                 img: apurbo_img,
-                name: "Apurba Ruidas",
-                description: "A versatile software developer, specializes in web, mobile, and desktop applications.",
-                linkedIn: "https://www.linkedin.com/in/apurba-ruidas/"
+                name: 'Apurba Ruidas',
+                description:
+                    'A versatile software developer, specializes in web, mobile, and desktop applications.',
+                linkedIn: 'https://www.linkedin.com/in/apurba-ruidas/',
             },
             {
                 img: ritu_img,
-                name: "Rituparna Paul",
-                description: "A dedicated Paravet, specializes in animal patient care, with years of experience at ADF for Abala",
-                linkedIn: "https://www.linkedin.com/in/rituparna-paul-40b482345/"
+                name: 'Rituparna Paul',
+                description:
+                    'A dedicated Paravet, specializes in animal patient care, with years of experience at ADF for Abala',
+                linkedIn: 'https://www.linkedin.com/in/rituparna-paul-40b482345/',
             },
-
-        ]
+        ],
     ];
 
     // Reusable team member card component
@@ -95,12 +100,8 @@ const AboutUs = () => {
             <div className="mb-3">
                 <img src={member.img} alt={member.name} className="w-full rounded-xl" />
             </div>
-            <p className="text-xl lg:text-2xl text-[#363636] font-semibold">
-                {member.name}
-            </p>
-            <p className="text-sm text-[#5C5C5C] mb-2">
-                {member.description}
-            </p>
+            <p className="text-xl lg:text-2xl text-[#363636] font-semibold">{member.name}</p>
+            <p className="text-sm text-[#5C5C5C] mb-2">{member.description}</p>
             <a
                 href={member.linkedIn}
                 target="_blank"
@@ -247,7 +248,10 @@ const AboutUs = () => {
                             className="lg:flex justify-center items-center gap-8 mb-8"
                         >
                             {row.map((member, memberIndex) => (
-                                <TeamMemberCard key={`member-${rowIndex}-${memberIndex}`} member={member} />
+                                <TeamMemberCard
+                                    key={`member-${rowIndex}-${memberIndex}`}
+                                    member={member}
+                                />
                             ))}
                         </div>
                     ))}
