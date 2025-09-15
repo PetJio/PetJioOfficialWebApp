@@ -5,7 +5,7 @@ import { LoginImg } from '../assets/images/images.jsx';
 import { IoArrowBackOutline } from '../assets/icons/index.jsx';
 import axios from 'axios';
 import LocationSelector from '../components/LocationSelector/LocationSelector.jsx';
-import { toast } from 'react-toastify';
+import { showRegistrationSuccessToast, showErrorToast } from '../utils/toast.js';
 
 const VeterinaryModal = ({
     isOpen,
@@ -133,9 +133,14 @@ const VeterinaryModal = ({
             // Clear location data
             localStorage.removeItem('vetLocation');
             setIsOpen(false);
+            
+            // Show custom success toast
+            showRegistrationSuccessToast('Veterinary service provider');
+            
+            // Also call handleSuccess for any additional logic
             handleSuccess && handleSuccess(`Veterinary service provider registered successfully!`);
         } catch (error) {
-            toast.error(error.response?.data?.message || 'Something went wrong. Please try again.');
+            showErrorToast(error.response?.data?.message || 'Something went wrong. Please try again.');
         } finally {
             setIsLoader && setIsLoader(false);
         }

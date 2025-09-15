@@ -1,0 +1,304 @@
+/* Enhanced Services Section Styles */
+
+/* Enhanced service cards */
+.enhanced-service-card {
+  background: white;
+  border-radius: 1rem;
+  padding: 2rem 1.5rem;
+  border: 1px solid transparent;
+  text-align: center;
+  transition: all 0.5s ease;
+  transform: translateY(0);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.enhanced-service-card:hover {
+  transform: scale(1.05) translateY(-8px);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+  border-color: #FD912F;
+}
+
+/* Card background gradient on hover */
+.enhanced-service-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(253, 145, 47, 0.05) 0%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: 1;
+}
+
+.enhanced-service-card:hover::before {
+  opacity: 1;
+}
+
+/* Enhanced icon container */
+.enhanced-service-icon {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 1.5rem;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.5s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 10;
+  background: linear-gradient(135deg, #FFF1E4 0%, rgba(253, 145, 47, 0.1) 100%);
+}
+
+.enhanced-service-card:hover .enhanced-service-icon {
+  transform: rotate(6deg) scale(1.1);
+}
+
+.enhanced-service-icon img {
+  transition: transform 0.3s ease;
+}
+
+.enhanced-service-card:hover .enhanced-service-icon img {
+  transform: scale(1.1);
+}
+
+/* Enhanced service title */
+.enhanced-service-title {
+  font-size: 1.25rem;
+  color: #1C1C1C;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  transition: color 0.3s ease;
+  position: relative;
+  z-index: 10;
+}
+
+.enhanced-service-card:hover .enhanced-service-title {
+  color: #FD912F;
+}
+
+/* Enhanced service description */
+.enhanced-service-description {
+  color: #5C5C5C;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  font-weight: 400;
+  margin-bottom: 1.5rem;
+  transition: color 0.3s ease;
+  position: relative;
+  z-index: 10;
+}
+
+.enhanced-service-card:hover .enhanced-service-description {
+  color: #4A4A4A;
+}
+
+/* Enhanced service button */
+.enhanced-service-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #FD912F;
+  font-weight: 600;
+  font-size: 0.875rem;
+  background: transparent;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  border: 2px solid #FD912F;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  position: relative;
+  z-index: 10;
+}
+
+.enhanced-service-button:hover {
+  color: white;
+  background: #FD912F;
+  transform: scale(1.05);
+}
+
+.enhanced-service-button .arrow-icon {
+  transition: transform 0.3s ease;
+}
+
+.enhanced-service-button:hover .arrow-icon {
+  transform: translateX(4px);
+}
+
+/* Color variations for different services */
+.enhanced-service-card.veterinary:hover {
+  border-color: #FD912F;
+  box-shadow: 0 25px 50px rgba(253, 145, 47, 0.3);
+}
+
+.enhanced-service-card.training:hover {
+  border-color: #DF09A7;
+  box-shadow: 0 25px 50px rgba(223, 9, 167, 0.2);
+}
+
+.enhanced-service-card.grooming:hover {
+  border-color: #58B9D0;
+  box-shadow: 0 25px 50px rgba(88, 185, 208, 0.3);
+}
+
+.enhanced-service-card.walking:hover {
+  border-color: #3F892E;
+  box-shadow: 0 25px 50px rgba(63, 137, 46, 0.3);
+}
+
+.enhanced-service-card.sitting:hover {
+  border-color: #F8B930;
+  box-shadow: 0 25px 50px rgba(248, 185, 48, 0.3);
+}
+
+/* Enhanced section header */
+.enhanced-services-header {
+  text-align: center;
+  margin-bottom: 4rem;
+  position: relative;
+  z-index: 10;
+}
+
+.enhanced-services-subtitle {
+  display: inline-block;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, #FD912F 0%, #58B9D0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 600;
+  font-size: 1.125rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.enhanced-services-title {
+  color: #003041;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: clamp(2rem, 5vw, 4rem);
+}
+
+.enhanced-services-title .gradient-text {
+  background: linear-gradient(135deg, #FD912F 0%, #58B9D0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.enhanced-services-divider {
+  width: 6rem;
+  height: 0.25rem;
+  margin: 0 auto 1.5rem;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #FD912F 0%, #58B9D0 100%);
+}
+
+.enhanced-services-description {
+  color: #6B7280;
+  font-size: 1.125rem;
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+/* Background enhancement */
+.enhanced-services-background {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.enhanced-services-background::before {
+  content: '';
+  position: absolute;
+  top: 5rem;
+  left: 2.5rem;
+  width: 10rem;
+  height: 10rem;
+  background: linear-gradient(135deg, rgba(253, 145, 47, 0.1) 0%, rgba(88, 185, 208, 0.1) 100%);
+  border-radius: 50%;
+  filter: blur(3rem);
+}
+
+.enhanced-services-background::after {
+  content: '';
+  position: absolute;
+  bottom: 5rem;
+  right: 2.5rem;
+  width: 8rem;
+  height: 8rem;
+  background: linear-gradient(135deg, rgba(223, 9, 167, 0.1) 0%, rgba(63, 137, 46, 0.1) 100%);
+  border-radius: 50%;
+  filter: blur(3rem);
+}
+
+/* Grid enhancements */
+.enhanced-services-grid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 1.5rem;
+  position: relative;
+  z-index: 10;
+}
+
+@media (min-width: 1024px) {
+  .enhanced-services-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Animation improvements */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.enhanced-service-card:nth-child(odd) {
+  animation: float 6s ease-in-out infinite;
+}
+
+.enhanced-service-card:nth-child(even) {
+  animation: float 6s ease-in-out infinite 3s;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .enhanced-services-grid {
+    grid-template-columns: repeat(1, 1fr);
+    gap: 1rem;
+  }
+  
+  .enhanced-service-card {
+    padding: 1.5rem 1rem;
+  }
+  
+  .enhanced-service-icon {
+    width: 100px;
+    height: 100px;
+    margin-bottom: 1rem;
+  }
+  
+  .enhanced-service-title {
+    font-size: 1.125rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .enhanced-service-description {
+    font-size: 0.75rem;
+    margin-bottom: 1rem;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .enhanced-services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

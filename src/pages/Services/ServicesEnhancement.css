@@ -1,0 +1,254 @@
+/* Simple Service Enhancement - Overrides existing styling */
+
+/* Add background effects to the services section */
+.secvice_section {
+  position: relative;
+  overflow: hidden;
+}
+
+.secvice_section::before {
+  content: '';
+  position: absolute;
+  top: 5rem;
+  left: 2.5rem;
+  width: 10rem;
+  height: 10rem;
+  background: linear-gradient(135deg, rgba(253, 145, 47, 0.1) 0%, rgba(88, 185, 208, 0.1) 100%);
+  border-radius: 50%;
+  filter: blur(3rem);
+  z-index: 0;
+}
+
+.secvice_section::after {
+  content: '';
+  position: absolute;
+  bottom: 5rem;
+  right: 2.5rem;
+  width: 8rem;
+  height: 8rem;
+  background: linear-gradient(135deg, rgba(223, 9, 167, 0.1) 0%, rgba(63, 137, 46, 0.1) 100%);
+  border-radius: 50%;
+  filter: blur(3rem);
+  z-index: 0;
+}
+
+/* Enhance the title */
+.section_title_area h2 {
+  font-size: clamp(2rem, 5vw, 4rem) !important;
+  font-weight: 700 !important;
+  background: linear-gradient(135deg, #003041 0%, #003041 60%, #FD912F 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 2rem !important;
+  position: relative;
+}
+
+/* Add gradient line after title */
+.section_title_area h2::after {
+  content: '';
+  display: block;
+  width: 6rem;
+  height: 0.25rem;
+  background: linear-gradient(135deg, #FD912F 0%, #58B9D0 100%);
+  border-radius: 9999px;
+  margin: 1rem auto 0;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -1.5rem;
+}
+
+/* Add subtitle above title */
+.section_title_area::before {
+  /* content: 'Our Premium Services'; */
+  display: block;
+  text-align: center;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, #FD912F 0%, #58B9D0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 600;
+  font-size: 1.125rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Enhanced service cards */
+.service_list_area .bg-white {
+  transition: all 0.5s ease !important;
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5rem !important;
+  padding: 2rem 1.5rem !important;
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  min-height: 500px !important;
+}
+
+.service_list_area .bg-white:hover {
+  transform: scale(1.05) translateY(-8px) !important;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Ensure consistent card heights in grid rows */
+.service_list_area .grid {
+  display: grid !important;
+  align-items: stretch !important;
+}
+
+.service_list_area .px-5.py-8.flex {
+  display: flex !important;
+  height: 100% !important;
+}
+
+/* Service icons enhancement */
+.service_list_area .bg-white div[class*="w-[105px]"] {
+  width: 120px !important;
+  height: 120px !important;
+  transition: transform 0.5s ease !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) !important;
+}
+
+.service_list_area .bg-white:hover div[class*="w-[105px]"] {
+  transform: rotate(6deg) scale(1.1) !important;
+}
+
+.service_list_area .bg-white div[class*="w-[105px]"] img {
+  transition: transform 0.3s ease;
+}
+
+.service_list_area .bg-white:hover div[class*="w-[105px]"] img {
+  transform: scale(1.1);
+}
+
+/* Service titles enhancement */
+.service_list_area .bg-white h3 {
+  font-size: 1.25rem !important;
+  font-weight: 700 !important;
+  margin-bottom: 0.75rem !important;
+  transition: color 0.3s ease !important;
+}
+
+/* Service descriptions enhancement */
+.service_list_area .bg-white p {
+  font-size: 0.875rem !important;
+  line-height: 1.5 !important;
+  margin-bottom: 1.5rem !important;
+  transition: color 0.3s ease !important;
+}
+
+/* Service buttons enhancement - ensure visibility and proper hover effects */
+.service_list_area .bg-white a {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.75rem !important;
+  font-weight: 700 !important;
+  font-size: 1rem !important;
+  width: 100% !important;
+  padding: 1rem 1.5rem !important;
+  border-radius: 0.75rem !important;
+  transition: all 0.3s ease !important;
+  text-decoration: none !important;
+  border: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  position: relative !important;
+  z-index: 10 !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+/* Ensure buttons are positioned at consistent distance from bottom */
+.service_list_area .bg-white .mt-auto {
+  margin-top: auto !important;
+  padding-top: 1.5rem !important;
+  flex-shrink: 0 !important;
+  position: relative !important;
+  z-index: 15 !important;
+}
+
+.service_list_area .bg-white:hover a {
+  transform: scale(1.05) !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2) !important;
+}
+
+.service_list_area .bg-white a svg {
+  transition: transform 0.3s ease !important;
+  opacity: 1 !important;
+}
+
+.service_list_area .bg-white a:hover svg {
+  transform: translateX(4px) !important;
+}
+
+/* Enhanced grid layout */
+.service_list_area .grid {
+  gap: 2rem !important;
+  padding: 1rem !important;
+}
+
+/* Ensure consistent card spacing and alignment */
+.service_list_area .px-5.py-8 {
+  padding: 1rem !important;
+}
+
+.service_list_area .px-5.py-8.flex {
+  height: 100% !important;
+}
+
+/* Floating animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .service_list_area .grid {
+    grid-template-columns: repeat(1, 1fr) !important;
+    gap: 1.5rem !important;
+    padding: 0.5rem !important;
+  }
+
+  .service_list_area .bg-white {
+    padding: 1.5rem 1rem !important;
+    margin: 0 !important;
+  }
+
+  .service_list_area .bg-white div[class*="w-[105px]"],
+  .service_list_area .bg-white div[class*="w-[120px]"] {
+    width: 100px !important;
+    height: 100px !important;
+    margin-bottom: 1rem !important;
+  }
+
+  .service_list_area .px-5.py-8 {
+    padding: 0.5rem !important;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1023px) {
+  .service_list_area .grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 1.5rem !important;
+  }
+
+  .service_list_area .bg-white {
+    padding: 1.75rem 1.25rem !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .service_list_area .grid {
+    gap: 2rem !important;
+  }
+
+  .service_list_area .bg-white {
+    padding: 2rem 1.5rem !important;
+  }
+}

@@ -5,7 +5,7 @@ import { LoginImg } from '../assets/images/images.jsx';
 import { IoArrowBackOutline } from '../assets/icons/index.jsx';
 import axios from 'axios';
 import LocationSelector from '../components/LocationSelector/LocationSelector.jsx';
-import { toast } from 'react-toastify';
+import { showRegistrationSuccessToast, showErrorToast } from '../utils/toast.js';
 
 const NGOModal = ({ isOpen, setIsOpen, setIsOpenServiceModal, handleSuccess, setIsLoader }) => {
     const [error, setError] = useState([]);
@@ -126,12 +126,15 @@ const NGOModal = ({ isOpen, setIsOpen, setIsOpenServiceModal, handleSuccess, set
             const data2 = JSON.parse(response.data.role);
             const uid = data2.uid;
 
+            // Show custom success toast
+            showRegistrationSuccessToast('NGO', uid);
+
             if (handleSuccess) {
                 handleSuccess(`NGO registered successfully! Your Organization ID is ${uid}.`);
             }
             setIsOpen(false);
         } catch (error) {
-            toast.error(error.response?.data?.message || 'Something went wrong. Please try again.');
+            showErrorToast(error.response?.data?.message || 'Something went wrong. Please try again.');
         } finally {
             if (setIsLoader) setIsLoader(false);
         }

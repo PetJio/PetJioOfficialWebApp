@@ -5,7 +5,7 @@ import { LoginImg } from '../assets/images/images.jsx';
 import { IoArrowBackOutline } from '../assets/icons/index.jsx';
 import axios from 'axios';
 import LocationSelector from '../components/LocationSelector/LocationSelector.jsx';
-import { toast } from 'react-toastify';
+import { showRegistrationSuccessToast, showErrorToast } from '../utils/toast.js';
 
 const TransportModal = ({
     isOpen,
@@ -100,6 +100,9 @@ const TransportModal = ({
             const data2 = JSON.parse(response.data.role);
             const uid = data2.uid;
 
+            // Show custom success toast
+            showRegistrationSuccessToast('Transport service provider', uid);
+
             if (handleSuccess) {
                 handleSuccess(
                     `Transport service provider registered successfully! Your User ID is ${uid}.`
@@ -107,7 +110,7 @@ const TransportModal = ({
             }
             setIsOpen(false);
         } catch (error) {
-            toast.error(error.response?.data?.message || 'Something went wrong. Please try again.');
+            showErrorToast(error.response?.data?.message || 'Something went wrong. Please try again.');
         } finally {
             if (setIsLoader) setIsLoader(false);
         }

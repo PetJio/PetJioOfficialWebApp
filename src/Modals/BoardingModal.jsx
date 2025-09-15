@@ -5,7 +5,7 @@ import { LoginImg } from '../assets/images/images.jsx';
 import { IoArrowBackOutline } from '../assets/icons/index.jsx';
 import axios from 'axios';
 import LocationSelector from '../components/LocationSelector/LocationSelector.jsx';
-import { toast } from 'react-toastify';
+import { showRegistrationSuccessToast, showErrorToast } from '../utils/toast.js';
 
 const BoardingModal = ({
     isOpen,
@@ -152,6 +152,9 @@ const BoardingModal = ({
             // Reset form
             reset && reset();
 
+            // Show custom success toast
+            showRegistrationSuccessToast('Boarding service provider', uid);
+
             if (handleSuccess) {
                 handleSuccess(
                     `Boarding service provider registered successfully! Your User ID is ${uid}.`
@@ -159,7 +162,7 @@ const BoardingModal = ({
             }
             setIsOpen(false);
         } catch (error) {
-            toast.error(error.response?.data?.message || 'Something went wrong. Please try again.');
+            showErrorToast(error.response?.data?.message || 'Something went wrong. Please try again.');
         } finally {
             if (setIsLoader) setIsLoader(false);
         }

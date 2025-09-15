@@ -17,7 +17,6 @@ import { useDispatch, useSelector } from 'react-redux';
 import Select from 'react-select';
 import { toast, ToastContainer } from 'react-toastify';
 import { MdDelete, MdEdit } from 'react-icons/md';
-import { photorealisticImage } from '../../assets/images/images';
 // import { viewProfile } from "../../reducers/ProfileSlice";
 import { updateProfile } from '../../reducers/AuthSlice';
 import { getProfile } from '../../reducers/AuthSlice';

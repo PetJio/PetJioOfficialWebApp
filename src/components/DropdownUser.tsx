@@ -10,8 +10,6 @@ import UserOne from '../assets/imagesource/user/user-01.png';
 import { useDispatch, useSelector } from 'react-redux';
 import { logo, userFace } from '../assets/images/images';
 import { logout } from '../reducers/AuthSlice';
-import PlanModals from '../Modals/PlanModals';
-import { getWallet } from '../reducers/PlanSlice';
 // import PaymentModal from '../Modals/PaymentModal';
 
 const DropdownUser = () => {
@@ -62,18 +60,8 @@ const DropdownUser = () => {
     //   dispatch(viewProfile())
     // }, [dispatch]);
     const { profileData } = useSelector((state) => state?.auth);
-    const [openPlanModal, setOpenPlanModal] = useState(false);
-    const [openPaymentModal, setOpenPaymentModal] = useState(false);
-    const [cSecrateKey, setCsecrateKey] = useState();
 
     console.log('Profile Data', profileData);
-
-    useEffect(() => {
-        if (cSecrateKey) {
-            setOpenPlanModal(false);
-            setOpenPaymentModal(true);
-        }
-    }, [cSecrateKey]);
 
     return (
         <>
@@ -160,18 +148,6 @@ const DropdownUser = () => {
                 </div>
                 {/* <!-- Dropdown End --> */}
             </div>
-            {openPlanModal && (
-                <PlanModals
-                    openPlanModal={openPlanModal}
-                    setOpenPlanModal={setOpenPlanModal}
-                    setCsecrateKey={setCsecrateKey}
-                />
-            )}
-            {/* {
-      openPaymentModal&&(
-        <PaymentModal openPaymentModal={openPaymentModal} setOpenPaymentModal={setOpenPaymentModal} cSecrateKey={cSecrateKey} />
-      )
-    } */}
         </>
     );
 };

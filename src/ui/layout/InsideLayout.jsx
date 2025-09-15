@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Suspense } from 'react';
 import { Outlet, useNavigate } from 'react-router-dom';
-import Header from '../layout/header';
-import Sidebar from '../layout/Sidebar';
+// Header removed - only using HeaderIner for inside pages
 import HeaderIner from '../layout/HeaderIner';
 import Footer from './footer';
 import { getProfile } from '../../reducers/AuthSlice';

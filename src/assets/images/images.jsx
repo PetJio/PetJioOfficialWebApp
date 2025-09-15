@@ -16,55 +16,7 @@ import rCurve from '../imagesource/R_curve.png';
 
 import userFace from '../imagesource/user/user-01.png';
 
-import videoFrame from '../imagesource/video_frame.png';
-import useCaes01 from '../imagesource/use_caes_01.png';
-import useCaes_02 from '../imagesource/use_caes_02.png';
-
-import story01 from '../imagesource/story01.png';
-import story02 from '../imagesource/story02.png';
-import story03 from '../imagesource/story03.png';
-import story04 from '../imagesource/story04.png';
-
-import crownIcon from '../imagesource/crown_icon.png';
-
-import mickIcon from '../imagesource/mick_icon.png';
-import pdfIcon from '../imagesource/pdf_icon.png';
-
-import projects01 from '../imagesource/projects01.png';
-import projects02 from '../imagesource/projects02.png';
-import projects03 from '../imagesource/projects03.png';
-
-import convertAudioIcon from '../imagesource/convert_audio_icon.png';
-import convertVideoIcon from '../imagesource/convert_video_icon.png';
-
-import voiceRecoder from '../imagesource/voice_recoder.png';
-
-import downloadPdfIcon from '../imagesource/download_pdf_icon.png';
-
-import videoFrameNew from '../imagesource/video_frame_new.png';
-
-import loaderIcon from '../imagesource/loader_icon.png';
-
-import audioFrame from '../imagesource/audio_frame.png';
-
-import banner01 from '../imagesource/banner_01.png';
-import AudioIcon from '../imagesource/Audio_Icon.png';
-
-import photorealisticImage from '../imagesource/photorealistic_image.png';
-import blackWhiteImage from '../imagesource/black_white_image.png';
-import comicBookImage from '../imagesource/comic_book_image.png';
-import watercolorImage from '../imagesource/watercolor_image.png';
-import soundBar from '../imagesource/sound_bar.png';
-
-import testyFace from '../imagesource/testy_face.png';
-import testyFace2 from '../imagesource/user-02.png';
-import testyFace3 from '../imagesource/user-03.png';
-
-import screenshotFromAnAnimeImg from '../imagesource/screenshot_from_an_anime_img.png';
-import digitalPaintingImg from '../imagesource/digital_painting_img.png';
-
-import fullWidthVideo from '../imagesource/full_width_video.png';
-import flipBookVideo from '../imagesource/flip_book_video.png';
+// Unused imports removed - only keeping actively used images
 
 import veterinaryIcon from '../imagesource/veterinary_icon.png';
 import groomingIcon from '../imagesource/grooming_icon.png';
@@ -84,7 +36,7 @@ import awardsIcon from '../imagesource/awards_icon.png';
 import petGroomersIcon from '../imagesource/pet_groomers_icon.png';
 import happyClientIcon from '../imagesource/happy_client_icon.png';
 import ProfessionalVetsIcon from '../imagesource/Professional_Vets_icon.png';
-import ratingIcon from '../imagesource/rating-icon.png';
+// import ratingIcon from '../imagesource/rating-icon.png'; // Removed duplicate
 import groupIcon from '../imagesource/group_icon.png';
 import servicesDog from '../imagesource/services_dog.png';
 import servicesCat from '../imagesource/services_cat.png';
@@ -121,7 +73,7 @@ import IoPawSharp_iner_banner01 from '../imagesource/IoPawSharp_iner_banner01.pn
 import IoPawSharp_inner_banner02 from '../imagesource/IoPawSharp_inner_banner02.png';
 import IoPawSharp_vission01 from '../imagesource/IoPawSharp_vission01.png';
 import IoPawSharp_vission02 from '../imagesource/IoPawSharp_vission02.png';
-import pratik_sen_img from '../imagesource/pratik_sen_img.png';
+import pratik_sen_img from '../imagesource/pratik_sen_img.jpg';
 import satyajit_sen_img from '../imagesource/satyajit_sen_img.png';
 import mohammad_shadab_img from '../imagesource/mohammad_shadab_img.png';
 import dipankar_dey_img from '../imagesource/dipankar_dey_img.png';
@@ -199,6 +151,7 @@ import news3 from '../imagesource/news3.webp';
 import news4 from '../imagesource/news4.webp';
 import userApp from '../imagesource/services/userapp.png';
 import vendorApp from '../imagesource/services/vendorapp.png';
+import madhurima from '../imagesource/Madhurita.png';
 
 export {
     Ways_Your_Dog_Says_img,
@@ -293,7 +246,7 @@ export {
     servicesDog,
     servicesCat,
     groupIcon,
-    ratingIcon,
+    rating_icon,
     awardsIcon,
     petGroomersIcon,
     happyClientIcon,
@@ -311,40 +264,6 @@ export {
     groomingIcon,
     walkingIcon,
     trainingIcon,
-    testyFace2,
-    testyFace3,
-    fullWidthVideo,
-    flipBookVideo,
-    screenshotFromAnAnimeImg,
-    digitalPaintingImg,
-    testyFace,
-    soundBar,
-    photorealisticImage,
-    blackWhiteImage,
-    comicBookImage,
-    watercolorImage,
-    AudioIcon,
-    banner01,
-    audioFrame,
-    loaderIcon,
-    videoFrameNew,
-    downloadPdfIcon,
-    voiceRecoder,
-    convertAudioIcon,
-    convertVideoIcon,
-    projects01,
-    projects02,
-    projects03,
-    mickIcon,
-    pdfIcon,
-    crownIcon,
-    story01,
-    story02,
-    story03,
-    story04,
-    useCaes_02,
-    useCaes01,
-    videoFrame,
     userFace,
     gCurve,
     oCurve,
@@ -355,7 +274,6 @@ export {
     bannerImg,
     whyChooseImg,
     promo_bg,
-    rating_icon,
     testi_face,
     post_img,
     post_img2,
@@ -382,4 +300,5 @@ export {
     news4,
     vendorApp,
     userApp,
+    madhurima
 };
