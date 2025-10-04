@@ -63,7 +63,7 @@ const Header = () => {
     setMenuOpen((prev) => !prev);
   };
   const handleMenuItemClick = (menuItem) => {
-    if (menuItem === "item5") {
+    if (menuItem === "item6") {
       // For Categories, open the submenu instead of closing the main menu
       // setSubmenuOpen(true);
       setSubmenuOpen((prev) => !prev);
@@ -239,6 +239,18 @@ const Header = () => {
                           to="/gallery"
                         >
                           Gallery
+                        </NavLink>
+                        </li>
+
+                        <li>
+                        <NavLink
+                          className={
+                            activeMenuItem === "item5" ? "active" : "text-black"
+                          }
+                          onClick={() => handleMenuItemClick("item5")}
+                          to="/contact-us"
+                        >
+                          Contact Us
                         </NavLink>
                       </li>
                     </Navbar.Collapse>
@@ -547,6 +559,54 @@ const Header = () => {
                   </div>
                   <div className="w-8/12 mx-auto lg:w-7/12 flex justify-end">
                     <img src={gallery_banner_pic} alt="gallery_banner_pic" />
+                  </div>
+                </div>
+              </div>
+            </div>
+             </>
+        ) : location.pathname === "/contact-us" ? (
+          <>
+            <div className="banner_content px-5 lg:px-0">
+              <div className="max-w-6xl mx-auto relative">
+                <div className="lg:flex">
+                  <div
+                    data-aos="fade-right"
+                    data-aos-duration="2000"
+                    className="w-full lg:w-5/12 lg:py-28 relative z-20"
+                  >
+                    <div className="banner_content_top_shape01_box_inner z-0">
+                      <img
+                        src={banner_content_top_shape01}
+                        alt="banner_content_top_shape01"
+                      />
+                    </div>
+                    <div className="relative">
+                      <div className="IoPawSharp_iner_banner01">
+                        <img
+                          src={IoPawSharp_iner_banner01}
+                          alt="IoPawSharp_iner_banner01"
+                          className=""
+                        />
+                      </div>
+                      <div className="IoPawSharp_inner_banner02">
+                        <img
+                          src={IoPawSharp_inner_banner02}
+                          alt="IoPawSharp_inner_banner02"
+                        />
+                      </div>
+                      <h2 className="text-[25px] leading-[30px] lg:text-[68px] lg:leading-[68px] font-bold font-DM-Serif-Display text-[#003041] pb-2 lg:pb-6 relative z-10">
+                        Contact Us
+                      </h2>
+                    </div>
+                    <p className="text-sm lg:text-base text-[#767676] font-normal pb-0 lg:pb-8">
+                      Welcome to <strong>Petjio!</strong>, the ideal pet care
+                      world that combines love, technology, and convenience. We
+                      are more than just another pet service; we are a
+                      comprehensive, one-stop shop for all your pet's needs.
+                    </p>
+                  </div>
+                  <div className="w-8/12 mx-auto lg:w-7/12 flex justify-end">
+                    <img src={about_banner_img} alt="about_banner_img" />
                   </div>
                 </div>
               </div>

@@ -14,6 +14,7 @@ import AccountSettings from '../pages/AccountSettings/AccountSettings.jsx';
 import AboutUs from '../pages/AboutUs/AboutUs.jsx';
 import Services from '../pages/Services/Services.jsx';
 import Gallery from '../pages/Gallery/Gallery.jsx';
+import ContactUs from '../pages/ContactUs/ContactUs.jsx';
 
 
 
@@ -38,6 +39,13 @@ const allRoutes = [
     element: <OutsideLayout />,
     children: [{ index: true, element: <Gallery /> }],
   },
+
+  {
+    path: '/contact-us',
+    element: <OutsideLayout />,
+    children: [{ index: true, element: <ContactUs /> }],
+  },
+
   {
     path: '/faq',
     element: <OutsideLayout />,
