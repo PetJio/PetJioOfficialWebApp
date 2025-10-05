@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { NavLink } from 'react-router-dom';
 import { GiHamburgerMenu } from '../../assets/icons';
 import { IoClose } from 'react-icons/io5';
@@ -7,6 +7,7 @@ import PropTypes from 'prop-types';
 const MainMenu = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isAnimating, setIsAnimating] = useState(false);
+    const menuRef = useRef(null);
 
     const toggleMenu = () => {
         if (isMenuOpen) {
@@ -41,6 +42,23 @@ const MainMenu = () => {
 
         return () => {
             document.body.style.overflow = 'unset';
+        };
+    }, [isMenuOpen]);
+
+    // Handle click outside to close menu
+    useEffect(() => {
+        const handleClickOutside = (event) => {
+            if (isMenuOpen && menuRef.current && !menuRef.current.contains(event.target)) {
+                closeMenu();
+            }
+        };
+
+        if (isMenuOpen) {
+            document.addEventListener('mousedown', handleClickOutside);
+        }
+
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside);
         };
     }, [isMenuOpen]);
 
@@ -96,6 +114,18 @@ const MainMenu = () => {
                 >
                     Gallery
                 </NavLink>
+                <NavLink
+                    className={({ isActive }) =>
+                        `relative block px-4 py-2 rounded-full font-medium transition-all duration-300 hover:text-[#58B9D0] ${
+                            isActive
+                                ? 'text-[#58B9D0] bg-[#58B9D0]/10'
+                                : 'text-[#003041] hover:bg-[#58B9D0]/5'
+                        }`
+                    }
+                    to="/contact-us"
+                >
+                    Contact Us
+                </NavLink>
             </div>
 
             {/* Mobile Menu Button */}
@@ -122,6 +152,7 @@ const MainMenu = () => {
 
                     {/* Mobile Menu Content */}
                     <div
+                        ref={menuRef}
                         className="fixed top-0 right-0 h-full w-80 bg-white shadow-2xl z-[9999] md:hidden transform translate-x-0"
                         style={{ minWidth: '320px', maxWidth: '85vw' }}
                     >
@@ -220,6 +251,25 @@ const MainMenu = () => {
                                         <div className="w-4 h-4 rounded-full bg-[#3F892E]"></div>
                                     </div>
                                     Gallery
+                                </NavLink>
+
+                                <NavLink
+                                    className={({ isActive }) =>
+                                        `group flex items-center gap-4 px-6 py-5 rounded-xl font-semibold text-xl transition-all duration-300 ${
+                                            isActive
+                                                ? 'text-white bg-gradient-to-r from-[#58B9D0] to-[#ff59d8] shadow-lg'
+                                                : 'text-[#003041] hover:bg-[#58B9D0]/10 hover:text-[#58B9D0]'
+                                        }`
+                                    }
+                                    to="/contact-us"
+                                    onClick={() => {
+                                        closeMenu();
+                                    }}
+                                >
+                                    <div className="w-10 h-10 rounded-xl bg-[#58B9D0]/20 flex items-center justify-center">
+                                        <div className="w-4 h-4 rounded-full bg-[#58B9D0]"></div>
+                                    </div>
+                                    Contact Us
                                 </NavLink>
                             </div>
 

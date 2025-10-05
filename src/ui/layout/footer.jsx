@@ -262,6 +262,7 @@ const Footer = () => {
                                     { to: "/about-us", label: "About Us" },
                                     { to: "/services", label: "Services" },
                                     { to: "/gallery", label: "Gallery" },
+                                    { to: "/contact-us", label: "Contact Us" },
                                     { to: "/faq", label: "FAQs" },
                                     { to: "/privacy-policy", label: "Privacy Policy" }
                                 ].map((link, index) => (

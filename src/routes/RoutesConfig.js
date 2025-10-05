@@ -29,6 +29,7 @@ import Register from '../pages/Register/Register.jsx';
 import Dogs from '../pages/Blogs/Dogs.jsx';
 import Cats from '../pages/Blogs/Cats.jsx';
 import Birds from '../pages/Blogs/Birds.jsx';
+import ContactUs from '../pages/ContactUs/ContactUs.jsx';
 
 const allRoutes = [
     {
@@ -130,6 +131,11 @@ const allRoutes = [
         path: '/birds',
         element: <OutsideLayout />,
         children: [{ index: true, element: <Birds /> }],
+    },
+    {
+        path: '/contact-us',
+        element: <OutsideLayout />,
+        children: [{ index: true, element: <ContactUs /> }],
     },
     {
         path: '/forgot-password',
