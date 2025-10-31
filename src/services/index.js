@@ -167,6 +167,42 @@ export const uploadService = {
     }
 };
 
+// Analytics Services
+export const analyticsService = {
+    // Get visitor count from Google Analytics
+    getGAVisitorCount: async () => {
+        try {
+            const response = await apiClient.get('/analytics/ga-visitor-count');
+            return response.data;
+        } catch (error) {
+            console.error('Error fetching GA visitor count:', error);
+            throw error;
+        }
+    },
+
+    // Track visitor event (sends to Google Analytics)
+    trackVisitor: async (visitorData) => {
+        try {
+            const response = await apiClient.post('/analytics/track-visitor', visitorData);
+            return response.data;
+        } catch (error) {
+            console.error('Error tracking visitor:', error);
+            throw error;
+        }
+    },
+
+    // Get analytics data from Google Analytics (for dashboard)
+    getAnalyticsData: async (dateRange) => {
+        try {
+            const response = await apiClient.get('/analytics/data', { params: dateRange });
+            return response.data;
+        } catch (error) {
+            console.error('Error fetching analytics data:', error);
+            throw error;
+        }
+    }
+};
+
 // Generic API helper
 export const apiHelper = {
     get: (url, params = {}) => apiClient.get(url, { params }),

@@ -411,7 +411,7 @@ const ContactUs = () => {
                     </div>
                     <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-white" data-aos="zoom-in">
                         <iframe
-                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3684.0966751234567!2d88.42941431495815!3d22.576671985181234!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a0275b020000001%3A0x1234567890abcdef!2sSector%20V%2C%20Bidhannagar%2C%20Kolkata%2C%20West%20Bengal%20700091!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin"
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3684.197!2d88.4365968!3d22.5726349!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a0275a93d245447%3A0xdc70bb0953ee7b92!2sARCH%20SQUARE%20X2!5e0!3m2!1sen!2sin!4v1698765432100!5m2!1sen!2sin"
                             width="100%"
                             height="500"
                             style={{ border: 0 }}
@@ -419,6 +419,7 @@ const ContactUs = () => {
                             loading="lazy"
                             referrerPolicy="no-referrer-when-downgrade"
                             className="w-full"
+                            title="PetJio Office Location - 307 Arch Square X2, EP Block, Sector V, Salt Lake"
                         ></iframe>
                     </div>
                 </div>

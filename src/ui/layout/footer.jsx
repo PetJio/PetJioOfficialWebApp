@@ -44,51 +44,81 @@ const Footer = () => {
         });
 
         // Initialize visitor count and Google Analytics
-        const count = VisitorCounter.initializeCount();
-        setVisitorCount(count);
+        const initializeVisitorTracking = async () => {
+            try {
+                // Initialize Google Analytics first
+                initializeGA();
 
-        // Initialize Google Analytics
-        initializeGA();
+                // Initialize visitor count (fetch from server and increment if needed)
+                const count = await VisitorCounter.initializeCount();
+                setVisitorCount(count);
 
-        // Track page view after a short delay
-        const timer = setTimeout(() => {
-            trackPageView('/footer', 'PetJio Footer - Contact & Newsletter');
-        }, 1000);
+                // Track page view after initialization
+                setTimeout(() => {
+                    trackPageView('/footer', 'PetJio Footer - Contact & Newsletter');
+                }, 1000);
+
+                // Expose debug functions to window for testing
+                if (typeof window !== 'undefined') {
+                    window.PetjioVisitorDebug = {
+                        // Get current count from Google Analytics
+                        getCurrentCount: async () => {
+                            const count = await VisitorCounter.getCurrentCount();
+                            console.log('Current GA count:', count);
+                            return count;
+                        },
+                        // Get detailed debug information
+                        getDebugInfo: async () => {
+                            const info = await VisitorCounter.getDebugInfo();
+                            console.table(info);
+                            return info;
+                        },
+                        // Reset localStorage tracking data
+                        resetData: () => {
+                            VisitorCounter.resetVisitorData();
+                            console.log('✅ Reset complete. Close and reopen browser to be counted again.');
+                        },
+                        // Refresh the displayed count from GA
+                        refreshCount: async () => {
+                            console.log('🔄 Refreshing count from Google Analytics...');
+                            const newCount = await VisitorCounter.refreshCount();
+                            setVisitorCount(newCount);
+                            console.log('✅ Count refreshed:', newCount);
+                            return newCount;
+                        }
+                    };
+                    console.log('🛠️ PetJio Visitor Debug tools available:');
+                    console.log('  • window.PetjioVisitorDebug.getCurrentCount() - Get current GA count');
+                    console.log('  • window.PetjioVisitorDebug.getDebugInfo() - Show debug information');
+                    console.log('  • window.PetjioVisitorDebug.resetData() - Reset tracking data');
+                    console.log('  • window.PetjioVisitorDebug.refreshCount() - Refresh count from GA');
+                    console.log('📊 Current visitor count:', count);
+
+                    // Show debug info on load
+                    VisitorCounter.getDebugInfo().then(info => {
+                        console.log('📈 Debug Info:', info);
+                    });
+                }
+            } catch (error) {
+                console.error('Error initializing visitor tracking:', error);
+                // Set fallback count if initialization fails
+                setVisitorCount(VisitorCounter.BASE_COUNT);
+            }
+        };
+
+        initializeVisitorTracking();
 
         const handleStorageChange = (e) => {
             if (e.key === 'userLanguage') {
                 setUserLanguage(e.newValue || 'english');
-            }
-            // Update visitor count if it changes in another tab/window
-            if (e.key === 'petjio_visitor_count') {
-                const newCount = parseInt(e.newValue) || VisitorCounter.BASE_COUNT;
-                setVisitorCount(newCount);
             }
         };
 
         // Listen for storage changes
         window.addEventListener('storage', handleStorageChange);
 
-        // Expose debug functions to window for testing
-        if (typeof window !== 'undefined') {
-            window.PetjioVisitorDebug = {
-                getCurrentCount: () => VisitorCounter.getCurrentCount(),
-                getDebugInfo: () => VisitorCounter.getDebugInfo(),
-                resetData: () => VisitorCounter.resetVisitorData(),
-                forceIncrement: () => {
-                    const newCount = VisitorCounter.forceIncrementCount();
-                    setVisitorCount(newCount);
-                    return newCount;
-                }
-            };
-            console.log('PetJio Visitor Debug tools available at: window.PetjioVisitorDebug');
-            console.log('Current visitor count:', count);
-            console.log('Debug info:', VisitorCounter.getDebugInfo());
-        }
-
         return () => {
             window.removeEventListener('storage', handleStorageChange);
-            clearTimeout(timer);
             if (typeof window !== 'undefined') {
                 delete window.PetjioVisitorDebug;
             }

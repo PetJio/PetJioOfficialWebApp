@@ -93,123 +93,215 @@ export const trackVisitorCount = (count) => {
     });
 };
 
-// Visitor counter utilities
+// Visitor counter utilities - Hybrid implementation
+// Uses localStorage to track if user was counted, but fetches display count from Google Analytics API
 export class VisitorCounter {
     static STORAGE_KEYS = {
-        COUNT: 'petjio_visitor_count',
+        SESSION_VISIT: 'petjio_session_visit',
         LAST_VISIT: 'petjio_last_visit',
-        SESSION_VISIT: 'petjio_session_visit'
+        HAS_BEEN_COUNTED: 'petjio_has_been_counted'
     };
-    
-    static BASE_COUNT = 21000; // Starting base count
+
+    static BASE_COUNT = 21076; // Starting base count (fallback only)
+    static API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'https://api.petjio.com';
     static VISIT_COOLDOWN = 24 * 60 * 60 * 1000; // 24 hours in milliseconds
-    
-    static initializeCount() {
+
+    // Fetch current visitor count from Google Analytics via backend proxy
+    static async fetchVisitorCountFromGA() {
         if (typeof window === 'undefined') return this.BASE_COUNT;
 
         try {
-            const savedCount = localStorage.getItem(this.STORAGE_KEYS.COUNT);
-            const lastVisit = localStorage.getItem(this.STORAGE_KEYS.LAST_VISIT);
+            // Call your backend which fetches from Google Analytics Reporting API
+            const response = await fetch(`${this.API_BASE_URL}/analytics/ga-visitor-count`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const data = await response.json();
+            const count = data.totalUsers || data.count || this.BASE_COUNT;
+            console.log('✅ Fetched visitor count from Google Analytics:', count);
+            return count;
+        } catch (error) {
+            console.error('❌ Error fetching visitor count from Google Analytics:', error);
+            // Fallback to base count
+            return this.BASE_COUNT;
+        }
+    }
+
+    // Check if this visitor should be counted (using localStorage)
+    static shouldCountVisitor() {
+        if (typeof window === 'undefined') return false;
+
+        try {
+            // Check session storage first - prevents multiple counts in same session
             const sessionVisit = sessionStorage.getItem(this.STORAGE_KEYS.SESSION_VISIT);
-
-            let currentCount = savedCount ? parseInt(savedCount) : this.BASE_COUNT;
-
-            // Reset if the saved count is from the old 2M system (anything above 1M)
-            if (currentCount > 1000000) {
-                console.log('Resetting visitor count from old system...');
-                currentCount = this.BASE_COUNT;
-                localStorage.setItem(this.STORAGE_KEYS.COUNT, currentCount.toString());
-                localStorage.removeItem(this.STORAGE_KEYS.LAST_VISIT);
-                sessionStorage.removeItem(this.STORAGE_KEYS.SESSION_VISIT);
+            if (sessionVisit === 'true') {
+                console.log('⏭️ Already counted in this session');
+                return false;
             }
 
+            // Check localStorage for last visit
+            const lastVisit = localStorage.getItem(this.STORAGE_KEYS.LAST_VISIT);
             const now = Date.now();
-            const hasSessionVisit = sessionVisit === 'true';
 
-            // Don't count if already visited in this session
-            if (hasSessionVisit) {
-                console.log('Already counted in this session. Current count:', currentCount);
-                return currentCount;
+            if (!lastVisit) {
+                // First-time visitor
+                console.log('🆕 First-time visitor detected');
+                return true;
             }
 
-            // Check if this is a new visitor (first time) or returning after cooldown
-            const isFirstTime = !lastVisit;
-            const isCooldownExpired = lastVisit && (now - parseInt(lastVisit)) > this.VISIT_COOLDOWN;
+            // Check if cooldown period has passed
+            const timeSinceLastVisit = now - parseInt(lastVisit);
+            if (timeSinceLastVisit >= this.VISIT_COOLDOWN) {
+                console.log('✅ Cooldown period expired, counting visitor');
+                return true;
+            }
 
-            if (isFirstTime || isCooldownExpired) {
-                currentCount += 1;
-                localStorage.setItem(this.STORAGE_KEYS.COUNT, currentCount.toString());
-                localStorage.setItem(this.STORAGE_KEYS.LAST_VISIT, now.toString());
-                sessionStorage.setItem(this.STORAGE_KEYS.SESSION_VISIT, 'true');
+            console.log(`⏰ Within cooldown period (${Math.round(timeSinceLastVisit / (1000 * 60 * 60))}h elapsed)`);
+            return false;
+        } catch (error) {
+            console.error('Error checking visitor status:', error);
+            return false;
+        }
+    }
 
-                // Track the visitor count update
-                trackVisitorCount(currentCount);
+    // Mark visitor as counted in localStorage
+    static markVisitorAsCounted() {
+        if (typeof window === 'undefined') return;
 
-                console.log(`${isFirstTime ? 'First-time' : 'Returning'} visitor counted. Total visitors:`, currentCount);
+        try {
+            const now = Date.now();
+            localStorage.setItem(this.STORAGE_KEYS.LAST_VISIT, now.toString());
+            localStorage.setItem(this.STORAGE_KEYS.HAS_BEEN_COUNTED, 'true');
+            sessionStorage.setItem(this.STORAGE_KEYS.SESSION_VISIT, 'true');
+            console.log('✅ Visitor marked as counted in localStorage');
+        } catch (error) {
+            console.error('Error marking visitor as counted:', error);
+        }
+    }
+
+    // Send visitor event to backend (which then sends to Google Analytics)
+    static async sendVisitorEvent() {
+        if (typeof window === 'undefined') return;
+
+        try {
+            // Get visitor metadata
+            const visitorData = {
+                timestamp: new Date().toISOString(),
+                userAgent: navigator.userAgent,
+                referrer: document.referrer || 'direct',
+                language: navigator.language,
+                screenResolution: `${window.screen.width}x${window.screen.height}`,
+                timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+                pageUrl: window.location.href,
+                pageTitle: document.title
+            };
+
+            // Send to backend which will track in Google Analytics
+            const response = await fetch(`${this.API_BASE_URL}/analytics/track-visitor`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(visitorData),
+            });
+
+            if (response.ok) {
+                console.log('✅ Visitor event sent to Google Analytics');
+                // Also track locally in GA if gtag is available
+                trackVisitorCount(await this.fetchVisitorCountFromGA());
             } else {
-                // Mark as visited in session even if not counted (within cooldown)
+                console.warn('⚠️ Failed to send visitor event to backend');
+            }
+        } catch (error) {
+            console.error('❌ Error sending visitor event:', error);
+        }
+    }
+
+    // Initialize count - check localStorage and fetch from GA API
+    static async initializeCount() {
+        try {
+            // Check if this visitor should be counted
+            if (this.shouldCountVisitor()) {
+                console.log('📊 Counting new visitor...');
+
+                // Mark as counted in localStorage
+                this.markVisitorAsCounted();
+
+                // Send visitor event to backend/GA (fire and forget)
+                this.sendVisitorEvent().catch(err =>
+                    console.error('Error sending visitor event:', err)
+                );
+            } else {
+                console.log('📊 Visitor already counted, skipping...');
+                // Still mark session to prevent rechecking
                 sessionStorage.setItem(this.STORAGE_KEYS.SESSION_VISIT, 'true');
-                console.log('Visitor within cooldown period. Current count:', currentCount);
             }
 
-            return currentCount;
+            // Always fetch and display count from Google Analytics
+            const count = await this.fetchVisitorCountFromGA();
+            console.log('📈 Displaying visitor count:', count);
+            return count;
         } catch (error) {
             console.error('Error initializing visitor count:', error);
             return this.BASE_COUNT;
         }
     }
-    
+
     static formatCount(count) {
         // Return exact count with comma separators (e.g., 21,001, 21,002, etc.)
         return count.toLocaleString();
     }
-    
-    static getCurrentCount() {
-        if (typeof window === 'undefined') return this.BASE_COUNT;
 
-        const savedCount = localStorage.getItem(this.STORAGE_KEYS.COUNT);
-        return savedCount ? parseInt(savedCount) : this.BASE_COUNT;
+    // Get current count from Google Analytics
+    static async getCurrentCount() {
+        return await this.fetchVisitorCountFromGA();
+    }
+
+    // Refresh count from Google Analytics
+    static async refreshCount() {
+        console.log('🔄 Refreshing visitor count from Google Analytics...');
+        return await this.fetchVisitorCountFromGA();
     }
 
     // Debug methods for testing
     static resetVisitorData() {
         if (typeof window === 'undefined') return;
 
-        localStorage.removeItem(this.STORAGE_KEYS.COUNT);
         localStorage.removeItem(this.STORAGE_KEYS.LAST_VISIT);
+        localStorage.removeItem(this.STORAGE_KEYS.HAS_BEEN_COUNTED);
         sessionStorage.removeItem(this.STORAGE_KEYS.SESSION_VISIT);
-        console.log('Visitor data reset. Next visit will be counted as new.');
+        console.log('🔄 Visitor data reset. Next visit will be counted as new.');
     }
 
-    static forceIncrementCount() {
-        if (typeof window === 'undefined') return this.BASE_COUNT;
-
-        const currentCount = this.getCurrentCount();
-        const newCount = currentCount + 1;
-        localStorage.setItem(this.STORAGE_KEYS.COUNT, newCount.toString());
-        localStorage.setItem(this.STORAGE_KEYS.LAST_VISIT, Date.now().toString());
-        sessionStorage.setItem(this.STORAGE_KEYS.SESSION_VISIT, 'true');
-
-        console.log('Visitor count manually incremented to:', newCount);
-        return newCount;
-    }
-
-    static getDebugInfo() {
+    static async getDebugInfo() {
         if (typeof window === 'undefined') return {};
 
+        const lastVisit = localStorage.getItem(this.STORAGE_KEYS.LAST_VISIT);
+        const now = Date.now();
+        const timeSinceLastVisit = lastVisit ? now - parseInt(lastVisit) : 0;
+        const cooldownRemaining = lastVisit
+            ? Math.max(0, this.VISIT_COOLDOWN - timeSinceLastVisit)
+            : 0;
+
         return {
-            count: localStorage.getItem(this.STORAGE_KEYS.COUNT),
-            lastVisit: localStorage.getItem(this.STORAGE_KEYS.LAST_VISIT),
+            currentCount: await this.fetchVisitorCountFromGA(),
+            lastVisit: lastVisit ? new Date(parseInt(lastVisit)).toISOString() : 'Never',
+            timeSinceLastVisit: timeSinceLastVisit,
+            timeSinceLastVisitHours: Math.round(timeSinceLastVisit / (1000 * 60 * 60)),
+            cooldownRemaining: cooldownRemaining,
+            cooldownRemainingHours: Math.round(cooldownRemaining / (1000 * 60 * 60)),
+            hasBeenCounted: localStorage.getItem(this.STORAGE_KEYS.HAS_BEEN_COUNTED),
             sessionVisit: sessionStorage.getItem(this.STORAGE_KEYS.SESSION_VISIT),
-            lastVisitDate: localStorage.getItem(this.STORAGE_KEYS.LAST_VISIT)
-                ? new Date(parseInt(localStorage.getItem(this.STORAGE_KEYS.LAST_VISIT))).toString()
-                : 'Never',
-            timeSinceLastVisit: localStorage.getItem(this.STORAGE_KEYS.LAST_VISIT)
-                ? Date.now() - parseInt(localStorage.getItem(this.STORAGE_KEYS.LAST_VISIT))
-                : 0,
-            cooldownRemaining: localStorage.getItem(this.STORAGE_KEYS.LAST_VISIT)
-                ? Math.max(0, this.VISIT_COOLDOWN - (Date.now() - parseInt(localStorage.getItem(this.STORAGE_KEYS.LAST_VISIT))))
-                : 0
+            willCountOnNextVisit: this.shouldCountVisitor(),
+            apiBaseUrl: this.API_BASE_URL,
+            timestamp: new Date().toISOString()
         };
     }
 }
