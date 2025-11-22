@@ -122,6 +122,18 @@ const MainMenu = () => {
                                 : 'text-[#003041] hover:bg-[#58B9D0]/5'
                         }`
                     }
+                    to="/blogs"
+                >
+                    Blogs
+                </NavLink>
+                <NavLink
+                    className={({ isActive}) =>
+                        `relative block px-4 py-2 rounded-full font-medium transition-all duration-300 hover:text-[#58B9D0] ${
+                            isActive
+                                ? 'text-[#58B9D0] bg-[#58B9D0]/10'
+                                : 'text-[#003041] hover:bg-[#58B9D0]/5'
+                        }`
+                    }
                     to="/contact-us"
                 >
                     Contact Us
@@ -251,6 +263,25 @@ const MainMenu = () => {
                                         <div className="w-4 h-4 rounded-full bg-[#3F892E]"></div>
                                     </div>
                                     Gallery
+                                </NavLink>
+
+                                <NavLink
+                                    className={({ isActive }) =>
+                                        `group flex items-center gap-4 px-6 py-5 rounded-xl font-semibold text-xl transition-all duration-300 ${
+                                            isActive
+                                                ? 'text-white bg-gradient-to-r from-[#58B9D0] to-[#ff59d8] shadow-lg'
+                                                : 'text-[#003041] hover:bg-[#ff59d8]/10 hover:text-[#ff59d8]'
+                                        }`
+                                    }
+                                    to="/blogs"
+                                    onClick={() => {
+                                        closeMenu();
+                                    }}
+                                >
+                                    <div className="w-10 h-10 rounded-xl bg-[#ff59d8]/20 flex items-center justify-center">
+                                        <div className="w-4 h-4 rounded-full bg-[#ff59d8]"></div>
+                                    </div>
+                                    Blogs
                                 </NavLink>
 
                                 <NavLink

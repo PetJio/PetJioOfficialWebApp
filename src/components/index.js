@@ -30,6 +30,9 @@ export { default as OrderStatus } from './OrderStatus/OrderStatus.jsx';
 // Dashboard Components
 export { default as DashboardCard } from './DashboardCard.jsx';
 
+// Blog Components
+export { default as BlogCard } from './BlogCard.jsx';
+
 // Existing Dropdown Components
 export { default as DropdownMessage } from './DropdownMessage.tsx';
 export { default as DropdownNotification } from './DropdownNotification.tsx';

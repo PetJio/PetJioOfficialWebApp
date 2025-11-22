@@ -757,13 +757,13 @@ const Landing = () => {
                             </div>
                             <div className="p-8">
                                 <h3 className="text-xl lg:text-2xl text-[#003041] font-bold mb-4 group-hover:text-[#58B9D0] transition-colors duration-300">
-                                    Tips & Tricks for a Well-Behaved Pet
+                                    Pet Training Essentials
                                 </h3>
                                 <p className="text-[#636363] leading-relaxed mb-6">
                                     From house training and leash manners to socialization and advanced commands, PetJio Training offers expert advice for every stage of your pet's development.
                                 </p>
-                                <Link 
-                                    to="/dogs"
+                                <Link
+                                    to="/pet-training"
                                     className="inline-flex items-center gap-2 text-[#58B9D0] hover:text-[#ff59d8] font-semibold transition-colors duration-300 group/link"
                                 >
                                     Read More
@@ -787,13 +787,13 @@ const Landing = () => {
                             </div>
                             <div className="p-8">
                                 <h3 className="text-xl lg:text-2xl text-[#003041] font-bold mb-4 group-hover:text-[#ff59d8] transition-colors duration-300">
-                                    Essential Health Care for Your Furry Friend
+                                    The Ultimate Guide to Pet Nutrition
                                 </h3>
                                 <p className="text-[#636363] leading-relaxed mb-6">
                                     Learn about preventive care, nutrition guidelines, and warning signs to watch for to keep your pet healthy and happy throughout their life.
                                 </p>
-                                <Link 
-                                    to="/cats"
+                                <Link
+                                    to="/pet-nutrition"
                                     className="inline-flex items-center gap-2 text-[#ff59d8] hover:text-[#FD912F] font-semibold transition-colors duration-300 group/link"
                                 >
                                     Read More
@@ -817,13 +817,13 @@ const Landing = () => {
                             </div>
                             <div className="p-8">
                                 <h3 className="text-xl lg:text-2xl text-[#003041] font-bold mb-4 group-hover:text-[#FD912F] transition-colors duration-300">
-                                    Creating a Safe and Comfortable Home Environment
+                                    7 Ways Your Dog Says "I Love You"
                                 </h3>
                                 <p className="text-[#636363] leading-relaxed mb-6">
-                                    Discover how to pet-proof your home, create cozy spaces, and establish routines that make your pet feel secure and loved.
+                                    Understanding your dog's body language can strengthen your bond and help you become a better pet parent. Let's decode their love language!
                                 </p>
-                                <Link 
-                                    to="/birds"
+                                <Link
+                                    to="/dogs"
                                     className="inline-flex items-center gap-2 text-[#FD912F] hover:text-[#3F892E] font-semibold transition-colors duration-300 group/link"
                                 >
                                     Read More

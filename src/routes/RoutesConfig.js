@@ -26,10 +26,10 @@ import PetBreeder from '../pages/Services/PetBreeder.jsx';
 import Gallery from '../pages/Gallery/Gallery.jsx';
 import PrivacyPolicy from '../pages/PrivacyPolicy/PrivacyPolicy.jsx';
 import Register from '../pages/Register/Register.jsx';
-import Dogs from '../pages/Blogs/Dogs.jsx';
-import Cats from '../pages/Blogs/Cats.jsx';
-import Birds from '../pages/Blogs/Birds.jsx';
+import BlogPost from '../pages/Blogs/BlogPost.jsx';
+import BlogsIndex from '../pages/Blogs/BlogsIndex.jsx';
 import ContactUs from '../pages/ContactUs/ContactUs.jsx';
+import AccountDeactivation from '../pages/AccountSettings/AccountDeactivation.jsx';
 
 const allRoutes = [
     {
@@ -118,24 +118,53 @@ const allRoutes = [
         children: [{ index: true, element: <PrivacyPolicy /> }],
     },
     {
+        path: '/blogs',
+        element: <OutsideLayout />,
+        children: [{ index: true, element: <BlogsIndex /> }],
+    },
+    {
         path: '/dogs',
         element: <OutsideLayout />,
-        children: [{ index: true, element: <Dogs /> }],
+        children: [{ index: true, element: <BlogPost /> }],
     },
     {
         path: '/cats',
         element: <OutsideLayout />,
-        children: [{ index: true, element: <Cats /> }],
+        children: [{ index: true, element: <BlogPost /> }],
     },
     {
         path: '/birds',
         element: <OutsideLayout />,
-        children: [{ index: true, element: <Birds /> }],
+        children: [{ index: true, element: <BlogPost /> }],
+    },
+    {
+        path: '/rabbits',
+        element: <OutsideLayout />,
+        children: [{ index: true, element: <BlogPost /> }],
+    },
+    {
+        path: '/fish',
+        element: <OutsideLayout />,
+        children: [{ index: true, element: <BlogPost /> }],
+    },
+    {
+        path: '/pet-nutrition',
+        element: <OutsideLayout />,
+        children: [{ index: true, element: <BlogPost /> }],
+    },
+    {
+        path: '/pet-training',
+        element: <OutsideLayout />,
+        children: [{ index: true, element: <BlogPost /> }],
     },
     {
         path: '/contact-us',
         element: <OutsideLayout />,
         children: [{ index: true, element: <ContactUs /> }],
+    },
+    {
+        path: '/account-deactivation',
+        children: [{ index: true, element: <AccountDeactivation /> }],
     },
     {
         path: '/forgot-password',

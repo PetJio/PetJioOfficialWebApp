@@ -13,6 +13,7 @@ import {
 import { Select as FlowbiteSelect } from 'flowbite-react';
 import { Controller, useForm } from 'react-hook-form';
 import { useDispatch, useSelector } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
 
 import Select from 'react-select';
 import { toast, ToastContainer } from 'react-toastify';
@@ -25,6 +26,7 @@ import ChangePassword from './ChangePassword.jsx';
 
 const AccountSettings = () => {
     const dispatch = useDispatch();
+    const navigate = useNavigate();
     const { profileData } = useSelector((state) => state?.auth);
     const [selectedFile, setSelectedFile] = useState(null);
     console.log('profileData', profileData);
@@ -242,6 +244,30 @@ const AccountSettings = () => {
                 </form>
               </div> */}
                             <ChangePassword />
+                        </div>
+                    </div>
+                </div>
+
+                {/* Account Deletion Section */}
+                <div className="bg-white rounded-2xl p-10 mb-4">
+                    <div className="account_setting_section">
+                        <h2 className="text-3xl font-semibold pb-4 text-red-600">Danger Zone</h2>
+                        <div className="bg-red-50 border-2 border-red-200 rounded-xl p-6">
+                            <div className="flex items-start gap-4">
+                                <div className="flex-1">
+                                    <h3 className="text-xl font-bold text-red-900 mb-2">Delete Account Permanently</h3>
+                                    <p className="text-red-800 mb-4">
+                                        <strong>⚠️ Warning:</strong> Permanently delete your account and all associated data.
+                                        This action cannot be undone. All your profile information, history, and data will be permanently removed.
+                                    </p>
+                                    <button
+                                        onClick={() => navigate('/account-deactivation')}
+                                        className="bg-red-600 hover:bg-red-700 text-white font-bold px-6 py-3 rounded-lg transition-all duration-300 transform hover:scale-105"
+                                    >
+                                        Delete Account
+                                    </button>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>

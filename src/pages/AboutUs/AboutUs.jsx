@@ -89,20 +89,12 @@ const AboutUs = () => {
         ],
         [
             {
-                img: suvendu_das_img,
-                name: 'Suvendu Das',
-                title: 'Founder & Chief of Automation and AI',
-                description:
-                    'An expert in web development, automation, and AI, with 16+ years of experience in creating intelligent systems that streamline operations and enhance user experience at Petjio.',
-                linkedIn: 'https://www.linkedin.com/in/suvendu-das-/',
-            },
-            {
                 img: apurbo_img,
                 name: 'Apurba Ruidas',
                 title: 'Founder & Chief Developer',
                 description:
                     "A versatile Software Developer with 5+ years of experience, holding a Master's in Computer Science from Woolf University, with strong expertise in software development and AI, leading Petjio's core development.",
-                linkedIn: 'https://www.linkedin.com/in/apurba-ruidas/',
+                linkedIn: 'https://www.linkedin.com/in/apurba-/',
             },
 
             {
