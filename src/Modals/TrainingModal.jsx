@@ -18,7 +18,7 @@ const TrainingModal = ({
 
     // Current date/time and user for tracking
     const currentDateTime = '2025-04-26 21:17:02';
-    const currentUser = 'apurba2001';
+    const currentUser = 'user';
 
     // Single form for all fields
     const {

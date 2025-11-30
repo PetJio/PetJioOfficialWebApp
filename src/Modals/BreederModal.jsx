@@ -30,7 +30,7 @@ const BreederModal = ({
 
     // Current date/time and user for logging
     const currentDateTime = '2025-04-26 07:29:19';
-    const currentUser = 'apurba2001';
+    const currentUser = 'user';
 
     const selectedPetType = petInfo.category ? petInfo.category.toLowerCase() : '';
     const isManualBreedEntry = selectedPetType === 'bird' || selectedPetType === 'other';

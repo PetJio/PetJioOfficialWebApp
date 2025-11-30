@@ -89,15 +89,6 @@ const AboutUs = () => {
         ],
         [
             {
-                img: apurbo_img,
-                name: 'Apurba Ruidas',
-                title: 'Founder & Chief Developer',
-                description:
-                    "A versatile Software Developer with 5+ years of experience, holding a Master's in Computer Science from Woolf University, with strong expertise in software development and AI, leading Petjio's core development.",
-                linkedIn: 'https://www.linkedin.com/in/apurba-/',
-            },
-
-            {
                 img: ritu_img,
                 name: 'Rituparna Paul',
                 title: 'Head of Paravet Ops',
